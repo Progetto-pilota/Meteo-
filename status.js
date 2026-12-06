@@ -1,26 +1,22 @@
 [
   {
-    "snow": false,
-    "details": "Tempo sereno e soleggiato, nessuna presenza di neve",
     "localita": "Pescocostanzo",
-    "aggiornamento": "08:08"
+    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
     "snow": false,
-    "details": "Tempo soleggiato e nessuna presenza di neve.",
+    "details": "Cielo sereno e assenza totale di precipitazioni nevose",
     "localita": "Roccaraso",
-    "aggiornamento": "08:08"
+    "aggiornamento": "09:20"
   },
   {
-    "snow": false,
-    "details": "Nessuna precipitazione nevosa in corso, paesaggio verde e brullo",
     "localita": "Ovindoli",
-    "aggiornamento": "08:14"
+    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
     "snow": false,
-    "details": "Fitta nebbia con visibilità quasi azzerata, nessuna nevicata visibile",
+    "details": "Nuvoloso con nebbia, nessuna nevicata in corso",
     "localita": "Capracotta",
-    "aggiornamento": "08:18"
+    "aggiornamento": "09:22"
   }
 ]
