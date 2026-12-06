@@ -1,15 +1,13 @@
 [
   {
-    "snow": false,
-    "details": "Tracce di neve sui tetti, nessuna nevicata in corso",
     "localita": "Pescocostanzo",
-    "aggiornamento": "12:15"
+    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
     "snow": false,
-    "details": "Strade asciutte e nessuna nevicata in corso",
+    "details": "Assenza di neve, cielo parzialmente nuvoloso e strade pulite",
     "localita": "Roccaraso",
-    "aggiornamento": "12:19"
+    "aggiornamento": "13:33"
   },
   {
     "localita": "Ovindoli",
@@ -17,8 +15,8 @@
   },
   {
     "snow": false,
-    "details": "Nebbia molto fitta, nessuna nevicata in corso visibile",
+    "details": "Fitta nebbia con visibilità ridotta, nessuna nevicata in corso",
     "localita": "Capracotta",
-    "aggiornamento": "12:23"
+    "aggiornamento": "13:37"
   }
 ]
