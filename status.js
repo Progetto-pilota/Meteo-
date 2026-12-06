@@ -1,26 +1,26 @@
 [
   {
     "snow": false,
-    "details": "Tracce di neve sui tetti, ma non sta nevicando",
+    "details": "Tracce di neve sui tetti ma non sta nevicando",
     "localita": "Pescocostanzo",
-    "aggiornamento": "10:20"
+    "aggiornamento": "11:20"
   },
   {
     "snow": false,
-    "details": "Cielo parzialmente nuvoloso e nessuna nevicata in corso",
+    "details": "Nessuna nevicata in corso, strade e tetti completamente asciutti.",
     "localita": "Roccaraso",
-    "aggiornamento": "10:23"
+    "aggiornamento": "11:22"
   },
   {
     "snow": false,
-    "details": "Montagne senza neve e cielo sereno con nuvole",
+    "details": "Cielo sereno e assenza di precipitazioni nevose",
     "localita": "Ovindoli",
-    "aggiornamento": "10:23"
+    "aggiornamento": "11:25"
   },
   {
     "snow": false,
-    "details": "Cielo molto nuvoloso senza precipitazioni nevose in corso",
+    "details": "Nebbia fitta e nubi basse, nessuna nevicata visibile",
     "localita": "Capracotta",
-    "aggiornamento": "10:26"
+    "aggiornamento": "11:29"
   }
 ]
