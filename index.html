@@ -1699,6 +1699,69 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
   evidenziaMenuAttivo();
   window.addEventListener("hashchange", evidenziaMenuAttivo);
 </script>
+<!-- AGGIORNAMENTO AUTOMATICO NOTIZIE METEO ABRUZZO -->
+<script>
+  (async function caricaNotizieMeteoReali() {
+    // Feed RSS di Google News filtrato su "meteo neve Abruzzo" convertito in JSON gratuito
+    const rssUrl = encodeURIComponent("https://google.com");
+    const apiUrl = "https://rss2json.com" + rssUrl;
+
+    try {
+      const response = await fetch(apiUrl);
+      if (!response.ok) return;
+      const data = await response.json();
+
+      if (data.status === "ok" && data.items && data.items.length > 0) {
+        // Salva gli articoli reali per poterli aprire quando l'utente clicca sulla card
+        window.notizieRealiAbruzzo = data.items.slice(0, 3);
+
+        window.notizieRealiAbruzzo.forEach(function(articolo, index) {
+          const num = index + 1; // 1, 2, 3
+          const elTitolo = document.getElementById("vnews-" + num + "-titolo");
+          const elTesto = document.getElementById("vnews-" + num + "-testo");
+          const elOra = document.getElementById("vnews-" + num + "-ora");
+
+          if (elTitolo) {
+            // Pulisce il titolo rimuovendo il nome della testata alla fine (dopo " - ")
+            const titoloPulito = articolo.title.split(" - ")[0];
+            elTitolo.textContent = titoloPulito;
+          }
+
+          if (elTesto) {
+            // Estrae un riassunto pulito senza tag HTML
+            const tempDiv = document.createElement("div");
+            tempDiv.innerHTML = articolo.description || articolo.title;
+            const testoPulito = (tempDiv.textContent || tempDiv.innerText || "").trim();
+            elTesto.textContent = testoPulito.length > 110 ? testoPulito.substring(0, 107) + "..." : testoPulito;
+          }
+
+          if (elOra) {
+            // Formatta data e fonte reale
+            const dataPub = new Date(articolo.pubDate.replace(" ", "T"));
+            const oggi = new Date();
+            const isOggi = dataPub.toDateString() === oggi.toDateString();
+            const orario = dataPub.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+            const giorno = isOggi ? "Oggi, " + orario : dataPub.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" });
+            const fonte = articolo.author || (articolo.title.split(" - ")[1] || "News Abruzzo");
+            elOra.textContent = "Fonte: " + fonte + " • " + giorno;
+          }
+        });
+
+        // Aggiorna la funzione apriNews(n) per aprire l'articolo vero in una nuova scheda
+        const vecchiaApriNews = window.apriNews;
+        window.apriNews = function(n) {
+          if (window.notizieRealiAbruzzo && window.notizieRealiAbruzzo[n - 1]) {
+            window.open(window.notizieRealiAbruzzo[n - 1].link, "_blank");
+          } else if (typeof vecchiaApriNews === "function") {
+            vecchiaApriNews(n);
+          }
+        };
+      }
+    } catch (err) {
+      console.error("Errore caricamento notizie meteo:", err);
+    }
+  })();
+</script>
 
   
   
