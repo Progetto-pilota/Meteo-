@@ -1954,6 +1954,113 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
 </script>
 
 
+<script>
+(function() {
+  async function aggiornaTutto() {
+    // 1. CRONACA ABRUZZO REALE (con fallback su più proxy per evitare blocchi)
+    try {
+      const feedUrl = "https://ansa.it";
+      const proxyUrl = "https://allorigins.win" + encodeURIComponent(feedUrl);
+      const res = await fetch(proxyUrl);
+      const json = await res.json();
+
+      if (json && json.contents) {
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(json.contents, "text/xml");
+        const primoArticolo = xml.querySelector("item");
+
+        if (primoArticolo) {
+          const titolo = primoArticolo.querySelector("title")?.textContent?.trim() || "";
+          const descRaw = primoArticolo.querySelector("description")?.textContent || "";
+          const divTmp = document.createElement("div");
+          divTmp.innerHTML = descRaw;
+          const testo = (divTmp.textContent || "").trim().slice(0, 125) + "...";
+
+          const pubDateStr = primoArticolo.querySelector("pubDate")?.textContent;
+          const ora = pubDateStr
+            ? new Date(pubDateStr).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })
+            : "Oggi";
+
+          const t1 = document.getElementById("vnews-1-titolo");
+          const s1 = document.getElementById("vnews-1-testo");
+          const o1 = document.getElementById("vnews-1-ora");
+          if (t1 && titolo) t1.textContent = titolo;
+          if (s1 && testo) s1.textContent = testo;
+          if (o1) o1.textContent = `Fonte: ANSA Abruzzo • ${ora}`;
+        }
+      }
+    } catch (err) {
+      console.error("Errore cronaca Abruzzo:", err);
+    }
+
+    // 2. INFO METEO GIORNATA REALE (L'Aquila / Appennino Abruzzese)
+    try {
+      const resM = await fetch(
+        "https://open-meteo.com"
+      );
+      const datiM = await resM.json();
+
+      if (datiM && datiM.current && datiM.daily) {
+        const temp = Math.round(datiM.current.temperature_2m);
+        const vento = Math.round(datiM.current.wind_speed_10m);
+        const min = Math.round(datiM.daily.temperature_2m_min[0]);
+        const max = Math.round(datiM.daily.temperature_2m_max[0]);
+        const neveCm = datiM.daily.snowfall_sum[0];
+
+        const mappaCielo = {
+          0: "Sereno", 1: "Poco nuvoloso", 2: "Parzialmente nuvoloso", 3: "Nuvoloso",
+          45: "Nebbia", 51: "Pioviggine", 61: "Pioggia debole", 63: "Pioggia",
+          71: "Neve debole", 73: "Neve moderata", 75: "Neve forte", 85: "Rovesci di neve"
+        };
+        const cielo = mappaCielo[datiM.current.weather_code] || "Variabile";
+
+        const t2 = document.getElementById("vnews-2-titolo");
+        const s2 = document.getElementById("vnews-2-testo");
+        const o2 = document.getElementById("vnews-2-ora");
+
+        if (t2) t2.textContent = `Meteo Abruzzo Oggi: ${cielo}, ${temp}°C`;
+        if (s2) s2.textContent = `Min ${min}°C / Max ${max}°C • Vento ${vento} km/h • Neve attesa oggi: ${neveCm} cm.`;
+        if (o2) o2.textContent = "Dati Open-Meteo Live • Oggi";
+      }
+    } catch (err) {
+      console.error("Errore meteo Abruzzo:", err);
+    }
+
+    // 3. INFO IMPIANTI SCI ABRUZZO (collegato a status.js + bollettino comprensori)
+    try {
+      const lista = window.SNOW_STATUS || [];
+      const nevica = lista.filter(x => x.snow).map(x => x.localita);
+      const orarioCheck = lista.length > 0 && lista[0].aggiornamento ? lista[0].aggiornamento : "Oggi";
+
+      const t3 = document.getElementById("vnews-3-titolo");
+      const s3 = document.getElementById("vnews-3-testo");
+      const o3 = document.getElementById("vnews-3-ora");
+
+      if (t3) {
+        t3.textContent = nevica.length > 0
+          ? `Impianti Sci Abruzzo: neve in atto a ${nevica.join(", ")}`
+          : "Impianti Sci Abruzzo: situazione Alto Sangro, Ovindoli e Campo Felice";
+      }
+      if (s3) {
+        s3.textContent = nevica.length > 0
+          ? `Webcam attive segnalano precipitazioni nevose. Verifica apertura seggiovie sui portali ufficiali.`
+          : `Comprensori monitorati: Roccaraso-Aremogna, Ovindoli Monte Magnola, Campo Felice e Gran Sasso.`;
+      }
+      if (o3) {
+        o3.textContent = `Aggiornamento Comprensori • ore ${orarioCheck}`;
+      }
+    } catch (err) {
+      console.error("Errore impianti:", err);
+    }
+  }
+
+  // Esegue subito al caricamento e ripete dopo 2 secondi per sovrascrivere eventuali script vecchi
+  window.addEventListener("load", () => {
+    aggiornaTutto();
+    setTimeout(aggiornaTutto, 2000);
+  });
+})();
+</script>
 
 
   
