@@ -1403,51 +1403,42 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
 
 
 <script>
-    async function caricaDatiNeve() {
-      const contenitore = document.getElementById('contenitore-meteo');
+  (function() {
+    const s = document.createElement('script');
+    s.src = 'status.js?t=' + Date.now();
+    s.onload = function() {
+      if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
 
-      try {
-        // Aggiunge ?t=... per evitare che il browser mostri una versione vecchia salvata in cache
-        const risposta = await fetch('status.js?t=' + new Date().getTime());
-        const listaLocalita = await risposta.json();
-
-        contenitore.innerHTML = ''; // Pulisce la scritta "Caricamento..."
-
-        listaLocalita.forEach(item => {
-          // Gestisce eventuali errori di caricamento della singola webcam
-          if (item.errore) {
-            contenitore.innerHTML += `
-              <div class="card neve-no">
-                <h3>${item.localita}</h3>
-                <p>Nessuna aggiornamento al momento.</p>
-              </div>`;
-            return;
-          }
-
-          const staNevicando = item.snow === true;
-          const classeCard = staNevicando ? 'neve-si' : 'neve-no';
-          const badge = staNevicando 
-            ? '<span class="badge badge-si">❄️ STA NEVICANDO</span>' 
-            : '<span class="badge badge-no"> ☀️ Nessuna nevicata</span>';
-
-          contenitore.innerHTML += `
-            <div class="card ${classeCard}">
-              <h3>${item.localita}</h3>
-              ${badge}
-              <p>${item.details}</p>
-              <div class="ora">Aggiornato alle: ${item.aggiornamento}</div>
+      // Crea l'HTML dei 4 riquadri esattamente nello stile della tua pagina
+      const htmlBox = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 20px 0;">
+          ${window.SNOW_STATUS.map(item => `
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
+                <span>${item.localita}</span>
+                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+              </div>
+              <div style="font-size: 0.85rem; color: ${item.snow ? '#0284c7' : '#475569'};">
+                ${item.errore 
+                  ? '⚠️ Controllo non riuscito' 
+                  : `${item.snow ? '❄️ <strong>Neve in atto:</strong>' : '☁️'} ${item.details}`}
+              </div>
             </div>
-          `;
-        });
+          `).join('')}
+        </div>
+      `;
 
-      } catch (errore) {
-        contenitore.innerHTML = '<p>Errore nel caricamento del file dati.json.</p>';
-      }
-    }
+      // Sostituisce il messaggio "Errore nel caricamento del file dati.json." (o il suo contenitore)
+      document.querySelectorAll('div, p, span').forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes('dati.json')) {
+          el.outerHTML = htmlBox;
+        }
+      });
+    };
+    document.body.appendChild(s);
+  })();
+</script>
 
-    // Avvia la funzione appena la pagina è pronta
-    caricaDatiNeve();
-  </script>
 
 <script>
   async function controllaNeveRoccaraso() {
