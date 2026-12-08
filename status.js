@@ -1,18 +1,26 @@
 window.SNOW_STATUS = [
   {
+    "snow": false,
+    "details": "Strade illuminate di Pescocostanzo di notte, niente neve visibile.",
     "localita": "Pescocostanzo",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "aggiornamento": "22:44"
   },
   {
+    "snow": false,
+    "details": "Piazza notturna illuminata con albero di Natale decorato",
     "localita": "Roccaraso",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "aggiornamento": "22:45"
   },
   {
+    "snow": false,
+    "details": "Immagine notturna sfocata, nessun segno di neve.",
     "localita": "Ovindoli",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "aggiornamento": "22:45"
   },
   {
+    "snow": false,
+    "details": "Nessuna neve visibile, vista notturna di un paese illuminato.",
     "localita": "Capracotta",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "aggiornamento": "22:46"
   }
 ];
