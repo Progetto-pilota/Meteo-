@@ -1918,17 +1918,16 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
                 <span>${item.localita}</span>
                 <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
               </div>
-              <div style="font-size: 0.85rem; color: ${item.snow ? '#0284c7' : '#475569'};">
+              <div style="font-size: 0.9rem; font-weight: 600; color: ${item.snow ? '#0284c7' : '#475569'};">
                 ${item.errore 
-                  ? '⚠️ Controllo non riuscito' 
-                  : `${item.snow ? '❄️ <strong>Neve in atto:</strong>' : '☁️'} ${item.details}`}
+                  ? 'Dati non disponibili' 
+                  : (item.snow ? '❄️ Sta nevicando' : 'Non sta nevicando')}
               </div>
             </div>
           `).join('')}
         </div>
       `;
 
-      // Sostituisce il blocco del bollettino neve
       document.querySelectorAll('div, p, span').forEach(el => {
         const testo = el.textContent || "";
         if (
@@ -1942,6 +1941,7 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
     document.body.appendChild(s);
   })();
 </script>
+
 
 
   
