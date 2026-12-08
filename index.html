@@ -1910,29 +1910,33 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
     s.onload = function() {
       if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
 
-      // Cerca tutti gli elementi nella pagina che contengono "Nessun aggiornamento al momento"
-      const elementi = document.querySelectorAll('div, p, span, li');
+      const htmlBox = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 15px 0;">
+          ${window.SNOW_STATUS.map(item => `
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
+                <span>${item.localita}</span>
+                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+              </div>
+              <div style="font-size: 0.85rem; color: ${item.snow ? '#0284c7' : '#475569'};">
+                ${item.errore 
+                  ? '⚠️ Controllo non riuscito' 
+                  : `${item.snow ? '❄️ <strong>Neve in atto:</strong>' : '☁️'} ${item.details}`}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
 
-      window.SNOW_STATUS.forEach(item => {
-        const nome = item.localita.toLowerCase();
-        const testoNuovo = item.errore
-          ? "Controllo non riuscito."
-          : `${item.snow ? "❄️ Neve in atto:" : "☁️"} ${item.details} (agg. ${item.aggiornamento})`;
-
-        elementi.forEach(el => {
-          // Trova il contenitore che ha sia il nome della località sia il testo segnaposto
-          if (
-            el.children.length <= 2 &&
-            el.textContent.toLowerCase().includes(nome) &&
-            el.textContent.includes("Nessun aggiornamento al momento")
-          ) {
-            // Sostituisce solo il testo "Nessun aggiornamento al momento." lasciando intatto il titolo
-            el.innerHTML = el.innerHTML.replace(
-              /Nessun aggiornamento al momento\.?/gi,
-              testoNuovo
-            );
-          }
-        });
+      // Sostituisce il blocco del bollettino neve
+      document.querySelectorAll('div, p, span').forEach(el => {
+        const testo = el.textContent || "";
+        if (
+          el.children.length === 0 &&
+          (testo.includes('Caricamento bollettino neve') || testo.includes('dati.json'))
+        ) {
+          el.outerHTML = htmlBox;
+        }
       });
     };
     document.body.appendChild(s);
