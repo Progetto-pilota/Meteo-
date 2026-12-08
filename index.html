@@ -1912,6 +1912,32 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
   });
 })();
 </script>
+<script>
+  (function() {
+    const s = document.createElement('script');
+    s.src = 'status.js?t=' + Date.now();
+    s.onload = function() {
+      if (!window.SNOW_STATUS) return;
+
+      window.SNOW_STATUS.forEach(item => {
+        // Cerca qualsiasi elemento nella pagina che contiene il nome della località
+        // oppure usa gli ID specifici se li hai già impostati
+        const nome = item.localita;
+        const testo = item.errore
+          ? "Dati non disponibili"
+          : `${item.snow ? "❄️ Neve in atto:" : "☁️"} ${item.details} (${item.aggiornamento})`;
+
+        // Aggiorna per ID (es. id="webcam-pescocostanzo" o id="status-pescocostanzo")
+        const elById = document.getElementById("status-" + nome.toLowerCase()) 
+                      || document.getElementById("webcam-" + nome.toLowerCase());
+        if (elById) {
+          elById.textContent = testo;
+        }
+      });
+    };
+    document.body.appendChild(s);
+  })();
+</script>
 
   
 </body>
