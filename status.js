@@ -1,26 +1,26 @@
 window.SNOW_STATUS = [
   {
     "snow": false,
-    "details": "Strada notturna illuminata a Pescocostanzo, senza neve visibile.",
+    "details": "Strada notturna illuminata con decorazioni natalizie a Pescocostanzo.",
     "localita": "Pescocostanzo",
-    "aggiornamento": "22:47"
+    "aggiornamento": "22:51"
   },
   {
     "snow": false,
-    "details": "Strade pulite, niente neve che cade in corso.",
+    "details": "Piazza notturna illuminata, assenza di neve visibile.",
     "localita": "Roccaraso",
-    "aggiornamento": "22:47"
+    "aggiornamento": "22:52"
   },
   {
     "snow": false,
-    "details": "Schermata nera notturna della webcam a Ovindoli.",
+    "details": "Schermata nera della webcam notturna a Ovindoli.",
     "localita": "Ovindoli",
-    "aggiornamento": "22:48"
+    "aggiornamento": "22:52"
   },
   {
     "snow": false,
-    "details": "Notte buia con luci di un paese in lontananza",
+    "details": "Vista notturna illuminata di Capracotta senza neve visibile.",
     "localita": "Capracotta",
-    "aggiornamento": "22:48"
+    "aggiornamento": "22:52"
   }
 ];
