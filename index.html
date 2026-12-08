@@ -1902,7 +1902,18 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
     setTimeout(applicaNotizie, 4000);
   });
 })();
-</script>
+</script><style>
+  @keyframes lampeggioNeve {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .neve-attiva {
+    color: #0066cc !important;
+    font-weight: 700;
+    animation: lampeggioNeve 1.2s infinite ease-in-out;
+  }
+</style>
+
 <script>
   (function() {
     const s = document.createElement('script');
@@ -1913,12 +1924,12 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
       const htmlBox = `
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 15px 0;">
           ${window.SNOW_STATUS.map(item => `
-            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <div style="background: #fff; border: 1px solid ${item.snow ? '#93c5fd' : '#e2e8f0'}; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
               <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
                 <span>${item.localita}</span>
                 <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
               </div>
-              <div style="font-size: 0.9rem; font-weight: 600; color: ${item.snow ? '#0284c7' : '#475569'};">
+              <div class="${item.snow ? 'neve-attiva' : ''}" style="font-size: 0.9rem; font-weight: 600; color: #475569;">
                 ${item.errore 
                   ? 'Dati non disponibili' 
                   : (item.snow ? '❄️ Sta nevicando' : 'Non sta nevicando')}
@@ -1941,6 +1952,7 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
     document.body.appendChild(s);
   })();
 </script>
+
 
 
 
