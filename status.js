@@ -1,9 +1,7 @@
 [
   {
-    "snow": false,
-    "details": "Tempo soleggiato sui tetti del borgo senza precipitazioni nevose",
     "localita": "Pescocostanzo",
-    "aggiornamento": "10:55"
+    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
     "localita": "Roccaraso",
@@ -11,14 +9,14 @@
   },
   {
     "snow": false,
-    "details": "Visibilità azzerata per fitta nebbia, nessun fiocco distinguibile",
+    "details": "Immagine completamente sfocata, nessuna nevicata visibile",
     "localita": "Ovindoli",
-    "aggiornamento": "11:09"
+    "aggiornamento": "11:57"
   },
   {
     "snow": false,
-    "details": "Cielo sereno, sole splendente e assenza di precipitazioni nevose",
+    "details": "Cielo limpido e soleggiato, nessuna nevicata in corso",
     "localita": "Capracotta",
-    "aggiornamento": "11:14"
+    "aggiornamento": "12:00"
   }
 ]
