@@ -1702,8 +1702,11 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
 <!-- AGGIORNAMENTO AUTOMATICO NOTIZIE METEO ABRUZZO -->
 <script>
   (async function caricaNotizieMeteoReali() {
-    // Feed RSS di Google News filtrato su "meteo neve Abruzzo" convertito in JSON gratuito
-    const rssUrl = encodeURIComponent("https://google.com");
+    // 1. URL corretto del Feed RSS di Google News Italia per "meteo neve Abruzzo"
+    const feedGoogleNews = "https://google.com";
+    const rssUrl = encodeURIComponent(feedGoogleNews);
+    
+    // 2. Endpoint API corretto di rss2json
     const apiUrl = "https://rss2json.com" + rssUrl;
 
     try {
