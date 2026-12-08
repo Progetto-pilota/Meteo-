@@ -1032,11 +1032,49 @@ aggiornaNeve('neve-pizzalto', 'pizzalto');
 aggiornaNeve('neve-pescocostanzo', 'pescocostanzo');
 
 document.getElementById('last-update').innerHTML='Dati reali aggiornati il <strong>'+json.ora+'</strong>';
-document.getElementById('vnews-1-testo').textContent='Escursione termica regionale tra '+min.t.toFixed(1)+'°C ('+min.n+') e '+max.t.toFixed(1)+'°C ('+max.n+').';
-document.getElementById('vnews-1-ora').textContent='Rilevamento del '+json.ora;
-const ci=json.dati.find(x=>x.nome==='Campo Imperatore');
-if(ci)document.getElementById('vnews-2-testo').textContent='A Campo Imperatore (2.130m) si registrano attualmente '+ci.temp.toFixed(1)+'°C ('+descriviMeteo(ci.code).replace(/<[^>]*>/g,'').trim()+').';
-document.getElementById('vnews-3-ora').textContent='Aggiornato al '+oggi;
+async function aggiornaNotizieReali() {
+  try {
+    const rss = encodeURIComponent("https://google.com");
+    const res = await fetch("https://rss2json.com" + rss);
+    const json = await res.json();
+
+    if (json.status === "ok" && json.items && json.items.length >= 3) {
+      window.notizieRealiAbruzzo = json.items.slice(0, 3);
+      const cards = document.querySelectorAll(".v-news-item");
+
+      window.notizieRealiAbruzzo.forEach((item, i) => {
+        if (!cards[i]) return;
+        const strong = cards[i].querySelector("strong");
+        const span = cards[i].querySelector("span");
+        const small = cards[i].querySelector("small");
+
+        const parti = item.title.split(" - ");
+        const titolo = parti[0];
+        const fonte = parti.length > 1 ? parti[parti.length - 1] : "News Abruzzo";
+        const d = new Date(item.pubDate.replace(" ", "T") + "Z");
+        const oraStr = isNaN(d)
+          ? "Oggi"
+          : d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }) + " • " +
+            d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+
+        if (strong) strong.textContent = titolo;
+        if (span) span.textContent = "Notizia reale da " + fonte + ". Clicca per aprire l'articolo completo.";
+        if (small) small.textContent = "Fonte: " + fonte + " • " + oraStr;
+      });
+
+      window.apriNews = function(n) {
+        if (window.notizieRealiAbruzzo[n - 1]) {
+          window.open(window.notizieRealiAbruzzo[n - 1].link, "_blank", "noopener");
+        }
+      };
+    }
+  } catch (err) {
+    console.error("Errore notizie:", err);
+  }
+}
+aggiornaNotizieReali();
+setInterval(aggiornaNotizieReali, 600000);
+
 }catch(e){
 document.getElementById('last-update').textContent=e.message;
 }
