@@ -1917,27 +1917,37 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
     const s = document.createElement('script');
     s.src = 'status.js?t=' + Date.now();
     s.onload = function() {
-      if (!window.SNOW_STATUS) return;
+      if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
+
+      // Cerca tutti gli elementi nella pagina che contengono "Nessun aggiornamento al momento"
+      const elementi = document.querySelectorAll('div, p, span, li');
 
       window.SNOW_STATUS.forEach(item => {
-        // Cerca qualsiasi elemento nella pagina che contiene il nome della località
-        // oppure usa gli ID specifici se li hai già impostati
-        const nome = item.localita;
-        const testo = item.errore
-          ? "Dati non disponibili"
-          : `${item.snow ? "❄️ Neve in atto:" : "☁️"} ${item.details} (${item.aggiornamento})`;
+        const nome = item.localita.toLowerCase();
+        const testoNuovo = item.errore
+          ? "Controllo non riuscito."
+          : `${item.snow ? "❄️ Neve in atto:" : "☁️"} ${item.details} (agg. ${item.aggiornamento})`;
 
-        // Aggiorna per ID (es. id="webcam-pescocostanzo" o id="status-pescocostanzo")
-        const elById = document.getElementById("status-" + nome.toLowerCase()) 
-                      || document.getElementById("webcam-" + nome.toLowerCase());
-        if (elById) {
-          elById.textContent = testo;
-        }
+        elementi.forEach(el => {
+          // Trova il contenitore che ha sia il nome della località sia il testo segnaposto
+          if (
+            el.children.length <= 2 &&
+            el.textContent.toLowerCase().includes(nome) &&
+            el.textContent.includes("Nessun aggiornamento al momento")
+          ) {
+            // Sostituisce solo il testo "Nessun aggiornamento al momento." lasciando intatto il titolo
+            el.innerHTML = el.innerHTML.replace(
+              /Nessun aggiornamento al momento\.?/gi,
+              testoNuovo
+            );
+          }
+        });
       });
     };
     document.body.appendChild(s);
   })();
 </script>
+
 
   
 </body>
