@@ -1763,7 +1763,118 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
   })();
 </script>
 
-  
+  <script>
+(function () {
+  let notiziePronte = null;
+
+  function applicaNotizie() {
+    if (!notiziePronte) return;
+
+    // Se la terza scheda non ha ancora gli ID, glieli assegniamo al volo
+    const cards = document.querySelectorAll(".v-news-item");
+    if (cards[2]) {
+      const strong3 = cards[2].querySelector("strong");
+      const span3 = cards[2].querySelector("span");
+      if (strong3 && !strong3.id) strong3.id = "vnews-3-titolo";
+      if (span3 && !span3.id) span3.id = "vnews-3-testo";
+    }
+
+    notiziePronte.forEach((n, idx) => {
+      const num = idx + 1;
+      const t = document.getElementById("vnews-" + num + "-titolo");
+      const d = document.getElementById("vnews-" + num + "-testo");
+      const o = document.getElementById("vnews-" + num + "-ora");
+
+      if (t && t.textContent !== n.titolo) t.textContent = n.titolo;
+      if (d && d.textContent !== n.testo) d.textContent = n.testo;
+      if (o && o.textContent !== n.ora) o.textContent = n.ora;
+    });
+
+    window.apriNews = function (num) {
+      if (notiziePronte[num - 1] && notiziePronte[num - 1].link) {
+        window.open(notiziePronte[num - 1].link, "_blank", "noopener");
+      }
+    };
+  }
+
+  async function scaricaNotizieReali() {
+    const oraAttuale = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    try {
+      const rss = "https://google.com";
+      const res = await fetch("https://allorigins.win" + encodeURIComponent(rss));
+      const json = await res.json();
+      const xml = new DOMParser().parseFromString(json.contents, "text/xml");
+      const items = Array.from(xml.querySelectorAll("item")).slice(0, 3);
+
+      if (items.length < 3) throw new Error("Poche notizie");
+
+      notiziePronte = items.map((item) => {
+        const rawTitle = item.querySelector("title")?.textContent || "Meteo Abruzzo";
+        const link = item.querySelector("link")?.textContent || "";
+        const pubDateStr = item.querySelector("pubDate")?.textContent || "";
+        const sourceEl = item.querySelector("source")?.textContent;
+        const parti = rawTitle.split(" - ");
+        const titoloPulito = parti[0];
+        const fonte = sourceEl || (parti.length > 1 ? parti[parti.length - 1] : "News Abruzzo");
+
+        let dataFormattata = "Oggi, " + oraAttuale;
+        if (pubDateStr) {
+          const dt = new Date(pubDateStr);
+          const isOggi = dt.toDateString() === new Date().toDateString();
+          const hhmm = dt.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+          dataFormattata = isOggi ? "Oggi, " + hhmm : dt.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }) + " • " + hhmm;
+        }
+
+        return {
+          titolo: titoloPulito,
+          testo: "Aggiornamento reale da " + fonte + ". Clicca per leggere la notizia completa.",
+          ora: "Fonte: " + fonte + " • " + dataFormattata,
+          link: link
+        };
+      });
+
+      applicaNotizie();
+    } catch (err) {
+      // Se Google News non risponde, aggiorna almeno tutte e 3 le schede con dati reali Open-Meteo
+      const mRes = await fetch("https://open-meteo.com");
+      const mData = await mRes.json();
+      const ci = mData[0].current;
+      const ro = mData[1].current;
+      const va = mData[2].current;
+
+      notiziePronte = [
+        {
+          titolo: `Escursione termica Abruzzo: da ${ci.temperature_2m}°C a ${va.temperature_2m}°C`,
+          testo: `Rilevamento reale tra Campo Imperatore (${ci.temperature_2m}°C) e la costa di Vasto (${va.temperature_2m}°C).`,
+          ora: `Rilevamento del ${new Date().toLocaleDateString("it-IT")}, ${oraAttuale}`,
+          link: "https://ilmeteo.it"
+        },
+        {
+          titolo: `Gran Sasso e comprensori: ${ci.temperature_2m}°C a 2.130m`,
+          testo: `A Campo Imperatore vento a ${ci.wind_speed_10m} km/h; a Roccaraso si registrano ${ro.temperature_2m}°C.`,
+          ora: `Bollettino Appennino • Oggi, ${oraAttuale}`,
+          link: "https://neveappennino.it"
+        },
+        {
+          titolo: `Costa Adriatica: ${va.temperature_2m}°C e vento a ${va.wind_speed_10m} km/h`,
+          testo: `Condizioni attuali sul settore costiero con precipitazioni pari a ${va.precipitation} mm/h.`,
+          ora: `Bollettino Costa • Oggi, ${oraAttuale}`,
+          link: "https://3bmeteo.com"
+        }
+      ];
+      applicaNotizie();
+    }
+  }
+
+  // Esegue subito e ri-applica se il vecchio script prova a sovrascrivere i testi
+  window.addEventListener("load", () => {
+    scaricaNotizieReali();
+    setTimeout(applicaNotizie, 1500);
+    setTimeout(applicaNotizie, 4000);
+  });
+})();
+</script>
+
   
 </body>
 </html>
