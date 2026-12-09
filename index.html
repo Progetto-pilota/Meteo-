@@ -2176,5 +2176,50 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
 }
 </style>
 
+
+<!-- PANNELLO ALTEZZA NEVE: VERSIONE PIU' COMPATTA -->
+<style id="compact-snow-height-panel">
+div:has(> #griglia-altezza-neve) {
+  padding: 8px 10px !important;
+  margin: 8px auto !important;
+}
+div:has(> #griglia-altezza-neve) > div:first-child {
+  margin-bottom: 6px !important;
+  padding-bottom: 4px !important;
+}
+#griglia-altezza-neve {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)) !important;
+  gap: 6px !important;
+}
+#griglia-altezza-neve > div {
+  padding: 5px 4px !important;
+  border-radius: 4px !important;
+  min-height: 0 !important;
+}
+#griglia-altezza-neve > div > div:first-child {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+}
+#griglia-altezza-neve > div > div:nth-child(2) {
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  margin-bottom: 2px !important;
+}
+#griglia-altezza-neve > div > div:nth-child(3) {
+  font-size: 14px !important;
+  line-height: 1.15 !important;
+}
+@media (max-width: 768px) {
+  div:has(> #griglia-altezza-neve) {
+    padding: 7px 8px !important;
+    margin: 7px 8px !important;
+  }
+  #griglia-altezza-neve {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+}
+</style>
+
 </body>
 </html>
