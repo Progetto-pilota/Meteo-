@@ -2221,5 +2221,161 @@ div:has(> #griglia-altezza-neve) > div:first-child {
 }
 </style>
 
+
+<!-- NOTIZIE METEO E ALLERTE: DATI LIVE DA FONTI METEO E ISTITUZIONALI -->
+<style id="live-meteo-news-style">
+.v-news-item { cursor:pointer; }
+.v-news-item .vnews-source { color:#64748b; font-size:11px; display:block; margin-top:4px; }
+.vnews-live-status { font-size:10px; color:#64748b; margin:5px 0 0; text-align:right; }
+</style>
+<script id="live-meteo-news-engine">
+(function () {
+  const PROXY = "https://api.allorigins.win/raw?url=";
+  const URLS = {
+    abruzzo: "https://allarmeteo.regione.abruzzo.it/bollettini/",
+    nazionale: "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=bollettino_vigilanza",
+    allerteNazionali: "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=bollettino_criticita"
+  };
+  const links = {
+    abruzzo: "https://allarmeteo.regione.abruzzo.it/previsioni",
+    nazionale: "https://www.protezionecivile.gov.it/it/approfondimento/bollettini-di-vigilanza-meteorologica-nazionali/",
+    allerte: "https://allarmeteo.regione.abruzzo.it/bollettini/"
+  };
+
+  function setCard(n, title, body, source, url) {
+    const card = document.querySelectorAll(".v-news-item")[n - 1];
+    if (!card) return;
+    const strong = card.querySelector("strong");
+    const spans = card.querySelectorAll(".v-news-body span");
+    const small = card.querySelector("small");
+    if (strong) strong.textContent = title;
+    if (spans[0]) spans[0].textContent = body;
+    if (small) small.textContent = source;
+    card.onclick = function () { window.open(url || links.abruzzo, "_blank", "noopener"); };
+    card.setAttribute("role", "link");
+    card.setAttribute("tabindex", "0");
+    card.onkeydown = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } };
+  }
+
+  async function getText(url) {
+    const response = await fetch(PROXY + encodeURIComponent(url), { cache: "no-store" });
+    if (!response.ok) throw new Error("Fonte non raggiungibile");
+    return await response.text();
+  }
+
+  function meteoDescrizione(code) {
+    if (code === 0) return "sereno";
+    if ([1,2].includes(code)) return "poco o parzialmente nuvoloso";
+    if (code === 3) return "nuvoloso";
+    if ([45,48].includes(code)) return "nebbia";
+    if ([51,53,55,56,57].includes(code)) return "pioviggine";
+    if ([61,63,65,66,67,80,81,82].includes(code)) return "pioggia o rovesci";
+    if ([71,73,75,77,85,86].includes(code)) return "neve o rovesci di neve";
+    if ([95,96,99].includes(code)) return "temporali";
+    return "condizioni variabili";
+  }
+
+  async function aggiornaMeteoAbruzzo() {
+    const points = [
+      { name:"L'Aquila", lat:42.3498, lon:13.3995 },
+      { name:"Roccaraso", lat:41.8495, lon:14.0792 },
+      { name:"Pescara", lat:42.4618, lon:14.2161 }
+    ];
+    const readings = await Promise.all(points.map(async p => {
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat +
+        "&longitude=" + p.lon +
+        "&current=temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m" +
+        "&timezone=Europe%2FRome";
+      const r = await fetch(url, {cache:"no-store"});
+      if (!r.ok) throw new Error("Open-Meteo non disponibile");
+      const j = await r.json();
+      return { name:p.name, current:j.current, unit:j.current_units || {} };
+    }));
+    const descr = readings.map(x => x.name + " " + Math.round(x.current.temperature_2m) +
+      "°C, " + meteoDescrizione(x.current.weather_code) +
+      ", vento " + Math.round(x.current.wind_speed_10m) + " km/h");
+    const snow = readings.some(x => Number(x.current.snowfall) > 0);
+    const rain = readings.some(x => Number(x.current.precipitation) > 0);
+    const title = snow ? "Neve segnalata nei punti di rilevamento abruzzesi" :
+      rain ? "Piogge in atto in alcune località abruzzesi" :
+      "Meteo Abruzzo: situazione osservata in tempo reale";
+    setCard(1, title, descr.join(" • ") + ". Dati meteo aggiornati automaticamente.",
+      "Fonte: Open-Meteo • Rilevazione " + new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}),
+      links.abruzzo);
+  }
+
+  async function aggiornaMeteoNazionale() {
+    const xmlText = await getText(URLS.nazionale);
+    const xml = new DOMParser().parseFromString(xmlText, "text/xml");
+    const item = xml.querySelector("item");
+    if (!item) throw new Error("Bollettino nazionale non trovato nel feed");
+    const title = (item.querySelector("title")?.textContent || "Bollettino di vigilanza meteorologica nazionale").trim();
+    const desc = (item.querySelector("description")?.textContent || "Consulta il bollettino ufficiale per i fenomeni previsti in Italia.").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+    const link = item.querySelector("link")?.textContent?.trim() || links.nazionale;
+    const date = item.querySelector("pubDate")?.textContent;
+    const when = date && !isNaN(new Date(date)) ? new Date(date).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "ultimo aggiornamento disponibile";
+    setCard(2, title, desc.slice(0,230) + (desc.length > 230 ? "…" : ""),
+      "Fonte: Dipartimento Protezione Civile • " + when, link);
+  }
+
+  async function aggiornaAllertaAbruzzo() {
+    const listing = await getText(URLS.abruzzo);
+    const doc = new DOMParser().parseFromString(listing, "text/html");
+    const anchors = Array.from(doc.querySelectorAll("a[href]"));
+    const latest = anchors.find(a => /\/bollettini\/\d+\//.test(a.getAttribute("href") || "") &&
+      /criticità/i.test(a.textContent || ""));
+    if (!latest) throw new Error("Ultimo bollettino regionale non individuato");
+    const href = new URL(latest.getAttribute("href"), URLS.abruzzo).href;
+    const detailText = await getText(href);
+    const detail = new DOMParser().parseFromString(detailText, "text/html").body?.textContent || "";
+    const clean = detail.replace(/\s+/g," ").trim();
+    const levels = ["rossa","arancione","gialla"];
+    const found = levels.find(level => new RegExp("allerta\\s+" + level, "i").test(clean));
+    const title = found ? "Abruzzo: segnalata allerta " + found :
+      (/nessuna allerta|assenza di fenomeni significativi/i.test(clean) ?
+        "Abruzzo: bollettino senza criticità segnalate" : "Abruzzo: ultimo bollettino di criticità");
+    const start = clean.search(/Per la giornata|Dalle ore|Premesso che/i);
+    const excerpt = start >= 0 ? clean.slice(start, start + 230) : clean.slice(0,230);
+    const published = latest.textContent.replace(/\s+/g," ").trim() || "Ultimo bollettino regionale";
+    setCard(3, title, excerpt + (excerpt.length >= 230 ? "…" : ""),
+      "Fonte ufficiale: Centro Funzionale Abruzzo • " + published,
+      href);
+  }
+
+  async function aggiornaTutto() {
+    const results = await Promise.allSettled([
+      aggiornaMeteoAbruzzo(),
+      aggiornaMeteoNazionale(),
+      aggiornaAllertaAbruzzo()
+    ]);
+    results.forEach((r, i) => {
+      if (r.status === "rejected") {
+        const fallback = [
+          ["Meteo Abruzzo: dati temporaneamente non disponibili","Riprova tra qualche minuto o consulta il portale meteo regionale.","Fonte: AllarMeteo Abruzzo",links.abruzzo],
+          ["Bollettino meteo nazionale","Il feed ufficiale non è momentaneamente raggiungibile. Apri il bollettino del Dipartimento della Protezione Civile.","Fonte: Protezione Civile",links.nazionale],
+          ["Avvisi e criticità Abruzzo","Non è stato possibile verificare l'ultimo bollettino. Consulta direttamente la pagina ufficiale; non viene dedotta l'assenza di allerte.","Fonte: Centro Funzionale Abruzzo",links.allerte]
+        ][i];
+        setCard(i+1, ...fallback);
+        console.warn("Aggiornamento scheda meteo non riuscito:", r.reason);
+      }
+    });
+    let status = document.getElementById("vnews-live-status");
+    if (!status) {
+      status = document.createElement("div");
+      status.id = "vnews-live-status";
+      status.className = "vnews-live-status";
+      const box = document.querySelector(".news-col");
+      if (box) box.appendChild(status);
+    }
+    if (status) status.textContent = "Ultimo controllo: " + new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+  }
+
+  window.addEventListener("load", function() {
+    setTimeout(aggiornaTutto, 5000);
+    setInterval(aggiornaTutto, 15 * 60 * 1000);
+  });
+})();
+</script>
+
 </body>
 </html>
