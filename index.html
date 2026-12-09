@@ -2300,7 +2300,7 @@ div:has(> #griglia-altezza-neve) > div:first-child {
       rain ? "Piogge in atto in alcune località abruzzesi" :
       "Meteo Abruzzo: situazione osservata in tempo reale";
     setCard(1, title, descr.join(" • ") + ". Dati meteo aggiornati automaticamente.",
-      "Fonte: Open-Meteo • Rilevazione " + new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}),
+      "Fonte: Open-Meteo • Dato meteo corrente " + new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}),
       links.abruzzo);
   }
 
@@ -2323,7 +2323,7 @@ div:has(> #griglia-altezza-neve) > div:first-child {
     const doc = new DOMParser().parseFromString(listing, "text/html");
     const anchors = Array.from(doc.querySelectorAll("a[href]"));
     const latest = anchors.find(a => /\/bollettini\/\d+\//.test(a.getAttribute("href") || "") &&
-      /criticità/i.test(a.textContent || ""));
+      (/criticità/i.test(a.textContent || "") || /criticità/i.test(a.parentElement?.textContent || "")));
     if (!latest) throw new Error("Ultimo bollettino regionale non individuato");
     const href = new URL(latest.getAttribute("href"), URLS.abruzzo).href;
     const detailText = await getText(href);
