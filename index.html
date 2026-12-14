@@ -573,12 +573,7 @@ img.site-logo {
   }
 }
 
-<style id="sfondo-cielo-totale">
-  /* 1. Mette la foto su tutta la schermata */
-  body {
-    background: url('./sfondo5.png') no-repeat center top fixed !important;
-    background-size: cover !important;
-  }
+
 
   /* 2. Rende trasparenti il contenitore centrale e la fascia del logo */
   .page-wrap,
@@ -2114,6 +2109,34 @@ div:has(> #griglia-altezza-neve) > div:first-child {
   });
 })();
 </script>
+<style id="sfondo-cielo-totale">
+  html, body {
+    background: url('./sfondo5.png') no-repeat center top fixed !important;
+    background-size: cover !important;
+  }
+
+  .page-wrap,
+  header {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  img.site-logo {
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
+  }
+
+  .search-panel,
+  .news-col,
+  .cam-link,
+  .meteo-table,
+  div:has(> #griglia-altezza-neve),
+  #contenitore-meteo > div {
+    background: rgba(255, 255, 255, 0.80) !important;
+    backdrop-filter: blur(6px);
+  }
+</style>
+</body>
 
 </body>
 </html>
