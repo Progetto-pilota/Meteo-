@@ -5,487 +5,725 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neve in Abruzzo - Meteo e Webcam Live</title>
 <style>
-:root {
-  --bg-page: #0f151d;
-  --bg-wrap: #141b24;
-  --card-bg: #242d37;
-  --card-hover: #2d3844;
-  --header-grad: linear-gradient(135deg, #0d4771 0%, #26616d 100%);
-  --text-main: #f1f5f9;
-  --text-muted: #8fa1b3;
-  --accent-cyan: #38bdf8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+
+
+
+
+
+
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+{background:#e9ecef;color:#333;font-size:13px}
+.page-wrap{max-width:1280px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 15px rgba(0,0,0,.08)}
+.ticker-wrap{background:#002b52;color:#fff;padding:7px 12px;font-size:.92rem;overflow:hidden;white-space:nowrap;border-bottom:1px solid #00447c}
+.ticker{display:inline-block;padding-left:100%;animation:scorrimento 40s linear infinite}
+.ticker span{font-weight:800;margin-right:20px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.08)}
+@keyframes scorrimento{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
+
+  /* Stile del pulsante del menu quando è selezionato */
+nav a.active, .menu-btn.active {
+  background-color: #00a8e8 !important; /* Azzurro acceso (puoi cambiarlo es. #ff6b00) */
+  color: #ffffff !important;
+  border-bottom: 3px solid #ffffff;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+ 
 
-body {
-  background: var(--bg-page);
-  color: var(--text-main);
-  font-size: 13px;
-}
 
-.page-wrap {
-  max-width: 1280px;
-  margin: 0 auto;
-  background: var(--bg-wrap);
-  min-height: 100vh;
-  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
-  border-left: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-}
-
-/* Ticker scorrevole */
-.ticker-wrap {
-  background: #0b1118;
-  color: #e2e8f0;
-  padding: 8px 12px;
-  font-size: .92rem;
-  overflow: hidden;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.ticker { display: inline-block; padding-left: 100%; animation: scorrimento 40s linear infinite; }
-.ticker span {
-  font-weight: 700;
-  margin-right: 20px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(56, 189, 248, 0.12);
-  color: #7dd3fc;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-}
-@keyframes scorrimento { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-100%,0,0); } }
-
-/* Header con sfumatura blu-petrolio stile app meteo */
-header {
-  background: var(--header-grad) !important;
-  padding: 15px 20px !important;
-  min-height: 115px !important;
-  height: auto !important;
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  overflow: visible !important;
-}
-
-.logo-box {
-  display: flex !important;
-  align-items: center !important;
-  gap: 16px !important;
-  height: auto !important;
-  overflow: visible !important;
-  flex-shrink: 0;
-}
-
-img.site-logo {
-  height: 90px !important;
-  width: auto !important;
-  max-height: none !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  display: block !important;
-  background: rgba(255, 255, 255, 0.94);
-  padding: 6px 12px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-}
-
-.logo-sub {
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  color: #e0f2fe !important;
-  line-height: 1.3 !important;
-}
-.header-right { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
-.ext-stack { display: flex; gap: 6px; }
-.mini-ext {
-  padding: 4px 9px;
-  border-radius: 6px;
-  font-size: .72rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  background: rgba(20, 27, 36, 0.78);
-  color: #f1f5f9;
-  backdrop-filter: blur(4px);
-}
-.mini-ext.hot { border: 1px solid rgba(248, 113, 113, 0.4); border-left: 3px solid #f87171; }
-.mini-ext.hot strong { color: #fca5a5; }
-.mini-ext.cold { border: 1px solid rgba(56, 189, 248, 0.4); border-left: 3px solid #38bdf8; }
-.mini-ext.cold strong { color: #7dd3fc; }
-#data-oggi { font-weight: 700; color: #e0f2fe; font-size: .78rem; white-space: nowrap; }
-
-/* Menu principale */
-.main-nav {
+  header {
+  padding: 14px 18px; /* Aumenta spazio sopra e sotto */
+  min-height: 115px;  /* Allunga verticalmente l'area dell'header */
   display: flex;
-  background: #1a232e;
-  border-bottom: 1px solid var(--border-subtle);
-  flex-wrap: wrap;
-}
-.nav-item {
-  flex: 1;
-  text-align: center;
-  padding: 10px 6px;
-  color: var(--text-muted);
-  font-weight: 700;
-  font-size: .72rem;
-  letter-spacing: .4px;
-  text-transform: uppercase;
-  cursor: pointer;
-  border-right: 1px solid var(--border-subtle);
-  transition: .2s;
-}
-.nav-item:hover { background: var(--card-bg); color: #ffffff; }
-.nav-item.active, nav a.active, .menu-btn.active {
-  background: var(--card-bg) !important;
-  color: var(--accent-cyan) !important;
-  box-shadow: inset 0 -3px 0 var(--accent-cyan);
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Menu Skipass */
-.skipass-dropdown { position: relative; }
-.skipass-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  min-width: 245px;
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--accent-cyan);
-  border-radius: 0 0 8px 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
-  z-index: 9999;
-  text-align: left;
-}
-.skipass-dropdown:hover .skipass-menu,
-.skipass-dropdown.aperto .skipass-menu { display: block; }
-.skipass-menu a {
-  display: block;
-  padding: 10px 14px;
-  color: #f1f5f9;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-transform: none;
-  text-decoration: none;
-  border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.15s, color 0.15s;
-}
-.skipass-menu a:last-child { border-bottom: none; }
-.skipass-menu a:hover { background-color: var(--card-hover); color: var(--accent-cyan); }
+  
+  .logo-box{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  
+.site-logo{height:95px;width:auto;max-width:310px;object-fit:contain;display:block;mix-blend-mode:multiply}
+.logo-sub{font-size:1rem;font-weight:600;color:#333}
 
-/* Barra orizzontale località */
-#webcam-dropdown { max-width: 1200px; margin: 10px auto 12px auto; padding: 4px 12px; }
+.header-right{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.ext-stack{display:flex;gap:5px}
+.mini-ext{padding:2px 7px;border-radius:4px;font-size:.7rem;line-height:1.2;white-space:nowrap}
+.mini-ext.hot{background:#fff5f5;border:1px solid #fecaca;border-left:3px solid #e63946}
+.mini-ext.hot strong{color:#e63946}
+.mini-ext.cold{background:#f0f9ff;border:1px solid #bae6fd;border-left:3px solid #0088cc}
+.mini-ext.cold strong{color:#0077cc}
+#data-oggi{font-weight:bold;color:#00529b;font-size:.76rem;white-space:nowrap}
+.main-nav{display:flex;background:#00529b;border-bottom:2px solid #003b70;flex-wrap:wrap}
+.nav-item{flex:1;text-align:center;padding:8px 6px;color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;border-right:1px solid rgba(255,255,255,.15);transition:.2s}
+.-item:hover{background:#0066c0}
+.-item.active{background:#0088cc;color:#fff;box-shadow:inset 0 -3px 0 #4cc9f0}
+.breadcrumb{padding:7px 18px;font-size:.72rem;color:#777;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.live-pill{display:inline-flex;align-items:center;gap:5px;background:#002b52;color:#ffffff;border:1px solid #00447c;padding:3px 9px;border-radius:3px;font-size:.64rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.live-dot{width:6px;height:6px;background:#ff4d4d;border-radius:50%;animation:lampeggio 1.2s infinite}
+@keyframes lampeggio{0%,100%{opacity:1}50%{opacity:.2}}
+.news-strip{background:#f4f7fa;padding:10px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;border-bottom:1px solid #dce4ec}
+.news-card{background:#fff;border:1px solid #dce4ec;padding:7px 9px;display:flex;gap:8px;align-items:center;border-radius:3px}
+.news-icon{width:36px;height:36px;background:#00529b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1rem;border-radius:3px;flex-shrink:0}
+.news-text{font-size:.74rem;font-weight:600;color:#222;line-height:1.25}
+.content-area{padding:16px 18px}
+.section-head{border-left:3px solid #00529b;padding-left:10px;margin-bottom:6px;font-size:1.12rem;font-weight:700;color:#002b52}
+.section-desc{color:#666;font-size:.8rem;margin-bottom:14px}
+.main-split{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start;margin-bottom:20px}
+.search-panel{background:#00447c;border-radius:4px;padding:12px 15px;color:#fff;margin-bottom:0}
+.search-panel label{display:block;font-weight:600;margin-bottom:7px;font-size:.82rem}
+.search-row{display:flex;gap:6px}
+.search-row input{flex:1;padding:7px 10px;border:none;border-radius:3px;font-size:.82rem}
+.search-row button{background:#0088cc;color:#fff;border:none;padding:0 14px;font-weight:bold;font-size:.75rem;border-radius:3px;cursor:pointer;text-transform:uppercase}
+.news-col{background:#f8fafc;border:1px solid #dce4ec;border-radius:4px;padding:12px}
+.news-col-head{font-size:.82rem;font-weight:800;color:#002b52;text-transform:uppercase;border-bottom:2px solid #00529b;padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.news-col-head span{font-size:.68rem;background:#e63946;color:#fff;padding:1px 6px;border-radius:3px}
+.v-news{display:flex;flex-direction:column;gap:8px}
+.v-news-item{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #0088cc;padding:8px;border-radius:3px;font-size:.76rem;line-height:1.35;color:#222;display:flex;gap:9px;align-items:center;cursor:pointer}
+.v-news-img{width:64px;height:52px;object-fit:cover;border-radius:3px;flex-shrink:0;background:#dbeafe}
+.v-news-body{flex:1;min-width:0}
+.v-news-item strong{display:block;color:#00529b;font-size:.79rem;margin-bottom:2px}
+.v-news-item small{display:block;color:#64748b;font-size:.68rem;margin-top:2px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.meteo-table{width:100%;border-collapse:collapse;font-size:.84rem}
+.meteo-table th{background:#00529b;color:#fff;padding:8px 10px;text-align:left;font-size:.78rem}
+.meteo-table td{padding:8px 10px;border-bottom:1px solid #eee}
+.cam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cam-link{display:block;padding:10px 12px;border:1px solid #dce4ec;border-left:3px solid #00529b;text-decoration:none;color:#222;border-radius:3px;font-size:.82rem;cursor:pointer}
+.cam-link strong{display:block;color:#00529b;margin-bottom:3px;font-size:.85rem}
+.cam-link span{font-size:.74rem;color:#666}
+.live-bar{text-align:center;font-size:.76rem;color:#555;background:#f4f7fa;padding:6px;border-radius:4px;border:1px solid #dce4ec}
+.forum-top{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#f1f5f9;border:1px solid #334155;padding:10px 14px;border-radius:4px;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.forum-btn{background:#0284c7;color:#fff;border:none;padding:6px 12px;border-radius:3px;font-size:.76rem;font-weight:700;cursor:pointer}
+.forum-btn.red{background:#c84b31}
+.forum-cat{border:1px solid #334155;border-radius:4px;overflow:hidden;margin-bottom:18px;background:#0f172a}
+.forum-head{display:grid;grid-template-columns:1fr 85px 85px 210px;background:#c84b31;color:#fff;font-size:.72rem;font-weight:800;padding:8px 12px;text-transform:uppercase;letter-spacing:.3px}
+.forum-row{display:grid;grid-template-columns:1fr 85px 85px 210px;border-bottom:1px solid #1e293b;padding:10px 12px;align-items:center;font-size:.78rem;transition:.15s;background:#0f172a;color:#e2e8f0}
+.forum-row:hover{background:#1e293b}
+.forum-room{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.forum-ico{width:32px;height:32px;border-radius:50%;border:1px solid #334155;display:flex;align-items:center;justify-content:center;color:#38bdf8;font-weight:bold;flex-shrink:0;background:#1e293b}
+.forum-room strong{color:#38bdf8;font-size:.86rem;display:block;margin-bottom:2px}
+.forum-room p{color:#cbd5e1;font-size:.74rem;line-height:1.3}
+.forum-stat{text-align:center;font-weight:700;color:#f8fafc}
+.forum-last{font-size:.72rem;color:#94a3b8;line-height:1.3}
+.forum-last span{color:#38bdf8;font-weight:700;cursor:pointer}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#0f172a;color:#f1f5f9;border:1px solid #334155;max-width:420px;width:100%;border-radius:5px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.4)}
+.modal-box input{width:100%;padding:8px;margin-bottom:8px;border:1px solid #334155;background:#1e293b;color:#fff;border-radius:3px}
+
+footer{padding:12px 18px;background:#f4f7fa;border-top:1px solid #dce4ec;font-size:.72rem;color:#666;text-align:center;margin-top:20px}
+@media(max-width:768px){
+header{padding:7px 10px;gap:5px}
+.site-logo{height:62px;max-width:165px;margin:-12px 0;mix-blend-mode:multiply;clip-path:inset(18% 0 18% 0)}
+.logo-sub{display:none}
+.header-right{gap:5px}
+.ext-stack{flex-direction:column;gap:2px}
+.mini-ext{padding:1px 5px;font-size:.6rem}
+#data-oggi{font-size:.62rem}
+.nav-item{padding:7px 4px;font-size:.62rem;letter-spacing:0}
+.ticker-wrap{padding:6px 10px;font-size:.82rem}
+.content-area{padding:12px}
+.section-head{font-size:.98rem}
+.section-desc{font-size:.74rem;margin-bottom:10px}
+.main-split{grid-template-columns:1fr;gap:12px}
+.forum-head{display:none}
+.forum-row{grid-template-columns:1fr;gap:6px}
+.forum-stat{text-align:left;font-size:.7rem;color:#666}
+}
+
+
+/* Ingrandisce l'intestazione "Notizie Meteo Abruzzo Oggi" */
+.news-col-head {
+  font-size: 14px !important;
+  padding: 12px 15px !important;
+}
+
+/* Aumenta leggermente lo spazio interno e tra le notizie */
+.v-news {
+  gap: 13px !important;
+}
+
+.v-news-item {
+  padding: 12px !important;
+  gap: 14px !important;
+  align-items: flex-start !important;
+}
+
+/* Ingrandisce le immagini (foto1, foto2, foto3) */
+.v-news-img {
+  width: 95px !important;
+  height: 75px !important;
+  object-fit: cover !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ingrandisce il titolo della singola notizia */
+.v-news-body strong {
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+  display: block !important;
+  margin-bottom: 5px !important;
+}
+
+/* Ingrandisce il testo descrittivo */
+.v-news-body span {
+  font-size: 13.5px !important;
+  line-height: 1.4 !important;
+  display: block !important;
+  margin-bottom: 5px !important;
+}
+
+/* Ingrandisce leggermente la fonte e l'orario in basso */
+.v-news-body small {
+  font-size: 12px !important;
+}
+
+
+
+
+
+/* Contenitore della barra località sotto il menu blu */
+#webcam-dropdown {
+  max-width: 1200px;
+  margin: 8px auto 11px auto;
+  padding: 6px 10px;
+}
+
+/* Disposizione ordinata dei tasti (si adatta automaticamente) */
 .dropdown-grid {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 7px;
-  overflow-x: auto;
-  padding-bottom: 5px;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
+
+/* Estetica dei singoli tasti delle località */
 .dropdown-grid a {
   display: inline-flex;
   align-items: center;
-  white-space: nowrap;
-  flex-shrink: 0;
-  background: var(--card-bg);
-  color: #e2e8f0;
-  border: 1px solid var(--border-subtle);
-  border-bottom: 2px solid #0284c7;
-  border-radius: 18px;
-  padding: 6px 13px;
-  font-size: 11.8px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  color: #0b4f8a;
+  border: 1px solid #bae6fd;
+  border-bottom: 2.5px solid #0284c7;
+  border-radius: 20px; /* Forma a pillola moderna */
+  padding: 6px 14px;
+  font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 4px rgba(11, 79, 138, 0.08);
   transition: all 0.2s ease;
 }
+
+/* Piccolo pallino rosso LIVE a sinistra del nome */
+.dropdown-grid a::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+/* Effetto al passaggio del mouse */
+.dropdown-grid a:hover {
+  background: #0b4f8a;
+  color: #ffffff;
+  border-color: #0b4f8a;
+  border-bottom-color: #38bdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(11, 79, 138, 0.2);
+}
+
+.dropdown-grid a:hover::before {
+  background-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+
+
+
+
+
+
+/* Contenitore della barra località sotto il menu blu */
+#webcam-dropdown {
+  max-width: 1140px;
+  margin: 8px auto 12px auto;
+  padding: 4px 10px;
+}
+
+/* Disposizione su una singola riga orizzontale */
+.dropdown-grid {
+  display: flex;
+  flex-wrap: nowrap; /* Forza tutti i tasti su una sola riga */
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  overflow-x: auto; /* Permette di scorrere lateralmente su schermi stretti */
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+/* Estetica compatta dei singoli tasti in linea */
+.dropdown-grid a {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap; /* Evita che il nome della località vada a capo su 2 righe */
+  flex-shrink: 0;      /* Impedisce ai tasti di schiacciarsi */
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  color: #0b4f8a;
+  border: 1px solid #bae6fd;
+  border-bottom: 2px solid #0284c7;
+  border-radius: 16px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(11, 79, 138, 0.08);
+  transition: all 0.2s ease;
+}
+
+/* Piccolo pallino rosso LIVE a sinistra del nome */
 .dropdown-grid a::before {
   content: "";
   width: 6px;
   height: 6px;
   background-color: #ef4444;
   border-radius: 50%;
-  margin-right: 7px;
+  margin-right: 6px;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
 }
+
+/* Effetto al passaggio del mouse */
 .dropdown-grid a:hover {
-  background: var(--accent-cyan);
-  color: #0f172a;
-  border-color: var(--accent-cyan);
+  background: #0b4f8a;
+  color: #ffffff;
+  border-color: #0b4f8a;
+  border-bottom-color: #38bdf8;
   transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(11, 79, 138, 0.2);
 }
-.dropdown-grid a:hover::before { background-color: #0f172a; }
 
-/* Card dinamiche neve e status */
-#griglia-altezza-neve > div,
-#contenitore-meteo > div {
-  background: #1c242e !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-radius: 8px !important;
+.dropdown-grid a:hover::before {
+  background-color: #38bdf8;
 }
-#contenitore-meteo h2, #contenitore-meteo h3, #contenitore-meteo strong { font-size: 13px !important; margin-bottom: 2px !important; }
-#contenitore-meteo p, #contenitore-meteo div, #contenitore-meteo span { font-size: 11.5px !important; line-height: 1.3 !important; }
 
-div:has(> #griglia-altezza-neve) {
-  background: var(--card-bg) !important;
-  border: 1px solid var(--border-subtle) !important;
-  padding: 10px 14px !important;
-  margin: 12px auto !important;
-  border-radius: 10px !important;
-}
-div:has(> #griglia-altezza-neve) > div:first-child {
-  border-bottom: 1px solid var(--border-subtle) !important;
-  margin-bottom: 8px !important;
-  padding-bottom: 6px !important;
-}
-div:has(> #griglia-altezza-neve) strong { color: var(--accent-cyan) !important; }
-#griglia-altezza-neve { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important; gap: 7px !important; }
-#griglia-altezza-neve > div { padding: 7px 6px !important; text-align: center; }
 
-/* Breadcrumb, Live e Animazione Neve */
-.breadcrumb {
-  padding: 8px 18px;
-  font-size: .72rem;
-  color: var(--text-muted);
-  background: #18202b;
-  border-bottom: 1px solid var(--border-subtle);
+iframe[src*="windy"] {
+  pointer-events: none !important;
+}
+
+  
+
+
+/* Sezione Siti Esterni in stile AbruzzoMeteo */
+.footer-siti-esterni {
+  background-color: #2b2d30;
+  color: #ffffff;
+  padding: 25px 20px;
+  margin-top: 30px;
+  font-family: sans-serif;
+}
+
+.footer-siti-container {
+  max-width: 1140px;
+  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 30px;
 }
-.live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(239, 68, 68, 0.15);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: .65rem;
-  font-weight: 800;
-  letter-spacing: .4px;
-  text-transform: uppercase;
-  white-space: nowrap;
+
+.footer-col {
+  min-width: 240px;
+  max-width: 320px;
 }
-.live-dot { width: 6px; height: 6px; background: #ef4444; border-radius: 50%; animation: lampeggio 1.2s infinite; }
-@keyframes lampeggio { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
 
-.neve-lampeggiante { display: inline-block; animation: lampeggioNeve 1s infinite ease-in-out; text-shadow: 0 0 8px #38bdf8, 0 0 14px #ffffff; }
-.neve-attiva { color: #38bdf8 !important; font-weight: 700; animation: lampeggioNeve 1.2s infinite ease-in-out; }
-@keyframes lampeggioNeve { 0%, 100% { opacity: 1; transform: scale(1.08); } 50% { opacity: 0.35; transform: scale(0.96); } }
+.footer-col h4 {
+  display: inline-block;
+  background-color: #0284c7; /* Etichetta azzurra come nello screenshot */
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 12px;
+  margin: 0 0 12px 0;
+  border-radius: 2px;
+}
 
-/* Contenuti principali e Ricerca */
-.content-area { padding: 18px; }
-.section-head { border-left: 3px solid var(--accent-cyan); padding-left: 10px; margin-bottom: 6px; font-size: 1.15rem; font-weight: 700; color: #ffffff; }
-.section-desc { color: var(--text-muted); font-size: .82rem; margin-bottom: 16px; }
-.main-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; margin-bottom: 20px; }
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid #0284c7; /* Riga azzurra sotto il titolo */
+}
 
-.search-panel { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px 16px; color: var(--text-main); }
-.search-panel label { display: block; font-weight: 600; margin-bottom: 8px; font-size: .84rem; color: #e2e8f0; }
-.search-row { display: flex; gap: 8px; }
-.search-row input { flex: 1; padding: 9px 12px; border: 1px solid #334155; background: #141b24; color: #ffffff; border-radius: 6px; font-size: .84rem; }
-.search-row button { background: #0284c7; color: #fff; border: none; padding: 0 16px; font-weight: 700; font-size: .76rem; border-radius: 6px; cursor: pointer; text-transform: uppercase; transition: .2s; }
-.search-row button:hover { background: #0ea5e9; }
+.footer-col ul li {
+  border-bottom: 1px solid #3f4246;
+}
 
-iframe[src*="windy"] { pointer-events: none !important; }
+.footer-col ul li a {
+  display: block;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 13.5px;
+  padding: 9px 4px;
+  transition: color 0.2s, padding-left 0.2s;
+}
 
-/* Colonna Notizie */
-.news-col { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px; }
-.news-col-head { font-size: 14px !important; font-weight: 800; color: #ffffff; text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); padding: 8px 4px 12px 4px !important; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-.news-col-head span { font-size: .68rem; background: #ef4444; color: #fff; padding: 2px 7px; border-radius: 4px; }
-.v-news { display: flex; flex-direction: column; gap: 13px !important; }
-.v-news-item { background: #1c242e; border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-cyan); padding: 12px !important; border-radius: 8px; font-size: .78rem; line-height: 1.4; color: var(--text-main); display: flex; gap: 14px !important; align-items: flex-start !important; cursor: pointer; transition: .2s; }
-.v-news-item:hover { background: var(--card-hover); }
-.v-news-img { width: 95px !important; height: 75px !important; object-fit: cover !important; border-radius: 6px !important; flex-shrink: 0 !important; background: #0f172a; }
-.v-news-body { flex: 1; min-width: 0; }
-.v-news-body strong { font-size: 15px !important; line-height: 1.3 !important; display: block !important; margin-bottom: 5px !important; color: var(--accent-cyan); }
-.v-news-body span { font-size: 13.5px !important; line-height: 1.4 !important; display: block !important; margin-bottom: 5px !important; color: #cbd5e1; }
-.v-news-body small { font-size: 12px !important; color: var(--text-muted); display: block; }
-.vnews-live-status { font-size: 10px; color: var(--text-muted); margin: 8px 0 0; text-align: right; }
+.footer-col ul li a:hover {
+  color: #38bdf8;
+  padding-left: 8px;
+}
 
-.tab-content { display: none; }
-.tab-content.active { display: block; }
 
-/* Tabelle e Griglie */
-.meteo-table { width: 100%; border-collapse: collapse; font-size: .84rem; background: var(--card-bg); border-radius: 10px; overflow: hidden; }
-.meteo-table th { background: #1a232e; color: var(--accent-cyan); padding: 10px 12px; text-align: left; font-size: .78rem; text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); }
-.meteo-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); color: var(--text-main); }
-.meteo-table tr:hover td { background: var(--card-hover); }
 
-.cam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.cam-link { display: block; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-cyan); text-decoration: none; color: var(--text-main); border-radius: 8px; font-size: .82rem; cursor: pointer; transition: .2s; }
-.cam-link:hover { background: var(--card-hover); transform: translateY(-2px); }
-.cam-link strong { display: block; color: #ffffff; margin-bottom: 4px; font-size: .88rem; }
-.cam-link span { font-size: .75rem; color: var(--text-muted); }
+/* Mostra il logo grande e intero senza tagliarlo */
+.site-logo {
+  height: 95px !important; /* Puoi alzarlo a 105px o 110px se lo vuoi ancora più grande */
+  width: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
 
-.live-bar { text-align: center; font-size: .78rem; color: var(--text-muted); background: var(--card-bg); padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle); margin-bottom: 12px; }
+.logo-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
 
-/* Forum */
-.forum-top { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); color: #f1f5f9; border: 1px solid var(--border-subtle); padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-.forum-btn { background: #0284c7; color: #fff; border: none; padding: 7px 13px; border-radius: 6px; font-size: .76rem; font-weight: 700; cursor: pointer; }
-.forum-btn.red { background: #dc2626; }
-.forum-cat { border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; margin-bottom: 18px; background: var(--card-bg); }
-.forum-head { display: grid; grid-template-columns: 1fr 85px 85px 210px; background: #1a232e; color: var(--accent-cyan); font-size: .72rem; font-weight: 800; padding: 10px 12px; text-transform: uppercase; letter-spacing: .3px; border-bottom: 1px solid var(--border-subtle); }
-.forum-row { display: grid; grid-template-columns: 1fr 85px 85px 210px; border-bottom: 1px solid var(--border-subtle); padding: 11px 12px; align-items: center; font-size: .78rem; transition: .15s; background: var(--card-bg); color: #e2e8f0; }
-.forum-row:hover { background: var(--card-hover); }
-.forum-room { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-.forum-ico { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; color: var(--accent-cyan); font-weight: bold; flex-shrink: 0; background: #141b24; }
-.forum-room strong { color: var(--accent-cyan); font-size: .86rem; display: block; margin-bottom: 2px; }
-.forum-room p { color: var(--text-muted); font-size: .74rem; line-height: 1.3; }
-.forum-stat { text-align: center; font-weight: 700; color: #f8fafc; }
-.forum-last { font-size: .72rem; color: var(--text-muted); line-height: 1.3; }
-.forum-last span { color: var(--accent-cyan); font-weight: 700; cursor: pointer; }
+/* Ingrandisce solo "Bollettini neve, webcam e temperature live" */
+.logo-sub {
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  color: #1e493b !important;
+}
 
-.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 999; align-items: center; justify-content: center; padding: 15px; }
-.modal-box { background: var(--card-bg); color: #f1f5f9; border: 1px solid var(--border-subtle); max-width: 420px; width: 100%; border-radius: 10px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,.5); }
-.modal-box input { width: 100%; padding: 9px; margin-bottom: 8px; border: 1px solid #334155; background: #141b24; color: #fff; border-radius: 6px; }
 
-/* Footer Siti Esterni */
-.footer-siti-esterni { background-color: #141b24; color: #ffffff; padding: 25px 20px; margin-top: 20px; border-top: 1px solid var(--border-subtle); }
-.footer-siti-container { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; }
-.footer-col { min-width: 240px; max-width: 320px; }
-.footer-dropdown { max-width: 320px; }
-.footer-dropdown summary { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; background: #0284c7; color: #fff; font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 6px; user-select: none; }
-.footer-dropdown summary::-webkit-details-marker { display: none; }
-.footer-dropdown[open] summary span { transform: rotate(180deg); }
-.footer-dropdown ul { list-style: none; padding: 0; margin-top: 10px; border-top: 2px solid #0284c7; }
-.footer-dropdown ul li { border-bottom: 1px solid var(--border-subtle); }
-.footer-dropdown ul li a { display: block; color: #e2e8f0; text-decoration: none; font-size: 13.5px; padding: 9px 4px; transition: color 0.2s, padding-left 0.2s; }
-.footer-dropdown ul li a:hover { color: var(--accent-cyan); padding-left: 8px; }
+/* Allarga in verticale l'intera fascia bianca dell'intestazione */
+header {
+  height: auto !important;
+  min-height: 115px !important; /* Aumenta lo spazio verticale */
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
 
-footer { padding: 14px 18px; background: #1a232e; border-top: 1px solid var(--border-subtle); font-size: .74rem; color: var(--text-muted); text-align: center; }
+/* Assicura che il contenitore del logo non tagli l'immagine */
+.logo-box {
+  height: auto !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
 
-/* Mobile Responsive */
+/* Mostra il logo intero mantenendo le sue proporzioni naturali */
+img.site-logo {
+  height: 90px !important; /* Puoi portarlo a 100px o 110px se vuoi */
+  width: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Ingrandisce il sottotitolo accanto al logo */
+.logo-sub {
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  line-height: 1.3 !important;
+}
+
+
+
+
+
+
+
+/* Effetto lampeggiante per il simbolo della neve */
+.neve-lampeggiante {
+  display: inline-block;
+  animation: lampeggioNeve 1s infinite ease-in-out;
+  text-shadow: 0 0 8px #38bdf8, 0 0 14px #ffffff;
+}
+
+@keyframes lampeggioNeve {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+}
+
+
+
+
+
+
+/* Tasto e menu a tendina Acquisto Skipass */
+.skipass-dropdown {
+  position: relative;
+}
+
+.skipass-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 245px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 10px 22px rgba(0, 43, 82, 0.22);
+  z-index: 9999;
+  text-align: left;
+}
+
+/* Apre al passaggio del mouse su PC o quando ha classe .aperto su mobile */
+.skipass-dropdown:hover .skipass-menu,
+.skipass-dropdown.aperto .skipass-menu {
+  display: block;
+}
+
+.skipass-menu a {
+  display: block;
+  padding: 10px 14px;
+  color: #002b52;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: none;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.skipass-menu a:last-child {
+  border-bottom: none;
+}
+
+.skipass-menu a:hover {
+  background-color: #e0f2fe;
+  color: #00529b;
+}
+
+
 @media (max-width: 768px) {
-  header { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; min-height: 0 !important; padding: 9px 10px !important; }
-  header .logo-box { flex: 0 1 auto !important; gap: 0 !important; }
-  header img.site-logo { max-width: min(38vw, 145px) !important; max-height: 68px !important; height: auto !important; margin: 0 !important; }
-  header .logo-sub, header #data-oggi { display: none !important; }
-header .header-right { flex: 1 1 auto !important; flex-direction: column !important; align-items: flex-end !important; gap: 3px !important; }
-header .ext-stack { flex-direction: column !important; align-items: flex-end !important; gap: 3px !important; }
-header .mini-ext { padding: 3px 6px !important; font-size: 10px !important; }
-nav.main-nav { display: grid !important; grid-template-columns: repeat(8, minmax(0, 1fr)) !important; overflow: visible !important; }
-nav.main-nav .nav-item { display: flex !important; align-items: center; justify-content: center; min-height: 40px !important; padding: 5px 1px !important; font-size: 0 !important; line-height: 1.05 !important; white-space: normal !important; overflow-wrap: anywhere !important; }
-nav.main-nav .nav-item::after { display: block; width: 100%; font-size: clamp(7px, 2vw, 9px); line-height: 1.1; font-weight: 700; text-align: center; }
-nav.main-nav .nav-item:nth-child(1)::after { content: "HOME"; }
-nav.main-nav .nav-item:nth-child(2)::after { content: "IMPIANTI APERTI"; }
-nav.main-nav .nav-item:nth-child(3)::after { content: "WEBCAM"; }
-nav.main-nav .nav-item:nth-child(4)::after { content: "IMPIANTI"; }
-nav.main-nav .nav-item:nth-child(5)::after { content: "RADAR"; }
-nav.main-nav .nav-item:nth-child(6)::after { content: "COMMUNITY"; }
-nav.main-nav .nav-item:nth-child(7)::after { content: "SITI"; }
-nav.main-nav .nav-item:nth-child(8)::after { content: "SKIPASS"; }
-nav.main-nav .skipass-dropdown > span { display: none !important; }
-griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important; }
-.content-area { padding: 12px; }
-.main-split { grid-template-columns: 1fr; gap: 12px; }
-.forum-head { display: none; }
-.forum-row { grid-template-columns: 1fr; gap: 6px; }
-.forum-stat { text-align: left; font-size: .7rem; color: var(--text-muted); }
+  header {
+    flex-direction: column !important;
+    align-items: center !important;
+    height: auto !important;
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+
+  .logo-box {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .site-logo {
+    height: auto !important;
+    max-height: 85px !important;
+    width: auto !important;
+    max-width: 92% !important;
+    margin: 0 auto !important;
+    clip-path: none !important;
+    object-fit: contain !important;
+  }
 }
-  </style>
+
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    height: auto !important;
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+
+  .logo-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    width: 100% !important;
+  }
+
+  .site-logo {
+    height: auto !important;
+    max-height: 85px !important;
+    width: auto !important;
+    max-width: 92% !important;
+    margin: 0 !important;
+    clip-path: none !important;
+    object-fit: contain !important;
+  }
+}
+
+
+
+
+
+  
+
+  
+</style>
+
+
+
+  
 </head>
 <body>
 <div class="page-wrap">
 <div class="ticker-wrap"><div class="ticker" id="ticker-box">Caricamento dati meteo Abruzzo...</div></div>
-
 <header>
-  <div class="logo-box">
-    <img src="./logo.jpg" alt="Neve in Abruzzo" class="site-logo">
-    <div class="logo-sub">Bollettini neve, webcam e temperature live</div>
-  </div>
-  <div class="header-right">
-    <div class="ext-stack">
-      <div class="mini-ext hot"><span>MAX</span> <strong id="max-temp">--°C</strong> <span id="max-city">...</span></div>
-      <div class="mini-ext cold"><span>MIN</span> <strong id="min-temp">--°C</strong> <span id="min-city">...</span></div>
-    </div>
-    <div id="data-oggi"></div>
-  </div>
+<div class="logo-box">
+<img src="./logo.jpg" alt="Neve in Abruzzo" class="site-logo">
+<div class="logo-sub">Bollettini neve, webcam e temperature live</div>
+</div>
+<div class="header-right">
+<div class="ext-stack">
+<div class="mini-ext hot"><span>MAX</span> <strong id="max-temp">--°C</strong> <span id="max-city">...</span></div>
+<div class="mini-ext cold"><span>MIN</span> <strong id="min-temp">--°C</strong> <span id="min-city">...</span></div>
+</div>
+<div id="data-oggi"></div>
+</div>
 </header>
 
-<nav class="main-nav">
-  <div class="nav-item active" onclick="apriSezione('home')">Home</div>
-  <div class="nav-item" onclick="window.location.href='impianti.html'">Impianti Aperti</div>
-  <div class="nav-item" onclick="apriSezione('webcam')">Webcam</div>
-  <div class="nav-item" onclick="apriSezione('bollettino')">Comprensori</div>
-  <div class="nav-item" onclick="apriSezione('radar')">Radar Live</div>
-  <div class="nav-item" onclick="apriSezione('community')">Community</div>
-  <div class="nav-item" onclick="document.getElementById('siti-esterni-footer').scrollIntoView({behavior: 'smooth'})">Siti esterni</div>
-  <div class="nav-item skipass-dropdown">
-    <span>Acquisto Skipass ▾</span>
-    <div class="skipass-menu">
-      <a href="https://dahu.online" target="_blank" rel="noopener">🎟 Roccaraso - Alto Sangro</a>
-      <a href="https://axess.shop" target="_blank" rel="noopener">🎟 Campo Felice</a>
-      <a href="https://ovindolimagnola.it" target="_blank" rel="noopener">🎟 Ovindoli - Monte Magnola</a>
-      <a href="https://axess.shop" target="_blank" rel="noopener">🎟 Campo Imperatore</a>
-      <a href="https://majellettawe.it" target="_blank" rel="noopener">🎟 Passolanciano - Majelletta</a>
-      <a href="https://pescasseroliski.com" target="_blank" rel="noopener">🎟 Pescasseroli</a>
-      <a href="https://pratiditivo.it" target="_blank" rel="noopener">🎟 Prati di Tivo</a>
-      <a href="https://vallefura.it" target="_blank" rel="noopener">🎟 Pescocostanzo - Vallefura</a>
-    </div>
-  </div>
-</nav>
 
-<div id="webcam-dropdown" class="dropdown-menu">
-  <div class="dropdown-grid">
-    <a href="#" onclick="apriWebcamSuWindy('Roccaraso - Aremogna Pizzalto', 'https://turismometeo.it', 'pagina'); return false;">Roccaraso - Alto Sangro</a>
-    <a href="#" onclick="apriWebcamSuWindy('Campo Felice - Piste da Sci', 'https://turismometeo.it', 'pagina'); return false;">Campo Felice</a>
-    <a href="#" onclick="apriWebcamSuWindy('Ovindoli - Altopiano delle Rocche', 'https://turismometeo.it', 'pagina'); return false;">Ovindoli - Monte Magnola</a>
-    <a href="#" onclick="apriWebcamSuWindy('Campo Imperatore - Gran Sasso', 'https://turismometeo.it', 'pagina'); return false;">Campo Imperatore</a>
-    <a href="#" onclick="apriWebcamSuWindy('Passolanciano - Majelletta', 'https://turismometeo.it', 'pagina'); return false;">Passolanciano - Majelletta</a>
-    <a href="#" onclick="apriWebcamSuWindy('Pescasseroli - Vallecupa', 'https://turismometeo.it', 'pagina'); return false;">Pescasseroli</a>
-    <a href="#" onclick="apriWebcamSuWindy('Prati di Tivo - Gran Sasso', 'https://turismometeo.it', 'pagina'); return false;">Prati di Tivo</a>
-    <a href="#" onclick="apriWebcamSuWindy('Campo di Giove - Majella', 'https://turismometeo.it', 'pagina'); return false;">Campo di Giove</a>
-    <a href="#" onclick="apriWebcamSuWindy('Pescocostanzo - Alto Sangro', 'https://turismometeo.it', 'pagina'); return false;">Pescocostanzo</a>
-    <a href="#" onclick="apriWebcamSuWindy('Scanno - Monte Rotondo', 'https://turismometeo.it', 'pagina'); return false;">Scanno - Monte Rotondo</a>
+  
+  
+<nav class="main-nav">
+<div class="nav-item active" onclick="apriSezione('home')">Home</div>
+<div class="nav-item" onclick="window.location.href='impianti.html'">Impianti Aperti</div>
+<div class="nav-item" onclick="apriSezione('webcam')">Webcam</div>
+<div class="nav-item" onclick="apriSezione('bollettino')">Comprensori</div>
+<div class="nav-item" onclick="apriSezione('radar')">Radar Live</div>
+<div class="nav-item" onclick="apriSezione('community')">Community</div>
+<div class="nav-item" onclick="document.getElementById('siti-esterni-footer').scrollIntoView({behavior: 'smooth'})">Siti esterni</div>
+<div class="nav-item skipass-dropdown">
+  <span>Acquisto Skipass ▾</span>
+  <div class="skipass-menu">
+    <a href="https://dahu.online" target="_blank" rel="noopener">🎟 Roccaraso - Alto Sangro</a>
+    <a href="https://axess.shop" target="_blank" rel="noopener">🎟 Campo Felice</a>
+    <a href="https://ovindolimagnola.it" target="_blank" rel="noopener">🎟 Ovindoli - Monte Magnola</a>
+    <a href="https://axess.shop" target="_blank" rel="noopener">🎟 Campo Imperatore</a>
+    <a href="https://majellettawe.it" target="_blank" rel="noopener">🎟 Passolanciano - Majelletta</a>
+    <a href="https://pescasseroliski.com" target="_blank" rel="noopener">🎟 Pescasseroli</a>
+    <a href="https://pratiditivo.it" target="_blank" rel="noopener">🎟 Prati di Tivo</a>
+    <a href="https://vallefura.it" target="_blank" rel="noopener">🎟 Pescocostanzo - Vallefura</a>
   </div>
 </div>
 
+
+
+
+  
+
+
+  
+</nav>
+
+
+  
+<div id="webcam-dropdown" class="dropdown-menu">
+  <div class="dropdown-grid">
+    <a href="#" onclick="apriWebcamSuWindy('Roccaraso - Aremogna Pizzalto', 'https://www.turismometeo.it/webcam/roccaraso-aremogna-pizzalto-aq', 'pagina'); return false;">Roccaraso - Alto Sangro</a>
+    <a href="#" onclick="apriWebcamSuWindy('Campo Felice - Piste da Sci', 'https://turismometeo.it', 'pagina'); return false;">Campo Felice</a>
+    <a href="#" onclick="apriWebcamSuWindy('Ovindoli - Altopiano delle Rocche', 'https://www.turismometeo.it/webcam/rocca-di-cambio-campo-felice-via-duca-degli-abruzzi-aq', 'pagina'); return false;">Ovindoli - Monte Magnola</a>
+    <a href="#" onclick="apriWebcamSuWindy('Campo Imperatore - Gran Sasso', 'https://www.turismometeo.it/webcam', 'pagina'); return false;">Campo Imperatore</a>
+    <a href="#" onclick="apriWebcamSuWindy('Passolanciano - Majelletta', 'https://www.turismometeo.it/webcam', 'pagina'); return false;">Passolanciano - Majelletta</a>
+    <a href="#" onclick="apriWebcamSuWindy('Pescasseroli - Vallecupa', 'https://turismometeo.it', 'pagina'); return false;">Pescasseroli</a>
+    <a href="#" onclick="apriWebcamSuWindy('Prati di Tivo - Gran Sasso', 'https://www.turismometeo.it/webcam', 'pagina'); return false;">Prati di Tivo</a>
+    <a href="#" onclick="apriWebcamSuWindy('Campo di Giove - Majella', 'https://www.turismometeo.it/webcam', 'pagina'); return false;">Campo di Giove</a>
+    <a href="#" onclick="apriWebcamSuWindy('Pescocostanzo - Alto Sangro', 'https://www.turismometeo.it/webcam/rivisondoli-scuola-sci-monte-pratello-aq', 'pagina'); return false;">Pescocostanzo</a>
+    <a href="#" onclick="apriWebcamSuWindy('Scanno - Monte Rotondo', 'https://www.turismometeo.it/webcam', 'pagina'); return false;">Scanno - Monte Rotondo</a>
+  </div>
+</div>
+
+
 <!-- BOX ALLERTA NEVE ROCCARASO (3 GIORNI) -->
-<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(135deg, #0d4771 0%, #1c242e 100%); color: #ffffff; padding: 14px 20px; margin: 15px auto; max-width: 1200px; border-radius: 10px; border: 1px solid rgba(56,189,248,0.25); border-left: 5px solid #38bdf8; box-shadow: 0 4px 12px rgba(0,0,0,0.3); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(90deg, #004e92 0%, #000428 100%); color: #ffffff; padding: 14px 20px; margin: 15px auto; max-width: 1200px; border-radius: 6px; border-left: 6px solid #38bdf8; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-family: sans-serif; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
   <div style="display: flex; align-items: center; gap: 12px;">
     <span style="font-size: 24px;">❄️</span>
     <div>
-      <strong style="font-size: 15px; display: block; letter-spacing: 0.3px; color: #ffffff;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
-      <span id="testo-alert-neve" style="font-size: 13.5px; color: #bae6fd;">Verifica accumuli in corso...</span>
+      <strong style="font-size: 16px; display: block; letter-spacing: 0.3px;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
+      <span id="testo-alert-neve" style="font-size: 14px; color: #e0f2fe;">Verifica accumuli in corso...</span>
     </div>
   </div>
-  <div style="display: flex; align-items: center; gap: 8px;">
-    <span class="live-pill"><span class="live-dot"></span>Dati LIVE</span>
-    <span style="background-color: #38bdf8; color: #0f172a; font-weight: 800; font-size: 11.5px; padding: 4px 11px; border-radius: 20px; text-transform: uppercase;">
-      Previsione 72h
-    </span>
-  </div>
+  <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
+    Previsione 72h
+  </span>
 </div>
 
-<!-- PANNELLO ALTEZZA NEVE AL SUOLO -->
-<div style="background: #242d37; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px 20px; margin: 15px auto; max-width: 1200px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;">
-    <strong style="color: #38bdf8; font-size: 14.5px; display: flex; align-items: center; gap: 6px;">
+<!-- PANNELLO ALTEZZA NEVE AL SUOLO (ALTO SANGRO & DINTORNI) -->
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 20px; margin: 15px auto; max-width: 1200px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-family: sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+    <strong style="color: #004e92; font-size: 15px; display: flex; align-items: center; gap: 6px;">
       📏 ALTEZZA NEVE AL SUOLO (DATI IN TEMPO REALE)
     </strong>
-    <span style="font-size: 12px; color: #8fa1b3;">Dati rilevati per quota</span>
+    <span style="font-size: 12px; color: #64748b;">Dati rilevati per quota</span>
   </div>
+  
   <div id="griglia-altezza-neve" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px;">
-    <div style="font-size: 13px; color: #8fa1b3;">Caricamento dati neve...</div>
+    <div style="font-size: 13px; color: #64748b;">Caricamento dati neve...</div>
   </div>
 </div>
 
-<!-- CONTENITORE CARD BOLLETTINO NEVE -->
+
+  
+
+<!-- BOX ALLERTA NEVE ROCCARASO (3 GIORNI) -->
+<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(90deg, #004e92 0%, #000428 100%); color: #ffffff; padding: 14px 20px; margin: 15px auto; max-width: 1200px; border-radius: 6px; border-left: 6px solid #38bdf8; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-family: sans-serif; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <span style="font-size: 24px;">❄️</span>
+    <div>
+      <strong style="font-size: 16px; display: block; letter-spacing: 0.3px;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
+      <span id="testo-alert-neve" style="font-size: 14px; color: #e0f2fe;">Verifica accumuli in corso...</span>
+    </div>
+  </div>
+  <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
+    Previsione 72h
+  </span>
+</div>
+
+
+
+  
+
+<!-- Contenitore per le card da status.js -->
 <div id="contenitore-meteo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; max-width: 1200px; margin: 20px auto; padding: 0 15px;">
   Caricamento bollettino neve...
 </div>
+
+
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
 <div class="content-area">
 <h1 class="section-head" id="titolo-pagina">Meteo Abruzzo Live</h1>
 <p class="section-desc">Monitoraggio in tempo reale delle temperature, estremi termici e webcam delle principali località abruzzesi.</p>
@@ -495,18 +733,17 @@ griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !importa
 <div class="search-panel">
 <label>Cerca una località italiana (es. Tagliacozzo, Napoli, Milano, Roccaraso...):</label>
 <div class="search-row" id="search-input-box"></div>
-<div id="risultato-ricerca" style="display:none;margin-top:12px;background:#1c242e;color:#f1f5f9;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #38bdf8"></div>
+<div id="risultato-ricerca" style="display:none;margin-top:10px;background:#fff;color:#222;padding:12px 14px;border-radius:4px;border-left:4px solid #4cc9f0"></div>
 </div>
 
-<div style="margin-top:14px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;background:#242d37">
-<div style="background:linear-gradient(135deg, #0d4771 0%, #26616d 100%);color:#fff;padding:9px 14px;font-size:.8rem;font-weight:700;display:flex;justify-content:space-between;align-items:center">
+<div style="margin-top:14px;border:1px solid #dce4ec;border-radius:4px;overflow:hidden;background:#fff">
+<div style="background:#00529b;color:#fff;padding:7px 12px;font-size:.78rem;font-weight:700;display:flex;justify-content:space-between;align-items:center">
 <span>🌍 Mappa Meteo & Vento Live — Italia</span>
-<span id="windy-ext-btn" style="color:#7dd3fc;font-size:.72rem;cursor:pointer">Apri a schermo intero ↗</span>
+<span id="windy-ext-btn" style="color:#4cc9f0;font-size:.7rem;cursor:pointer">Apri a schermo intero ↗</span>
 </div>
 <div id="windy-box"></div>
 </div>
 </div>
-
 <aside class="news-col">
 <div class="news-col-head">Notizie Meteo Abruzzo Oggi <span>LIVE</span></div>
 <div class="v-news">
@@ -528,7 +765,7 @@ griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !importa
 </div>
 </div>
 
-<div class="v-news-item" style="border-left-color:#f87171" onclick="apriNews(3)">
+<div class="v-news-item" style="border-left-color:#e63946" onclick="apriNews(3)">
 <img class="v-news-img" src="./foto3.jpg" alt="Costa Adriatica">
 <div class="v-news-body">
 <strong id="vnews-3-titolo">Caricamento allerte Abruzzo…</strong>
@@ -539,6 +776,7 @@ griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !importa
 </div>
 </aside>
 </div>
+
 <div id="tab-home" class="tab-content active">
 <div class="live-bar" id="last-update">Connessione alle stazioni meteo...</div>
 </div>
@@ -564,19 +802,21 @@ griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !importa
 </div>
 
 <div id="tab-radar" class="tab-content">
-  <div style="background:#242d37;color:#f1f5f9;border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;margin-bottom:16px">
-    <div style="background:linear-gradient(135deg, #0d4771 0%, #26616d 100%);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+  <div style="background:#0f172a;color:#f1f5f9;border:1px solid #334155;border-radius:4px;overflow:hidden;margin-bottom:16px">
+    <div style="background:#00529b;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <strong style="font-size:.85rem">📡 Radar Precipitazioni Live — Abruzzo e Italia (Animato)</strong>
-      <span style="background:rgba(20,27,36,0.75);padding:3px 9px;border-radius:12px;font-size:.72rem;font-weight:700;color:#38bdf8">Scansione Radar in tempo reale</span>
+      <span style="background:#002b52;padding:3px 8px;border-radius:3px;font-size:.72rem;font-weight:700;color:#38bdf8">Scansione Radar in tempo reale</span>
     </div>
     <div id="radar-box"></div>
-    <div style="padding:9px 14px;background:#1c242e;font-size:.72rem;color:#8fa1b3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+    <div style="padding:8px 14px;background:#1e293b;font-size:.72rem;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
       <span>Rete Radar Meteorologica Nazionale & Europea — Premere ▶ in basso a sinistra nella mappa per animare</span>
       <span>Intensità: <strong style="color:#38bdf8">Pioggia/Neve debole</strong> • <strong style="color:#4ade80">Moderata</strong> • <strong style="color:#facc15">Forte</strong> • <strong style="color:#f87171">Nubifragio</strong></span>
     </div>
   </div>
 </div>
 
+
+  
 <div id="tab-community" class="tab-content">
 <div class="forum-top">
 <div id="forum-user-bar" style="font-size:.8rem;color:#f1f5f9">Benvenuto ospite! Accedi o registrati per aprire nuove discussioni.</div>
@@ -596,21 +836,442 @@ griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !importa
 <div id="forum-stanze-body"></div>
 </div>
 
-<div id="forum-stanza-aperta" style="display:none;background:#242d37;padding:14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08)">
+  
+<div id="forum-stanza-aperta" style="display:none;background:#0f172a;padding:14px;border-radius:5px;border:1px solid #334155">
+
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
 <button class="forum-btn" onclick="chiudiStanza()">← Torna alle stanze del Forum</button>
 <button class="forum-btn red" onclick="nuovoPostPrompt()">+ Nuova Discussione</button>
 </div>
-<h3 id="stanza-titolo" style="color:#f8fafc;margin-bottom:10px;border-left:3px solid #38bdf8;padding-left:8px"></h3>
+<h3 id="stanza-titolo" style="color:#f8fafc;margin-bottom:10px;border-left:3px solid #c84b31;padding-left:8px"></h3>
+
 <div id="stanza-messaggi" style="display:flex;flex-direction:column;gap:8px"></div>
 </div>
 </div>
 </div>
-
-<div class="breadcrumb">
-  <span>Home › Previsioni Meteo › Italia › <strong>Abruzzo</strong></span>
+<footer>Neve in Abruzzo • Dati meteo aggiornati automaticamente</footer>
 </div>
 
+<div class="modal-bg" id="auth-modal">
+<div class="modal-box" id="auth-modal-box"></div>
+</div>
+<script>
+const SB_KEY = "sb_publishable_aAldol4hiE3WKd-yqOSAvQ_oEwWsoEZ";
+
+document.getElementById("search-input-box").innerHTML='<input type="text" id="filtro-citta" placeholder="Scrivi il nome del comune e premi Invio..." onkeydown="if(event.key===\'Enter\')cercaLocalitaLive()"><button onclick="cercaLocalitaLive()">Cerca</button>';
+document.getElementById("auth-modal-box").innerHTML='<h3 id="auth-title" style="color:#002b52;margin-bottom:10px">Registrazione Community</h3><input type="text" id="auth-user" placeholder="Nome utente (es. MeteoAquila)"><input type="email" id="auth-email" placeholder="Email"><input type="password" id="auth-pass" placeholder="Password (minimo 6 caratteri)"><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px"><button class="forum-btn" style="background:#64748b" onclick="document.getElementById(\'auth-modal\').style.display=\'none\'">Annulla</button><button class="forum-btn red" onclick="confermaAuth()">Conferma</button></div>';
+
+const isMobile=window.innerWidth<=768;
+const oggi=isMobile?new Date().toLocaleDateString('it-IT'):new Date().toLocaleDateString('it-IT',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+document.getElementById('data-oggi').textContent=oggi.charAt(0).toUpperCase()+oggi.slice(1);
+document.getElementById('titolo-pagina').textContent='Meteo Abruzzo '+oggi;
+function apriSezione(nome){
+document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+document.getElementById('tab-'+nome).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+const idx={home:0,tabella:1,webcam:2,bollettino:3,radar:4,community:5}[nome];
+if(idx!==undefined){
+document.querySelectorAll('.nav-item')[idx].classList.add('active');
+}
+const isFull=(nome==='community' || nome==='radar');
+document.querySelector('.news-strip').style.display=isFull?'none':'grid';
+document.querySelector('.main-split').style.display=isFull?'none':'grid';
+document.getElementById('titolo-pagina').style.display=isFull?'none':'block';
+document.querySelector('.section-desc').style.display=isFull?'none':'block';
+history.replaceState(null,'','#'+nome);
+}
+
+const sezIniziale=location.hash.replace('#','');
+if(['home','tabella','webcam','bollettino','radar','community'].includes(sezIniziale)){
+apriSezione(sezIniziale);
+}
+
+
+
+
+
+function iconaMeteo(c){
+if(c===undefined||c===null||c===0)return'<span style="color:#facc15;text-shadow:0 0 4px rgba(250,204,21,.6)">☀️</span>';
+if(c===1)return'🌤️';
+if(c===2)return'⛅';
+if(c===3)return'☁️';
+if(c===45||c===48)return'🌫️';
+if(c>=51&&c<=67)return'🌧️';
+if((c>=71&&c<=77)||c===85||c===86)return'<span style="color:#7dd3fc">❄️</span>';
+if(c>=80&&c<=82)return'🌦️';
+if(c>=95)return'⛈️';
+return'🌤️';
+}
+
+function descriviMeteo(c){
+if(c===undefined||c===null||c===0)return'<span style="color:#eab308">☀️</span> Cielo sereno';
+if(c===1)return'🌤️ Poco nuvoloso';
+if(c===2)return'⛅ Parzialmente nuvoloso';
+if(c===3)return'☁️ Nuvoloso / Coperto';
+if(c===45||c===48)return'🌫️ Nebbia o foschia';
+if(c>=51&&c<=67)return'🌧️ Pioggia';
+if((c>=71&&c<=77)||c===85||c===86)return'<span style="color:#0284c7">❄️</span> Neve in corso';
+if(c>=80&&c<=82)return'🌦️ Rovesci di pioggia';
+if(c>=95)return'⛈️ Temporale';
+return'🌤️ Variabile';
+}
+
+function coloreTemp(t){
+if(t<=-5)return'#e879f9';
+if(t<=0)return'#c084fc';
+if(t<=5)return'#38bdf8';
+if(t<=12)return'#34d399';
+if(t<=18)return'#facc15';
+if(t<=25)return'#fb923c';
+return'#f87171';
+}
+
+function coloreTempTabella(t){
+if(t<=-5)return'#86198f';
+if(t<=0)return'#6b21a8';
+if(t<=5)return'#0284c7';
+if(t<=12)return'#047857';
+if(t<=18)return'#b45309';
+if(t<=25)return'#c2410c';
+return'#dc2626';
+}
+
+async function cercaLocalitaLive(){
+const q=document.getElementById('filtro-citta').value.trim();
+const box=document.getElementById('risultato-ricerca');
+if(!q)return;
+box.style.display='block';
+box.innerHTML='<span style="color:#00529b;font-weight:600">Ricerca dati meteo per "'+q+'" in corso...</span>';
+try{
+const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
+const r=await fetch('https://'+wHost+'/?cerca='+encodeURIComponent(q));
+const d=await r.json();
+if(d.errore){
+box.innerHTML='<span style="color:#dc2626;font-weight:600">Nessuna località trovata per "'+q+'".</span>';
+return;
+}
+const col=coloreTempTabella(d.attuale);
+const desc=descriviMeteo(d.code);
+const neveTxt=d.neve>0?' • ❄ Neve prevista: <strong>'+d.neve+' cm</strong>':'';
+box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px"><div><strong style="font-size:1.05rem;color:#002b52">'+d.nome+'</strong> <span style="font-size:.76rem;color:#666">('+d.regione+(d.quota?' • '+d.quota+'m':'')+')</span><div style="font-size:.85rem;color:#333;margin-top:2px">'+desc+'</div></div><div style="font-size:1.5rem;font-weight:800;color:'+col+'">'+d.attuale.toFixed(1)+'°C</div></div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:#444"><span>Min/Max oggi: <strong style="color:#0077cc">'+d.min.toFixed(1)+'°C</strong> / <strong style="color:#e63946">'+d.max.toFixed(1)+'°C</strong></span><span>💨 Vento: <strong>'+d.vento+' km/h</strong></span><span>💧 Umidità: <strong>'+d.umidita+'%</strong></span><span>☔ Pioggia oggi: <strong>'+d.pioggia+' mm</strong>'+neveTxt+'</span></div>';
+}catch(e){
+box.innerHTML='<span style="color:#dc2626">Errore durante la ricerca: '+e.message+'</span>';
+}
+}
+async function aggiornaMeteo(){
+try{
+const r=await fetch('./dati.json?t='+Date.now());
+if(!r.ok)throw new Error('In attesa del file dati.json');
+const json=await r.json();
+let tick='',tab='',max={t:-999,n:''},min={t:999,n:''};
+json.dati.forEach(d=>{
+if(d.temp===null||d.temp===undefined)return;
+const s=d.temp.toFixed(1)+'°C';
+const col=coloreTemp(d.temp);
+const colTab=coloreTempTabella(d.temp);
+const desc=descriviMeteo(d.code);
+const ico=iconaMeteo(d.code);
+tick+=ico+' <strong>'+d.nome+'</strong>: <span style="color:'+col+'">'+s+'</span>';
+tab+='<tr><td><strong>'+d.nome+'</strong> <span style="font-size:.75rem;color:#666">('+desc+')</span></td><td style="text-align:right;font-weight:bold;color:'+colTab+'">'+s+'</td></tr>';
+if(d.temp>max.t)max={t:d.temp,n:d.nome};
+if(d.temp<min.t)min={t:d.temp,n:d.nome};
+});
+if(max.n===''){throw new Error('Dati meteo ancora vuoti in dati.json');}
+document.getElementById('ticker-box').innerHTML=tick;
+document.getElementById('tabella-body').innerHTML=tab;
+document.getElementById('max-temp').textContent=max.t.toFixed(1)+'°C';
+document.getElementById('max-city').textContent=max.n;
+document.getElementById('min-temp').textContent=min.t.toFixed(1)+'°C';
+document.getElementById('min-city').textContent=min.n;
+
+  
+const aggiornaNeve = (idHtml, nomeLoc) => {
+  const loc = json.dati.find(x => x.nome.toLowerCase().includes(nomeLoc));
+  const el = document.getElementById(idHtml);
+  if (el && loc) {
+    el.textContent = loc.neve ? `Altezza neve: ${loc.neve}` : `Temp. attuale: ${loc.temp.toFixed(1)}°C`;
+  }
+};
+
+  
+aggiornaNeve('neve-pescasseroli', 'pescasseroli');
+aggiornaNeve('neve-roccaraso', 'roccaraso');
+aggiornaNeve('neve-pizzalto', 'pizzalto');
+aggiornaNeve('neve-pescocostanzo', 'pescocostanzo');
+
+document.getElementById('last-update').innerHTML='Dati reali aggiornati il <strong>'+json.ora+'</strong>';
+}catch(e){
+document.getElementById('last-update').textContent=e.message;
+}
+}
+aggiornaMeteo();
+setInterval(aggiornaMeteo,60000);
+
+const wSub=["embed","windy","com"].join(".");
+const wPath=["","embed2.html"].join("/");
+const wSrc="https://"+wSub+wPath+"?lat=42.000&lon=12.800&detailLat=42.000&detailLon=12.800&width=650&height=340&zoom=5&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1";
+document.getElementById("windy-box").innerHTML='<iframe src="'+wSrc+'" width="100%" height="340" frameborder="0" style="display:block"></iframe>';
+document.getElementById("windy-ext-btn").onclick=()=>window.open("https://"+["www","windy","com"].join(".")+"/?42.000,12.800,5","_blank");
+
+function apriNews(n){
+const u={1:["www","abruzzometeo","org"].join("."),2:["www","3bmeteo","com"].join(".")+"/meteo/abruzzo",3:["www","meteo","it"].join(".")+"/meteo/abruzzo"}[n];
+window.open("https://"+u,"_blank");
+}
+
+const cams=[
+["Roccaraso - Alto Sangro","Aremogna • Pizzalto • Monte Pratello","roccaraso.net"],
+["Campo Felice","Brecciara • Cerchiare • Panoramica 360°","campofelice.it"],
+["Ovindoli - Monte Magnola","Dolce Vita • Anfiteatro • Monte Freddo","ovindolimagnola.it"],
+["Campo Imperatore","Gran Sasso • Scindarella • Funivia","skiresort.it"],
+["Passolanciano - Majelletta","Majella • Rifugio Pomilio 1890m","dovesciare.it"],
+["Pescasseroli e Altre Stazioni","Riepilogo piste e neve in diretta","skiinfo.it"]
+];
+document.getElementById("cam-grid-box").innerHTML=cams.map(c=>'<div class="cam-link" onclick="window.open(\'https://'+c[2]+'\',\'_blank\')"><strong>'+c[0]+'</strong><span>'+c[1]+'</span></div>').join("");
+const STANZE=[
+{id:"previsioni",titolo:"Previsioni meteo e meteorologia",desc:"Discussioni meteorologiche sul tempo previsto nei prossimi giorni, modelli e carte sinottiche.",mod:"NeveinAbruzzo"},
+{id:"nowcasting",titolo:"Nowcasting ABRUZZO e CENTRO-SUD",desc:"Stanza per discutere del nowcasting a breve termine in Abruzzo, Appennino e inviare segnalazioni live.",mod:"NeveinAbruzzo"},
+{id:"webcam",titolo:"Le migliori webcam LIVE",desc:"Segnala e mostra le webcam meteorologicamente più interessanti da montagne e località abruzzesi.",mod:"NeveinAbruzzo"},
+{id:"foto",titolo:"Mostra le tue foto migliori!",desc:"Condividi scatti di nevicate, temporali, galaverna e paesaggi invernali dell'Abruzzo.",mod:"NeveinAbruzzo"},
+{id:"principianti",titolo:"Per imparare: le domande dei principianti",desc:"Spazio dedicato a chi vuole capire carte meteo, termiche a 850hPa, cuscinetto freddo e nivometria.",mod:"NeveinAbruzzo"},
+{id:"lamenti",titolo:"Lamenti e pianti meteo",desc:"Stanza dove sfogare la propria tristezza o sconforto quando l'anticiclone mangia la neve.",mod:"NeveinAbruzzo"}
+];
+
+let utenteForum=JSON.parse(localStorage.getItem("forum_user")||"null");
+let modalMode="reg";
+let stanzaCorrente=null;
+let tuttiPost=[];
+
+function workerForumUrl(azione){
+const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
+return 'https://'+wHost+'/?forum='+azione;
+}
+
+function aggiornaBarraUtente(){
+const bar=document.getElementById("forum-user-bar");
+if(utenteForum){
+const r=(utenteForum.ruolo||"utente").toUpperCase();
+const badgeCol=r==="ADMIN"?"#c84b31":(r==="MOD"?"#0284c7":"#64748b");
+bar.innerHTML='Ciao <strong>'+utenteForum.nome+'</strong> <span style="background:'+badgeCol+';color:#fff;padding:1px 6px;border-radius:3px;font-size:.66rem;font-weight:800">'+r+'</span> • <span onclick="logoutForum()" style="color:#c84b31;font-weight:bold;cursor:pointer">Esci</span>';
+}else{
+bar.innerHTML='Benvenuto ospite! <strong>Registrati</strong> o <strong>Accedi</strong> per partecipare alle discussioni.';
+}
+}
+
+function apriAuth(modo){
+modalMode=modo;
+document.getElementById("auth-title").textContent=modo==="reg"?"Registrazione Community":"Accedi al Forum";
+document.getElementById("auth-user").style.display=modo==="reg"?"block":"none";
+document.getElementById("auth-modal").style.display="flex";
+}
+
+async function confermaAuth(){
+try{
+const nome=document.getElementById("auth-user").value.trim();
+const email=document.getElementById("auth-email").value.trim();
+const password=document.getElementById("auth-pass").value.trim();
+if(!email||!password||(modalMode==="reg"&&!nome)){alert("Compila tutti i campi.");return;}
+const q=new URLSearchParams({forum:modalMode==="reg"?"reg":"login",nome,email,password});
+const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
+const res=await fetch('https://'+wHost+'/?'+q.toString());
+const data=await res.json();
+if(data.errore){alert("Errore: "+data.errore);return;}
+utenteForum={nome:data.nome,email:data.email,ruolo:data.ruolo||"utente"};
+localStorage.setItem("forum_user",JSON.stringify(utenteForum));
+document.getElementById("auth-modal").style.display="none";
+aggiornaBarraUtente();
+alert("Benvenuto "+data.nome+" ("+utenteForum.ruolo.toUpperCase()+")!");
+}catch(e){
+alert("Errore: "+e.message);
+}
+}
+
+if (stanzaCorrente) {
+  apriStanza(stanzaCorrente.id);
+} else {
+  caricaForum();
+}
+
+
+  
+function logoutForum(){
+utenteForum=null;
+localStorage.removeItem("forum_user");
+aggiornaBarraUtente();
+}
+
+async function caricaForum(){
+aggiornaBarraUtente();
+try{
+const r=await fetch(workerForumUrl("posts"));
+if(r.ok)tuttiPost=await r.json();
+}catch(e){}
+let html="";
+STANZE.forEach(s=>{
+const argomentiStanza=tuttiPost.filter(p=>p.stanza===s.id && (!p.parent_id || p.parent_id===0));
+const messaggiStanza=tuttiPost.filter(p=>p.stanza===s.id);
+
+const ultimo = messaggiStanza.length > 0 ? messaggiStanza[0] : null;
+
+const titoloUltimo=ultimo?(ultimo.titolo||"Risposta nella discussione"):"";
+const dataFmt=ultimo?new Date(ultimo.created_at.replace(" ","T")+"Z").toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+const lastHtml=ultimo
+?'<span onclick="event.stopPropagation();apriStanza(\''+s.id+'\')">'+titoloUltimo+'</span><br>da <strong>'+ultimo.autore+'</strong><br><small>'+dataFmt+'</small>'
+:'<span style="color:#9ca3af">Nessun messaggio ancora</span>';
+html+='<div class="forum-row"><div class="forum-room" onclick="apriStanza(\''+s.id+'\')"><div class="forum-ico">💬</div><div><strong>'+s.titolo+'</strong><p>'+s.desc+'</p><small style="color:#94a3b8">Moderatore: '+s.mod+'</small></div></div><div class="forum-stat">'+argomentiStanza.length+'</div><div class="forum-stat">'+messaggiStanza.length+'</div><div class="forum-last">'+lastHtml+'</div></div>';
+});
+document.getElementById("forum-stanze-body").innerHTML=html;
+}
+
+function apriStanza(id){
+stanzaCorrente=STANZE.find(s=>s.id===id);
+if(!stanzaCorrente)return;
+document.getElementById("forum-lista-stanze").style.display="none";
+const boxAperta=document.getElementById("forum-stanza-aperta");
+boxAperta.style.display="block";
+document.getElementById("stanza-titolo").textContent=stanzaCorrente.titolo;
+const btnNuovo=boxAperta.querySelector(".forum-btn.red");
+const puoCreare=utenteForum && (utenteForum.ruolo==="admin" || utenteForum.ruolo==="mod");
+if(btnNuovo)btnNuovo.style.display=puoCreare?"inline-block":"none";
+mostraMessaggiStanza();
+  
+}
+
+function chiudiStanza(){
+document.getElementById("forum-stanza-aperta").style.display="none";
+document.getElementById("forum-lista-stanze").style.display="block";
+caricaForum();
+}
+
+function mostraMessaggiStanza(){
+const principali=tuttiPost.filter(p=>p.stanza===stanzaCorrente.id && (!p.parent_id || p.parent_id===0));
+const box=document.getElementById("stanza-messaggi");
+if(principali.length===0){
+box.innerHTML='<div style="padding:15px;background:#1e293b;border:1px solid #334155;border-radius:4px;color:#94a3b8">Nessuna discussione presente in questa stanza.</div>';
+return;
+}
+const isAdmin=utenteForum && utenteForum.ruolo==="admin";
+box.innerHTML=principali.map(p=>{
+const delBtn=isAdmin?'<button onclick="eliminaPost('+p.id+')" style="background:#dc2626;color:#fff;border:none;padding:2px 8px;border-radius:3px;font-size:.68rem;cursor:pointer;margin-left:8px">🗑 Elimina</button>':'';
+const replies=tuttiPost.filter(r=>r.parent_id===p.id).reverse();
+const repliesHtml=replies.map(r=>{
+const delRep=isAdmin?'<button onclick="eliminaPost('+r.id+')" style="background:#dc2626;color:#fff;border:none;padding:1px 6px;border-radius:3px;font-size:.64rem;cursor:pointer;margin-left:6px">🗑</button>':'';
+return '<div style="margin-top:8px;margin-left:18px;background:#0f172a;border:1px solid #334155;border-left:3px solid #38bdf8;padding:8px 10px;border-radius:3px"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:#94a3b8;margin-bottom:3px"><span>↳ Risposta di <strong style="color:#38bdf8">'+r.autore+'</strong></span><span>'+new Date(r.created_at).toLocaleString("it-IT")+delRep+'</span></div><div style="font-size:.8rem;color:#e2e8f0">'+r.testo+'</div></div>';
+}).join("");
+return '<div style="background:#1e293b;border:1px solid #334155;border-left:4px solid #38bdf8;padding:12px;border-radius:4px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:.75rem;color:#94a3b8"><span>Autore: <strong style="color:#38bdf8">'+p.autore+'</strong></span><span>'+new Date(p.created_at).toLocaleString("it-IT")+delBtn+'</span></div><div style="font-weight:700;color:#fb7185;font-size:.92rem;margin-bottom:4px">'+p.titolo+'</div><div style="font-size:.83rem;color:#f1f5f9;line-height:1.45;margin-bottom:8px">'+p.testo+'</div><button onclick="rispondiPost('+p.id+')" style="background:#0284c7;color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:.72rem;font-weight:700;cursor:pointer">💬 Rispondi ('+replies.length+')</button>'+repliesHtml+'</div>';
+}).join("");
+}
+
+
+async function rispondiPost(parentId){
+if(!utenteForum){alert("Devi prima registrarti o accedere per rispondere!");apriAuth("reg");return;}
+const testo=prompt("Scrivi la tua risposta:");
+if(!testo)return;
+const q=new URLSearchParams({forum:"nuovo",stanza:stanzaCorrente.id,autore:utenteForum.nome,titolo:"",testo:testo,parent_id:parentId});
+const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
+const r=await fetch('https://'+wHost+'/?'+q.toString());
+if(r.ok){
+const nuovo=await r.json();
+if(nuovo.errore){alert("Errore: "+nuovo.errore);return;}
+tuttiPost.unshift(nuovo);
+mostraMessaggiStanza();
+}
+}
+
+async function eliminaPost(id){
+if(!confirm("Vuoi davvero eliminare questo messaggio?"))return;
+const q=new URLSearchParams({forum:"elimina",id:id});
+const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
+const r=await fetch('https://'+wHost+'/?'+q.toString());
+if(r.ok){
+tuttiPost=tuttiPost.filter(p=>p.id!==id && p.parent_id!==id);
+mostraMessaggiStanza();
+}
+}
+
+async function nuovoPostPrompt(){
+if(!utenteForum){alert("Devi prima registrarti o accedere per scrivere nel forum!");apriAuth("reg");return;}
+const titolo=prompt("Titolo della discussione (es. Neve in arrivo domenica?):");
+if(!titolo)return;
+const testo=prompt("Scrivi il tuo messaggio:");
+if(!testo)return;
+const q=new URLSearchParams({forum:"nuovo",stanza:stanzaCorrente.id,autore:utenteForum.nome,titolo:titolo,testo:testo,parent_id:0});
+const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
+const r=await fetch('https://'+wHost+'/?'+q.toString());
+if(r.ok){
+const nuovo=await r.json();
+if(nuovo.errore){alert("Errore: "+nuovo.errore);return;}
+tuttiPost.unshift(nuovo);
+mostraMessaggiStanza();
+}else{
+alert("Errore durante la pubblicazione del messaggio.");
+}
+}
+
+caricaForum();
+const rSub=["embed","windy","com"].join(".");
+const rPath=["","embed2.html"].join("/");
+document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPath+'?lat=42.250&lon=13.850&detailLat=42.250&detailLon=13.850&width=650&height=480&zoom=6&level=surface&overlay=radar&product=radar&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1&play=1" width="100%" height="480" frameborder="0" style="display:block"></iframe>';
+</script>
+
+
+
+<script>
+  function apriWebcamSuWindy(localita, url, tipo) {
+    // Chiude il menu a tendina
+    const menu = document.getElementById('webcam-dropdown');
+    if (menu) menu.classList.remove('aperto');
+
+    // Trova l'iframe di Windy nella pagina
+    const windyIframe = document.querySelector('iframe[src*="windy"]');
+    if (!windyIframe) {
+      window.open(url, '_blank');
+      return;
+    }
+
+    const contenitoreWindy = windyIframe.parentElement;
+    contenitoreWindy.style.position = 'relative';
+
+    // Crea o recupera il pannello della webcam sopra Windy
+    let pannello = document.getElementById('pannello-webcam-windy');
+    if (!pannello) {
+      pannello = document.createElement('div');
+      pannello.id = 'pannello-webcam-windy';
+      pannello.style.cssText = 'position:absolute; top:0; left:0; width:100%; height:100%; background:#0f172a; z-index:999; display:flex; flex-direction:column; border-radius:8px; overflow:hidden;';
+      contenitoreWindy.appendChild(pannello);
+    }
+
+    // Crea il contenuto (barra superiore + immagine o finestra pagina)
+    const mediaHtml = (tipo === 'immagine')
+      ? `<img src="${url}?t=${Date.now()}" style="width:100%; height:100%; object-fit:contain; background:#000;" alt="${localita}">`
+      : `<iframe src="${url}" style="width:100%; height:100%; border:none; background:#fff;"></iframe>`;
+
+    pannello.innerHTML = `
+      <div style="background:#0b4f8a; color:#fff; padding:8px 14px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; font-size:14px;">
+        <strong>📷 Webcam Live: ${localita}</strong>
+        <button onclick="chiudiWebcamSuWindy()" style="background:#e63946; color:#fff; border:none; padding:5px 12px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:12px;">
+          ✕ Torna alla Mappa Windy
+        </button>
+      </div>
+      <div style="flex:1; width:100%; height:100%; overflow:hidden;">
+        ${mediaHtml}
+      </div>
+    `;
+
+    pannello.style.display = 'flex';
+    contenitoreWindy.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function chiudiWebcamSuWindy() {
+    const pannello = document.getElementById('pannello-webcam-windy');
+    if (pannello) {
+      pannello.style.display = 'none';
+      pannello.innerHTML = ''; // Ferma lo stream quando si chiude
+    }
+  }
+</script>
+
+
+  
 <section id="siti-esterni-footer" class="footer-siti-esterni">
   <div class="footer-siti-container">
     <div class="footer-col">
@@ -629,401 +1290,38 @@ griglia-altezza-neve { grid-template-columns: repeat(3, minmax(0, 1fr)) !importa
     </div>
   </div>
 </section>
+<style>
+.footer-dropdown { max-width:320px; }
+.footer-dropdown summary { display:inline-flex; align-items:center; gap:12px; cursor:pointer; list-style:none; background:#0284c7; color:#fff; font-size:14px; font-weight:700; padding:7px 12px; border-radius:2px; user-select:none; }
+.footer-dropdown summary::-webkit-details-marker { display:none; }
+.footer-dropdown[open] summary span { transform:rotate(180deg); }
+.footer-dropdown ul { margin-top:10px; }
+</style>
 
-<footer>Neve in Abruzzo • Dati meteo aggiornati automaticamente</footer>
-</div>
-
-<div class="modal-bg" id="auth-modal">
-<div class="modal-box" id="auth-modal-box"></div>
-</div>
 <script>
-const SB_KEY = "sb_publishable_aAldol4hiE3WKd-yqOSAvQ_oEwWsoEZ";
-
-document.getElementById("search-input-box").innerHTML='<input type="text" id="filtro-citta" placeholder="Scrivi il nome del comune e premi Invio..." onkeydown="if(event.key===\'Enter\')cercaLocalitaLive()"><button onclick="cercaLocalitaLive()">Cerca</button>';
-document.getElementById("auth-modal-box").innerHTML='<h3 id="auth-title" style="color:#38bdf8;margin-bottom:10px">Registrazione Community</h3><input type="text" id="auth-user" placeholder="Nome utente (es. MeteoAquila)"><input type="email" id="auth-email" placeholder="Email"><input type="password" id="auth-pass" placeholder="Password (minimo 6 caratteri)"><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px"><button class="forum-btn" style="background:#475569" onclick="document.getElementById(\'auth-modal\').style.display=\'none\'">Annulla</button><button class="forum-btn red" onclick="confermaAuth()">Conferma</button></div>';
-
-const isMobile=window.innerWidth<=768;
-const oggi=isMobile?new Date().toLocaleDateString('it-IT'):new Date().toLocaleDateString('it-IT',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-document.getElementById('data-oggi').textContent=oggi.charAt(0).toUpperCase()+oggi.slice(1);
-document.getElementById('titolo-pagina').textContent='Meteo Abruzzo '+oggi;
-
-function apriSezione(nome){
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+nome).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  const idx={home:0,tabella:1,webcam:2,bollettino:3,radar:4,community:5}[nome];
-  if(idx!==undefined){
-    document.querySelectorAll('.nav-item')[idx].classList.add('active');
-  }
-  const isFull=(nome==='community' || nome==='radar');
-  const newsStrip=document.querySelector('.news-strip');
-  if(newsStrip) newsStrip.style.display=isFull?'none':'grid';
-  document.querySelector('.main-split').style.display=isFull?'none':'grid';
-  document.getElementById('titolo-pagina').style.display=isFull?'none':'block';
-  document.querySelector('.section-desc').style.display=isFull?'none':'block';
-  history.replaceState(null,'','#'+nome);
-}
-
-const sezIniziale=location.hash.replace('#','');
-if(['home','tabella','webcam','bollettino','radar','community'].includes(sezIniziale)){
-  apriSezione(sezIniziale);
-}
-
-function iconaMeteo(c){
-  if(c===undefined||c===null||c===0)return'<span style="color:#facc15;text-shadow:0 0 4px rgba(250,204,21,.6)">☀️</span>';
-  if(c===1)return'🌤️';
-  if(c===2)return'⛅';
-  if(c===3)return'☁️';
-  if(c===45||c===48)return'🌫️';
-  if(c>=51&&c<=67)return'🌧️';
-  if((c>=71&&c<=77)||c===85||c===86)return'<span style="color:#7dd3fc">❄️</span>';
-  if(c>=80&&c<=82)return'🌦️';
-  if(c>=95)return'⛈️';
-  return'🌤️';
-}
-
-function descriviMeteo(c){
-  if(c===undefined||c===null||c===0)return'<span style="color:#facc15">☀️</span> Cielo sereno';
-  if(c===1)return'🌤️ Poco nuvoloso';
-  if(c===2)return'⛅ Parzialmente nuvoloso';
-  if(c===3)return'☁️ Nuvoloso / Coperto';
-  if(c===45||c===48)return'🌫️ Nebbia o foschia';
-  if(c>=51&&c<=67)return'🌧️ Pioggia';
-  if((c>=71&&c<=77)||c===85||c===86)return'<span style="color:#38bdf8">❄️</span> Neve in corso';
-  if(c>=80&&c<=82)return'🌦️ Rovesci di pioggia';
-  if(c>=95)return'⛈️ Temporale';
-  return'🌤️ Variabile';
-}
-
-function coloreTemp(t){
-  if(t<=-5)return'#e879f9';
-  if(t<=0)return'#c084fc';
-  if(t<=5)return'#38bdf8';
-  if(t<=12)return'#34d399';
-  if(t<=18)return'#facc15';
-  if(t<=25)return'#fb923c';
-  return'#f87171';
-}
-
-function coloreTempTabella(t){
-  return coloreTemp(t);
-}
-
-async function cercaLocalitaLive(){
-  const q=document.getElementById('filtro-citta').value.trim();
-  const box=document.getElementById('risultato-ricerca');
-  if(!q)return;
-  box.style.display='block';
-  box.innerHTML='<span style="color:#38bdf8;font-weight:600">Ricerca dati meteo per "'+q+'" in corso...</span>';
-  try{
-    const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
-    const r=await fetch('https://'+wHost+'/?cerca='+encodeURIComponent(q));
-    const d=await r.json();
-    if(d.errore){
-      box.innerHTML='<span style="color:#f87171;font-weight:600">Nessuna località trovata per "'+q+'".</span>';
-      return;
-    }
-    const col=coloreTempTabella(d.attuale);
-    const desc=descriviMeteo(d.code);
-    const neveTxt=d.neve>0?' • ❄ Neve prevista: <strong style="color:#7dd3fc">'+d.neve+' cm</strong>':'';
-    box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:8px;margin-bottom:8px"><div><strong style="font-size:1.05rem;color:#ffffff">'+d.nome+'</strong> <span style="font-size:.76rem;color:#8fa1b3">('+d.regione+(d.quota?' • '+d.quota+'m':'')+')</span><div style="font-size:.85rem;color:#cbd5e1;margin-top:2px">'+desc+'</div></div><div style="font-size:1.5rem;font-weight:800;color:'+col+'">'+d.attuale.toFixed(1)+'°C</div></div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:#cbd5e1"><span>Min/Max oggi: <strong style="color:#38bdf8">'+d.min.toFixed(1)+'°C</strong> / <strong style="color:#f87171">'+d.max.toFixed(1)+'°C</strong></span><span>💨 Vento: <strong style="color:#fff">'+d.vento+' km/h</strong></span><span>💧 Umidità: <strong style="color:#fff">'+d.umidita+'%</strong></span><span>☔ Pioggia oggi: <strong style="color:#fff">'+d.pioggia+' mm</strong>'+neveTxt+'</span></div>';
-  }catch(e){
-    box.innerHTML='<span style="color:#f87171">Errore durante la ricerca: '+e.message+'</span>';
-  }
-}
-
-async function aggiornaMeteo(){
-  try{
-    const r=await fetch('./dati.json?t='+Date.now());
-    if(!r.ok)throw new Error('In attesa del file dati.json');
-    const json=await r.json();
-    let tick='',tab='',max={t:-999,n:''},min={t:999,n:''};
-    json.dati.forEach(d=>{
-      if(d.temp===null||d.temp===undefined)return;
-      const s=d.temp.toFixed(1)+'°C';
-      const col=coloreTemp(d.temp);
-      const colTab=coloreTempTabella(d.temp);
-      const desc=descriviMeteo(d.code);
-      const ico=iconaMeteo(d.code);
-      tick+=ico+' <strong>'+d.nome+'</strong>: <span style="color:'+col+'">'+s+'</span>';
-      tab+='<tr><td><strong>'+d.nome+'</strong> <span style="font-size:.75rem;color:#8fa1b3">('+desc+')</span></td><td style="text-align:right;font-weight:bold;color:'+colTab+'">'+s+'</td></tr>';
-      if(d.temp>max.t)max={t:d.temp,n:d.nome};
-      if(d.temp<min.t)min={t:d.temp,n:d.nome};
-    });
-    if(max.n===''){throw new Error('Dati meteo ancora vuoti in dati.json');}
-    document.getElementById('ticker-box').innerHTML=tick;
-    document.getElementById('tabella-body').innerHTML=tab;
-    document.getElementById('max-temp').textContent=max.t.toFixed(1)+'°C';
-    document.getElementById('max-city').textContent=max.n;
-    document.getElementById('min-temp').textContent=min.t.toFixed(1)+'°C';
-    document.getElementById('min-city').textContent=min.n;
-
-    const aggiornaNeve=(idHtml,nomeLoc)=>{
-      const loc=json.dati.find(x=>x.nome.toLowerCase().includes(nomeLoc));
-      const el=document.getElementById(idHtml);
-      if(el&&loc){
-        el.textContent=loc.neve?`Altezza neve: ${loc.neve}`:`Temp. attuale: ${loc.temp.toFixed(1)}°C`;
-      }
-    };
-    aggiornaNeve('neve-pescasseroli','pescasseroli');
-    aggiornaNeve('neve-roccaraso','roccaraso');
-    aggiornaNeve('neve-pizzalto','pizzalto');
-    aggiornaNeve('neve-pescocostanzo','pescocostanzo');
-
-    document.getElementById('last-update').innerHTML='Dati reali aggiornati il <strong>'+json.ora+'</strong>';
-  }catch(e){
-    document.getElementById('last-update').textContent=e.message;
-  }
-}
-aggiornaMeteo();
-setInterval(aggiornaMeteo,60000);
-
-const wSub=["embed","windy","com"].join(".");
-const wPath=["","embed2.html"].join("/");
-const wSrc="https://"+wSub+wPath+"?lat=42.000&lon=12.800&detailLat=42.000&detailLon=12.800&width=650&height=340&zoom=5&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1";
-document.getElementById("windy-box").innerHTML='<iframe src="'+wSrc+'" width="100%" height="340" frameborder="0" style="display:block"></iframe>';
-document.getElementById("windy-ext-btn").onclick=()=>window.open("https://"+["www","windy","com"].join(".")+"/?42.000,12.800,5","_blank");
-
-function apriNews(n){
-  const u={1:["www","abruzzometeo","org"].join("."),2:["www","3bmeteo","com"].join(".")+"/meteo/abruzzo",3:["www","meteo","it"].join(".")+"/meteo/abruzzo"}[n];
-  window.open("https://"+u,"_blank");
-}
-
-const cams=[
-  ["Roccaraso - Alto Sangro","Aremogna • Pizzalto • Monte Pratello","roccaraso.net"],
-  ["Campo Felice","Brecciara • Cerchiare • Panoramica 360°","campofelice.it"],
-  ["Ovindoli - Monte Magnola","Dolce Vita • Anfiteatro • Monte Freddo","ovindolimagnola.it"],
-  ["Campo Imperatore","Gran Sasso • Scindarella • Funivia","skiresort.it"],
-  ["Passolanciano - Majelletta","Majella • Rifugio Pomilio 1890m","dovesciare.it"],
-  ["Pescasseroli e Altre Stazioni","Riepilogo piste e neve in diretta","skiinfo.it"]
-];
-document.getElementById("cam-grid-box").innerHTML=cams.map(c=>'<div class="cam-link" onclick="window.open(\'https://'+c[2]+'\',\'_blank\')"><strong>'+c[0]+'</strong><span>'+c[1]+'</span></div>').join("");
-const STANZE=[
-  {id:"previsioni",titolo:"Previsioni meteo e meteorologia",desc:"Discussioni meteorologiche sul tempo previsto nei prossimi giorni, modelli e carte sinottiche.",mod:"NeveinAbruzzo"},
-  {id:"nowcasting",titolo:"Nowcasting ABRUZZO e CENTRO-SUD",desc:"Stanza per discutere del nowcasting a breve termine in Abruzzo, Appennino e inviare segnalazioni live.",mod:"NeveinAbruzzo"},
-  {id:"webcam",titolo:"Le migliori webcam LIVE",desc:"Segnala e mostra le webcam meteorologicamente più interessanti da montagne e località abruzzesi.",mod:"NeveinAbruzzo"},
-  {id:"foto",titolo:"Mostra le tue foto migliori!",desc:"Condividi scatti di nevicate, temporali, galaverna e paesaggi invernali dell'Abruzzo.",mod:"NeveinAbruzzo"},
-  {id:"principianti",titolo:"Per imparare: le domande dei principianti",desc:"Spazio dedicato a chi vuole capire carte meteo, termiche a 850hPa, cuscinetto freddo e nivometria.",mod:"NeveinAbruzzo"},
-  {id:"lamenti",titolo:"Lamenti e pianti meteo",desc:"Stanza dove sfogare la propria tristezza o sconforto quando l'anticiclone mangia la neve.",mod:"NeveinAbruzzo"}
-];
-
-let utenteForum=JSON.parse(localStorage.getItem("forum_user")||"null");
-let modalMode="reg";
-let stanzaCorrente=null;
-let tuttiPost=[];
-
-function workerForumUrl(azione){
-  const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
-  return 'https://'+wHost+'/?forum='+azione;
-}
-
-function aggiornaBarraUtente(){
-  const bar=document.getElementById("forum-user-bar");
-  if(utenteForum){
-    const r=(utenteForum.ruolo||"utente").toUpperCase();
-    const badgeCol=r==="ADMIN"?"#dc2626":(r==="MOD"?"#0284c7":"#475569");
-    bar.innerHTML='Ciao <strong>'+utenteForum.nome+'</strong> <span style="background:'+badgeCol+';color:#fff;padding:1px 6px;border-radius:3px;font-size:.66rem;font-weight:800">'+r+'</span> • <span onclick="logoutForum()" style="color:#f87171;font-weight:bold;cursor:pointer">Esci</span>';
-  }else{
-    bar.innerHTML='Benvenuto ospite! <strong>Registrati</strong> o <strong>Accedi</strong> per partecipare alle discussioni.';
-  }
-}
-
-function apriAuth(modo){
-  modalMode=modo;
-  document.getElementById("auth-title").textContent=modo==="reg"?"Registrazione Community":"Accedi al Forum";
-  document.getElementById("auth-user").style.display=modo==="reg"?"block":"none";
-  document.getElementById("auth-modal").style.display="flex";
-}
-
-async function confermaAuth(){
-  try{
-    const nome=document.getElementById("auth-user").value.trim();
-    const email=document.getElementById("auth-email").value.trim();
-    const password=document.getElementById("auth-pass").value.trim();
-    if(!email||!password||(modalMode==="reg"&&!nome)){alert("Compila tutti i campi.");return;}
-    const q=new URLSearchParams({forum:modalMode==="reg"?"reg":"login",nome,email,password});
-    const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
-    const res=await fetch('https://'+wHost+'/?'+q.toString());
-    const data=await res.json();
-    if(data.errore){alert("Errore: "+data.errore);return;}
-    utenteForum={nome:data.nome,email:data.email,ruolo:data.ruolo||"utente"};
-    localStorage.setItem("forum_user",JSON.stringify(utenteForum));
-    document.getElementById("auth-modal").style.display="none";
-    aggiornaBarraUtente();
-    alert("Benvenuto "+data.nome+" ("+utenteForum.ruolo.toUpperCase()+")!");
-  }catch(e){
-    alert("Errore: "+e.message);
-  }
-}
-
-function logoutForum(){
-  utenteForum=null;
-  localStorage.removeItem("forum_user");
-  aggiornaBarraUtente();
-}
-
-async function caricaForum(){
-  aggiornaBarraUtente();
-  try{
-    const r=await fetch(workerForumUrl("posts"));
-    if(r.ok)tuttiPost=await r.json();
-  }catch(e){}
-  let html="";
-  STANZE.forEach(s=>{
-    const argomentiStanza=tuttiPost.filter(p=>p.stanza===s.id && (!p.parent_id || p.parent_id===0));
-    const messaggiStanza=tuttiPost.filter(p=>p.stanza===s.id);
-    const ultimo=messaggiStanza.length>0?messaggiStanza[0]:null;
-    const titoloUltimo=ultimo?(ultimo.titolo||"Risposta nella discussione"):"";
-    const dataFmt=ultimo?new Date(ultimo.created_at.replace(" ","T")+"Z").toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"";
-    const lastHtml=ultimo
-      ?'<span onclick="event.stopPropagation();apriStanza(\''+s.id+'\')">'+titoloUltimo+'</span><br>da <strong>'+ultimo.autore+'</strong><br><small>'+dataFmt+'</small>'
-      :'<span style="color:#8fa1b3">Nessun messaggio ancora</span>';
-    html+='<div class="forum-row"><div class="forum-room" onclick="apriStanza(\''+s.id+'\')"><div class="forum-ico">💬</div><div><strong>'+s.titolo+'</strong><p>'+s.desc+'</p><small style="color:#8fa1b3">Moderatore: '+s.mod+'</small></div></div><div class="forum-stat">'+argomentiStanza.length+'</div><div class="forum-stat">'+messaggiStanza.length+'</div><div class="forum-last">'+lastHtml+'</div></div>';
-  });
-  document.getElementById("forum-stanze-body").innerHTML=html;
-}
-
-function apriStanza(id){
-  stanzaCorrente=STANZE.find(s=>s.id===id);
-  if(!stanzaCorrente)return;
-  document.getElementById("forum-lista-stanze").style.display="none";
-  const boxAperta=document.getElementById("forum-stanza-aperta");
-  boxAperta.style.display="block";
-  document.getElementById("stanza-titolo").textContent=stanzaCorrente.titolo;
-  const btnNuovo=boxAperta.querySelector(".forum-btn.red");
-  const puoCreare=utenteForum && (utenteForum.ruolo==="admin" || utenteForum.ruolo==="mod");
-  if(btnNuovo)btnNuovo.style.display=puoCreare?"inline-block":"none";
-  mostraMessaggiStanza();
-}
-
-function chiudiStanza(){
-  document.getElementById("forum-stanza-aperta").style.display="none";
-  document.getElementById("forum-lista-stanze").style.display="block";
-  caricaForum();
-}
-
-function mostraMessaggiStanza(){
-  const principali=tuttiPost.filter(p=>p.stanza===stanzaCorrente.id && (!p.parent_id || p.parent_id===0));
-  const box=document.getElementById("stanza-messaggi");
-  if(principali.length===0){
-    box.innerHTML='<div style="padding:15px;background:#1c242e;border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:#8fa1b3">Nessuna discussione presente in questa stanza.</div>';
-    return;
-  }
-  const isAdmin=utenteForum && utenteForum.ruolo==="admin";
-  box.innerHTML=principali.map(p=>{
-    const delBtn=isAdmin?'<button onclick="eliminaPost('+p.id+')" style="background:#dc2626;color:#fff;border:none;padding:2px 8px;border-radius:4px;font-size:.68rem;cursor:pointer;margin-left:8px">🗑 Elimina</button>':'';
-    const replies=tuttiPost.filter(r=>r.parent_id===p.id).reverse();
-    const repliesHtml=replies.map(r=>{
-      const delRep=isAdmin?'<button onclick="eliminaPost('+r.id+')" style="background:#dc2626;color:#fff;border:none;padding:1px 6px;border-radius:3px;font-size:.64rem;cursor:pointer;margin-left:6px">🗑</button>':'';
-      return '<div style="margin-top:8px;margin-left:18px;background:#141b24;border:1px solid rgba(255,255,255,0.08);border-left:3px solid #38bdf8;padding:8px 10px;border-radius:6px"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:#8fa1b3;margin-bottom:3px"><span>↳ Risposta di <strong style="color:#38bdf8">'+r.autore+'</strong></span><span>'+new Date(r.created_at).toLocaleString("it-IT")+delRep+'</span></div><div style="font-size:.8rem;color:#e2e8f0">'+r.testo+'</div></div>';
-    }).join("");
-    return '<div style="background:#1c242e;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #38bdf8;padding:12px;border-radius:6px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:.75rem;color:#8fa1b3"><span>Autore: <strong style="color:#38bdf8">'+p.autore+'</strong></span><span>'+new Date(p.created_at).toLocaleString("it-IT")+delBtn+'</span></div><div style="font-weight:700;color:#fca5a5;font-size:.92rem;margin-bottom:4px">'+p.titolo+'</div><div style="font-size:.83rem;color:#f1f5f9;line-height:1.45;margin-bottom:8px">'+p.testo+'</div><button onclick="rispondiPost('+p.id+')" style="background:#0284c7;color:#fff;border:none;padding:4px 10px;border-radius:4px;font-size:.72rem;font-weight:700;cursor:pointer">💬 Rispondi ('+replies.length+')</button>'+repliesHtml+'</div>';
-  }).join("");
-}
-
-async function rispondiPost(parentId){
-  if(!utenteForum){alert("Devi prima registrarti o accedere per rispondere!");apriAuth("reg");return;}
-  const testo=prompt("Scrivi la tua risposta:");
-  if(!testo)return;
-  const q=new URLSearchParams({forum:"nuovo",stanza:stanzaCorrente.id,autore:utenteForum.nome,titolo:"",testo:testo,parent_id:parentId});
-  const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
-  const r=await fetch('https://'+wHost+'/?'+q.toString());
-  if(r.ok){
-    const nuovo=await r.json();
-    if(nuovo.errore){alert("Errore: "+nuovo.errore);return;}
-    tuttiPost.unshift(nuovo);
-    mostraMessaggiStanza();
-  }
-}
-
-async function eliminaPost(id){
-  if(!confirm("Vuoi davvero eliminare questo messaggio?"))return;
-  const q=new URLSearchParams({forum:"elimina",id:id});
-  const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
-  const r=await fetch('https://'+wHost+'/?'+q.toString());
-  if(r.ok){
-    tuttiPost=tuttiPost.filter(p=>p.id!==id && p.parent_id!==id);
-    mostraMessaggiStanza();
-  }
-}
-
-async function nuovoPostPrompt(){
-  if(!utenteForum){alert("Devi prima registrarti o accedere per scrivere nel forum!");apriAuth("reg");return;}
-  const titolo=prompt("Titolo della discussione (es. Neve in arrivo domenica?):");
-  if(!titolo)return;
-  const testo=prompt("Scrivi il tuo messaggio:");
-  if(!testo)return;
-  const q=new URLSearchParams({forum:"nuovo",stanza:stanzaCorrente.id,autore:utenteForum.nome,titolo:titolo,testo:testo,parent_id:0});
-  const wHost=['young-firefly-613b','subito73','workers','dev'].join('.');
-  const r=await fetch('https://'+wHost+'/?'+q.toString());
-  if(r.ok){
-    const nuovo=await r.json();
-    if(nuovo.errore){alert("Errore: "+nuovo.errore);return;}
-<script>
-  function apriWebcamSuWindy(localita, url, tipo) {
-    const menu = document.getElementById('webcam-dropdown');
-    if (menu) menu.classList.remove('aperto');
-
-    const windyIframe = document.querySelector('iframe[src*="windy"]');
-    if (!windyIframe) {
-      window.open(url, '_blank');
-      return;
-    }
-
-    const contenitoreWindy = windyIframe.parentElement;
-    contenitoreWindy.style.position = 'relative';
-
-    let pannello = document.getElementById('pannello-webcam-windy');
-    if (!pannello) {
-      pannello = document.createElement('div');
-      pannello.id = 'pannello-webcam-windy';
-      pannello.style.cssText = 'position:absolute; top:0; left:0; width:100%; height:100%; background:#141b24; z-index:999; display:flex; flex-direction:column; border-radius:8px; overflow:hidden;';
-      contenitoreWindy.appendChild(pannello);
-    }
-
-    const mediaHtml = (tipo === 'immagine')
-      ? `<img src="${url}?t=${Date.now()}" style="width:100%; height:100%; object-fit:contain; background:#000;" alt="${localita}">`
-      : `<iframe src="${url}" style="width:100%; height:100%; border:none; background:#141b24;"></iframe>`;
-
-    pannello.innerHTML = `
-      <div style="background:linear-gradient(135deg, #0d4771 0%, #26616d 100%); color:#fff; padding:8px 14px; display:flex; justify-content:space-between; align-items:center; font-size:14px;">
-        <strong>📷 Webcam Live: ${localita}</strong>
-        <button onclick="chiudiWebcamSuWindy()" style="background:#dc2626; color:#fff; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:12px;">
-          ✕ Torna alla Mappa Windy
-        </button>
-      </div>
-      <div style="flex:1; width:100%; height:100%; overflow:hidden;">
-        ${mediaHtml}
-      </div>
-    `;
-
-    pannello.style.display = 'flex';
-    contenitoreWindy.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function chiudiWebcamSuWindy() {
-    const pannello = document.getElementById('pannello-webcam-windy');
-    if (pannello) {
-      pannello.style.display = 'none';
-      pannello.innerHTML = '';
-    }
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     const tickerBox = document.getElementById('ticker-box');
-    if (tickerBox) {
-      function attivaLampeggioNeve() {
-        tickerBox.querySelectorAll('span').forEach(function (el) {
-          if ((el.textContent.includes('❄️') || el.textContent.includes('❄')) && !el.querySelector('.neve-lampeggiante')) {
-            el.innerHTML = el.innerHTML.replace(/(❄️|❄)/g, '<i class="neve-lampeggiante" style="font-style:normal;">$1</i>');
-          }
-        });
-      }
-      attivaLampeggioNeve();
-      const osservatore = new MutationObserver(attivaLampeggioNeve);
-      osservatore.observe(tickerBox, { childList: true, subtree: true });
+    if (!tickerBox) return;
+
+    function attivaLampeggioNeve() {
+      // Cerca il simbolo della neve dentro gli elementi del ticker e lo avvolge nello span animato
+      tickerBox.querySelectorAll('span').forEach(function (el) {
+        if ((el.textContent.includes('❄️') || el.textContent.includes('❄')) && !el.querySelector('.neve-lampeggiante')) {
+          el.innerHTML = el.innerHTML.replace(/(❄️|❄)/g, '<i class="neve-lampeggiante" style="font-style:normal;">$1</i>');
+        }
+      });
     }
 
+    // Esegue subito e controlla automaticamente ogni volta che il ticker si aggiorna con i dati reali
+    attivaLampeggioNeve();
+    const osservatore = new MutationObserver(attivaLampeggioNeve);
+    osservatore.observe(tickerBox, { childList: true, subtree: true });
+  });
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
     const tastoSkipass = document.querySelector('.skipass-dropdown');
     if (tastoSkipass) {
       tastoSkipass.addEventListener('click', function (e) {
@@ -1037,16 +1335,98 @@ async function nuovoPostPrompt(){
   });
 </script>
 
+
+<script>
+  (function() {
+    const s = document.createElement('script');
+    s.src = 'status.js?t=' + Date.now();
+    s.onload = function() {
+      if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
+
+      // Crea l'HTML dei 4 riquadri esattamente nello stile della tua pagina
+      const htmlBox = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 20px 0;">
+          ${window.SNOW_STATUS.map(item => `
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
+                <span>${item.localita}</span>
+                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+              </div>
+              <div style="font-size: 0.85rem; color: ${item.snow ? '#0284c7' : '#475569'};">
+                ${item.errore 
+                  ? '⚠️ Controllo non riuscito' 
+                  : `${item.snow ? '❄️ <strong>Neve in atto:</strong>' : '☁️'} ${item.details}`}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Sostituisce il messaggio "Errore nel caricamento del file dati.json." (o il suo contenitore)
+      document.querySelectorAll('div, p, span').forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes('dati.json')) {
+          el.outerHTML = htmlBox;
+        }
+      });
+    };
+    document.body.appendChild(s);
+  })();
+</script>
+
+
+<script>
+  async function controllaNeveRoccaraso() {
+    const url = ["https://open-meteo.com", "?latitude=" + loc.lat, "&longitude=" + loc.lon, "&elevation=" + loc.quota, "&hourly=snow_depth&forecast_days=1&timezone=Europe%2FRome"].join("");
+
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+      
+      const giorni = data.daily.time;
+      const accumuliNeve = data.daily.snowfall_sum;
+      
+      let totaleNeve = 0;
+      let dettagliGiorni = [];
+
+      for (let i = 0; i < giorni.length; i++) {
+        if (accumuliNeve[i] > 0) {
+          totaleNeve += accumuliNeve[i];
+          const partiData = giorni[i].split("-");
+          const dataFormattata = `${partiData[2]}/${partiData[1]}`;
+          dettagliGiorni.push(`${dataFormattata}: <b>${accumuliNeve[i]} cm</b>`);
+        }
+      }
+
+      const alertBox = document.getElementById("alert-neve-roccaraso");
+      const testoAlert = document.getElementById("testo-alert-neve");
+
+      if (totaleNeve > 0) {
+        testoAlert.innerHTML = `Previsti complessivamente <b>${totaleNeve.toFixed(1)} cm</b> di neve fresca (${dettagliGiorni.join(" • ")}).`;
+        alertBox.style.display = "flex";
+      } else {
+        // Mantiene nascosto il box se non è prevista neve
+        alertBox.style.display = "none";
+      }
+    } catch (error) {
+      console.error("Errore nel recupero dati neve:", error);
+    }
+  }
+
+  controllaNeveRoccaraso();
+</script>
 <script>
   (async function() {
     const griglia = document.getElementById("griglia-altezza-neve");
 
+    // 1. Controllo previsione neve 3 giorni Roccaraso tramite wttr.in (JSON pubblico)
     try {
-      const resPrev = await fetch("https://wttr.in");
+      const resPrev = await fetch("https://wttr.in" + "/Roccaraso?format=j1");
+
       if (resPrev.ok) {
         const dataPrev = await resPrev.json();
         let totaleNeve = 0;
         let dettagli = [];
+        // wttr.in restituisce 3 giorni in dataPrev.weather (index 0, 1, 2)
         for (let i = 0; i < dataPrev.weather.length; i++) {
           const giorno = dataPrev.weather[i];
           const cm = parseFloat(giorno.totalSnow_cm || 0);
@@ -1056,58 +1436,236 @@ async function nuovoPostPrompt(){
             dettagli.push(p[2] + "/" + p[1] + ": <b>" + cm + " cm</b>");
           }
         }
-        const box = document.getElementById("alert-neve-roccaraso");
-        const testo = document.getElementById("testo-alert-neve");
-        if (totaleNeve > 0) {
-          testo.innerHTML = "Previsti complessivamente <b>" + totaleNeve.toFixed(1) + " cm</b> di neve fresca (" + dettagli.join(" • ") + ").";
-          box.style.display = "flex";
+                if (totaleNeve > 0) {
+          document.getElementById("testo-alert-neve").innerHTML = "Previsti complessivamente <b>" + totaleNeve.toFixed(1) + " cm</b> di neve fresca (" + dettagli.join(" • ") + ").";
+          document.getElementById("alert-neve-roccaraso").style.display = "flex";
         } else {
+          const box = document.getElementById("alert-neve-roccaraso");
+          box.style.background = "#f0f9ff";
+          box.style.borderLeft = "6px solid #0284c7";
+          box.style.color = "#0f172a";
+          const testo = document.getElementById("testo-alert-neve");
+          testo.style.color = "#334155";
           testo.innerHTML = "Nessuna nevicata prevista a Roccaraso nei prossimi 3 giorni.";
           box.style.display = "flex";
         }
+
       }
     } catch (e) { console.error(e); }
 
+    // 2. Altezza neve al suolo (legge prima dati.json del tuo sito, poi integra con stima meteo)
     const localita = [
-      { nome: "Roccaraso", quota: "1236 m" },
-      { nome: "Pizzalto", quota: "1500 m" },
-      { nome: "Aremogna", quota: "1600 m" },
-      { nome: "Pallottieri", quota: "1850 m" },
-      { nome: "Pescocostanzo", quota: "1395 m" },
-      { nome: "Scanno", quota: "1050 m" },
-      { nome: "Pescasseroli", quota: "1167 m" }
+      { nome: "Roccaraso", quota: "1236 m", query: "Roccaraso" },
+      { nome: "Pizzalto", quota: "1500 m", query: "Roccaraso" },
+      { nome: "Aremogna", quota: "1600 m", query: "Roccaraso" },
+      { nome: "Pallottieri", quota: "1850 m", query: "Roccaraso" },
+      { nome: "Pescocostanzo", quota: "1395 m", query: "Pescocostanzo" },
+      { nome: "Scanno", quota: "1050 m", query: "Scanno" },
+      { nome: "Pescasseroli", quota: "1167 m", query: "Pescasseroli" }
     ];
 
     try {
+      // Controlla se i dati sono già presenti nel tuo dati.json locale
       let datiLocali = {};
       try {
         const resLocal = await fetch("dati.json?t=" + Date.now());
-        if (resLocal.ok) datiLocali = await resLocal.json();
+        if (resLocal.ok) {
+          datiLocali = await resLocal.json();
+        }
       } catch (e) {}
 
       let htmlCard = "";
       for (let i = 0; i < localita.length; i++) {
         const loc = localita[i];
+        // Cerca se nel tuo dati.json esiste già un valore per questa località
         const chiave = loc.nome.toLowerCase();
         let cm = 0;
         if (datiLocali[chiave] && datiLocali[chiave].neve !== undefined) {
           cm = parseInt(datiLocali[chiave].neve) || 0;
         }
-        const sfondo = cm > 0 ? "rgba(56, 189, 248, 0.14)" : "#1c242e";
-        const colore = cm > 0 ? "#38bdf8" : "#8fa1b3";
 
-        htmlCard += '<div style="background:' + sfondo + '; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px; text-align:center;">' +
-                      '<div style="font-weight:bold; font-size:12px; color:#f1f5f9;">' + loc.nome + '</div>' +
-                      '<div style="font-size:10px; color:#8fa1b3; margin-bottom:4px;">' + loc.quota + '</div>' +
+        const sfondo = cm > 0 ? "#f0f9ff" : "#f8fafc";
+        const colore = cm > 0 ? "#0284c7" : "#64748b";
+
+        htmlCard += '<div style="background:' + sfondo + '; border:1px solid #e2e8f0; border-radius:5px; padding:8px; text-align:center;">' +
+                      '<div style="font-weight:bold; font-size:12px; color:#1e293b;">' + loc.nome + '</div>' +
+                      '<div style="font-size:10px; color:#64748b; margin-bottom:4px;">' + loc.quota + '</div>' +
                       '<div style="font-size:16px; font-weight:bold; color:' + colore + ';">' + cm + ' cm</div>' +
                     '</div>';
       }
       griglia.innerHTML = htmlCard;
     } catch (err) {
-      griglia.innerHTML = '<div style="color:#f87171; font-size:12px;">Errore: ' + err.message + '</div>';
+      griglia.innerHTML = '<div style="color:red; font-size:12px;">Errore: ' + err.message + '</div>';
     }
   })();
+</script>
 
+<!-- STILE COMPATTO PER LE 4 LOCALITÀ (Pescocostanzo, Roccaraso, Ovindoli, Capracotta) -->
+<style>
+  #contenitore-meteo h2, 
+  #contenitore-meteo h3, 
+  #contenitore-meteo strong,
+  .card-meteo h3,
+  .meteo-title {
+    font-size: 13px !important;
+    margin-bottom: 2px !important;
+  }
+  #contenitore-meteo p, 
+  #contenitore-meteo div, 
+  #contenitore-meteo span {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+  }
+</style>
+
+<!-- BOX ALLERTA NEVE ROCCARASO (3 GIORNI) -->
+<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(90deg, #004e92 0%, #000428 100%); color: #ffffff; padding: 12px 18px; margin: 12px auto; max-width: 1200px; border-radius: 6px; border-left: 6px solid #38bdf8; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-family: sans-serif; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <span style="font-size: 22px;">❄️</span>
+    <div>
+      <strong style="font-size: 14px; display: block;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
+      <span id="testo-alert-neve" style="font-size: 13px; color: #e0f2fe;">Verifica accumuli...</span>
+    </div>
+  </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+    <span class="live-pill"><span class="live-dot"></span>Dati LIVE </span>
+    <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 11px; padding: 3px 9px; border-radius: 20px; text-transform: uppercase;">
+      Previsione 72h
+    </span>
+  </div>
+</div>
+<div class="breadcrumb">
+  <span>Home › Previsioni Meteo › Italia › <strong>Abruzzo</strong></span>
+</div>
+
+
+
+  
+
+
+<style>
+  nav a.voce-attiva,
+  header a.voce-attiva,
+  .navbar a.voce-attiva,
+  a.voce-attiva {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 -3px 0 #38bdf8 !important;
+  }
+</style>
+
+<script>
+  (function() {
+    const linkMenu = document.querySelectorAll("nav a, header a");
+
+    function aggiornaEvidenziazione() {
+      const urlCompleta = window.location.href.toLowerCase();
+      const hashCorrente = window.location.hash.toLowerCase();
+      const percorso = window.location.pathname.toLowerCase();
+
+      linkMenu.forEach(function(link) {
+        const href = link.getAttribute("href");
+        if (!href || href === "#" || link.closest(".dropdown-menu")) return;
+
+        link.classList.remove("voce-attiva");
+        const hrefPulito = href.toLowerCase().replace("./", "");
+
+        // Se c'è un'ancora nell'URL (es. #tabella) evidenzia quel link
+        if (hashCorrente && hrefPulito.endsWith(hashCorrente)) {
+          link.classList.add("voce-attiva");
+        } 
+        // Altrimenti, se siamo nella Home senza ancora specifica, illumina HOME
+        else if (!hashCorrente && (percorso.endsWith("/") || percorso.endsWith("index.html")) && 
+                (hrefPulito === "index.html" || hrefPulito === "./" || hrefPulito === "/" || hrefPulito === "#top")) {
+          link.classList.add("voce-attiva");
+        }
+        // Altrimenti controlla se l'URL della pagina corrisponde al link (es. webcam.html)
+        else if (!hrefPulito.startsWith("#") && hrefPulito.length > 1 && urlCompleta.includes(hrefPulito)) {
+          link.classList.add("voce-attiva");
+        }
+      });
+    }
+
+    // Illumina subito al click sul tasto
+    linkMenu.forEach(function(link) {
+      link.addEventListener("click", function() {
+        if (this.closest(".dropdown-menu")) return;
+        linkMenu.forEach(l => l.classList.remove("voce-attiva"));
+        this.classList.add("voce-attiva");
+      });
+    });
+
+    aggiornaEvidenziazione();
+    window.addEventListener("hashchange", aggiornaEvidenziazione);
+  })();
+</script>
+
+
+
+  
+
+
+
+<!-- STILE E LOGICA VOCE DI MENU ATTIVA -->
+<style>
+  /* Stile del tasto attivo nella barra blu */
+  nav a.voce-attiva,
+  header nav a.voce-attiva,
+  .navbar a.voce-attiva {
+    background-color: #0284c7 !important; /* Azzurro acceso che stacca dal blu scuro */
+    color: #ffffff !important;
+    border-bottom: 3px solid #38bdf8 !important;
+    border-radius: 4px 4px 0 0;
+  }
+</style>
+
+<script>
+  function evidenziaMenuAttivo() {
+    // Legge l'URL corrente (es. index.html, webcam.html oppure #bollettino)
+    const urlCorrente = window.location.href.toLowerCase();
+    const percorsoCorrente = window.location.pathname.toLowerCase();
+    
+    // Seleziona tutti i link della barra di navigazione blu
+    const linkMenu = document.querySelectorAll("nav a, header a");
+
+    linkMenu.forEach(function(link) {
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || link.closest(".dropdown-menu")) return;
+
+      // Rimuove eventuali evidenziazioni precedenti
+      link.classList.remove("voce-attiva");
+
+      const hrefPulito = href.toLowerCase().replace("./", "");
+
+      // Caso 1: Siamo nella Home Page
+      if ((percorsoCorrente.endsWith("/") || percorsoCorrente.endsWith("index.html")) && 
+          (hrefPulito === "index.html" || hrefPulito === "./" || hrefPulito === "/" || hrefPulito === "#top")) {
+        link.classList.add("voce-attiva");
+      } 
+      // Caso 2: Siamo in un'altra pagina o sezione (es. webcam.html, #webcam, radar.html...)
+      else if (hrefPulito.length > 1 && urlCorrente.includes(hrefPulito)) {
+        link.classList.add("voce-attiva");
+      }
+    });
+  }
+
+  // Esegue all'apertura della pagina e ogni volta che si clicca su un link interno (#...)
+  evidenziaMenuAttivo();
+  window.addEventListener("hashchange", evidenziaMenuAttivo);
+</script>
+</script><style>
+  @keyframes lampeggioNeve {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .neve-attiva {
+    color: #0066cc !important;
+    font-weight: 700;
+    animation: lampeggioNeve 1.2s infinite ease-in-out;
+  }
+</style>
+
+<script>
   (function() {
     const s = document.createElement('script');
     s.src = 'status.js?t=' + Date.now();
@@ -1117,12 +1675,12 @@ async function nuovoPostPrompt(){
       const htmlBox = `
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 15px 0;">
           ${window.SNOW_STATUS.map(item => `
-            <div style="background: #242d37; border: 1px solid ${item.snow ? 'rgba(56,189,248,0.4)' : 'rgba(255,255,255,0.08)'}; border-radius: 10px; padding: 12px 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-              <div style="font-weight: 700; color: #f1f5f9; margin-bottom: 4px; display: flex; justify-content: space-between;">
+            <div style="background: #fff; border: 1px solid ${item.snow ? '#93c5fd' : '#e2e8f0'}; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
                 <span>${item.localita}</span>
-                <span style="font-size: 0.75rem; color: #8fa1b3; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
               </div>
-              <div class="${item.snow ? 'neve-attiva' : ''}" style="font-size: 0.9rem; font-weight: 600; color: #8fa1b3;">
+              <div class="${item.snow ? 'neve-attiva' : ''}" style="font-size: 0.9rem; font-weight: 600; color: #475569;">
                 ${item.errore 
                   ? 'Dati non disponibili' 
                   : (item.snow ? '❄️ Sta nevicando' : 'Non sta nevicando')}
@@ -1145,18 +1703,250 @@ async function nuovoPostPrompt(){
     document.body.appendChild(s);
   })();
 </script>
+
+
+</script>
+
+
+  
+
+<!-- CORREZIONE RESPONSIVE HEADER E MENU MOBILE -->
+<style id="responsive-header-menu-fix">
+@media (max-width: 768px) {
+  header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+  }
+
+  header .logo-box {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    text-align: left !important;
+  }
+
+  header img.site-logo {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: min(38vw, 145px) !important;
+    max-height: 68px !important;
+    margin: 0 !important;
+    clip-path: none !important;
+    object-fit: contain !important;
+  }
+
+  header .logo-sub {
+    display: none !important;
+  }
+
+  header .header-right {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+
+  header .ext-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    max-width: 100% !important;
+  }
+
+  header .mini-ext {
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  header #data-oggi {
+    display: none !important;
+  }
+
+  nav.main-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  nav.main-nav .nav-item {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    padding: 9px 12px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  nav.main-nav .skipass-dropdown {
+    position: relative !important;
+  }
+
+  nav.main-nav .skipass-menu {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    min-width: 210px !important;
+  }
+}
+</style>
+
+
+<!-- MENU MOBILE: TUTTE LE VOCI VISIBILI SENZA SCORRIMENTO -->
+<style id="mobile-menu-fit-all">
+@media (max-width: 768px) {
+  nav.main-nav {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  nav.main-nav .nav-item {
+    display: flex !important;
+    flex: initial !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 5px 1px !important;
+    font-size: 0 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+
+  nav.main-nav .nav-item::after {
+    display: block;
+    width: 100%;
+    font-size: clamp(7px, 2vw, 9px);
+    line-height: 1.1;
+    font-weight: 700;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  nav.main-nav .nav-item:nth-child(1)::after { content: "HOME"; }
+  nav.main-nav .nav-item:nth-child(2)::after { content: "IMPIANTI APERTI"; }
+  nav.main-nav .nav-item:nth-child(3)::after { content: "WEBCAM"; }
+  nav.main-nav .nav-item:nth-child(4)::after { content: "IMPIANTI"; }
+  nav.main-nav .nav-item:nth-child(5)::after { content: "RADAR"; }
+  nav.main-nav .nav-item:nth-child(6)::after { content: "COMMUNITY"; }
+  nav.main-nav .nav-item:nth-child(7)::after { content: "SITI"; }
+  nav.main-nav .nav-item:nth-child(8)::after { content: "SKIPASS"; }
+
+  nav.main-nav .skipass-dropdown > span {
+    display: none !important;
+  }
+
+  nav.main-nav .skipass-dropdown .skipass-menu {
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+</style>
+
+
+<!-- PANNELLO ALTEZZA NEVE: VERSIONE PIU' COMPATTA -->
+<style id="compact-snow-height-panel">
+div:has(> #griglia-altezza-neve) {
+  padding: 8px 10px !important;
+  margin: 8px auto !important;
+}
+div:has(> #griglia-altezza-neve) > div:first-child {
+  margin-bottom: 6px !important;
+  padding-bottom: 4px !important;
+}
+#griglia-altezza-neve {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)) !important;
+  gap: 6px !important;
+}
+#griglia-altezza-neve > div {
+  padding: 5px 4px !important;
+  border-radius: 4px !important;
+  min-height: 0 !important;
+}
+#griglia-altezza-neve > div > div:first-child {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+}
+#griglia-altezza-neve > div > div:nth-child(2) {
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  margin-bottom: 2px !important;
+}
+#griglia-altezza-neve > div > div:nth-child(3) {
+  font-size: 14px !important;
+  line-height: 1.15 !important;
+}
+@media (max-width: 768px) {
+  div:has(> #griglia-altezza-neve) {
+    padding: 7px 8px !important;
+    margin: 7px 8px !important;
+  }
+  #griglia-altezza-neve {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+}
+</style>
+
+
+<!-- NOTIZIE METEO E ALLERTE: DATI LIVE DA FONTI METEO E ISTITUZIONALI -->
+<style id="live-meteo-news-style">
+.v-news-item { cursor:pointer; }
+.v-news-item .vnews-source { color:#64748b; font-size:11px; display:block; margin-top:4px; }
+.vnews-live-status { font-size:10px; color:#64748b; margin:5px 0 0; text-align:right; }
+</style>
 <script id="live-meteo-news-engine">
 (function () {
-  const PROXY = "https://allorigins.win";
+  const PROXY = "https://api.allorigins.win/raw?url=";
   const URLS = {
-    abruzzo: "https://regione.abruzzo.it",
-    nazionale: "https://protezionecivile.it",
-    allerteNazionali: "https://protezionecivile.it"
+    abruzzo: "https://allarmeteo.regione.abruzzo.it/bollettini/",
+    nazionale: "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=bollettino_vigilanza",
+    allerteNazionali: "https://api.protezionecivile.it/default/dpcPortalGenerateRss?categoria=bollettino_criticita"
   };
   const links = {
-    abruzzo: "https://regione.abruzzo.it",
-    nazionale: "https://protezionecivile.gov.it",
-    allerte: "https://regione.abruzzo.it"
+    abruzzo: "https://allarmeteo.regione.abruzzo.it/previsioni",
+    nazionale: "https://www.protezionecivile.gov.it/it/approfondimento/bollettini-di-vigilanza-meteorologica-nazionali/",
+    allerte: "https://allarmeteo.regione.abruzzo.it/bollettini/"
   };
 
   function setCard(n, title, body, source, url) {
@@ -1199,7 +1989,7 @@ async function nuovoPostPrompt(){
       { name:"Pescara", lat:42.4618, lon:14.2161 }
     ];
     const readings = await Promise.all(points.map(async p => {
-      const url = "https://open-meteo.com" + p.lat +
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + p.lat +
         "&longitude=" + p.lon +
         "&current=temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m" +
         "&timezone=Europe%2FRome";
