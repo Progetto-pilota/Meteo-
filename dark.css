@@ -36,13 +36,16 @@ header {
   border-bottom: none !important;
 }
 
-img.site-logo {
-  background: transparent !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  mix-blend-mode: multiply !important;
-  box-shadow: none !important;
+img.site-logo, .site-logo {
+  background-color: #ffffff !important;
+  padding: 6px 14px !important;
+  border-radius: 10px !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
 }
+
 
 .logo-sub, #data-oggi {
   color: #ffffff !important;
