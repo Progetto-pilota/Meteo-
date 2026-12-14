@@ -1,85 +1,180 @@
 :root {
-  --bg-page: #0f151d;
-  --bg-wrap: #141b24;
-  --card-bg: #242d37;
-  --card-hover: #2d3844;
- --header-grad: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 50%, #bae6fd 100%);
-  --text-main: #f1f5f9;
-  --text-muted: #8fa1b3;
-  --accent-cyan: #38bdf8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --card-glass: rgba(13, 55, 115, 0.42);
+  --card-glass-dark: rgba(10, 42, 92, 0.62);
+  --card-hover: rgba(13, 55, 115, 0.68);
+  --text-main: #ffffff;
+  --text-muted: #e0f2fe;
+  --border-glass: rgba(255, 255, 255, 0.25);
 }
 
+/* Sfondo esterno (i due lati fuori dal sito su PC) */
 body {
-  background: url('./sfondo5.png') no-repeat center center fixed !important;
+  background: #0d2b52 !important;
+  color: var(--text-main) !important;
+}
+
+/* Sfondo interno (la foto del cielo con il sole dentro il sito) */
+.page-wrap {
+  background: url('./sfondo.jpg') no-repeat center top fixed !important;
   background-size: cover !important;
-  color: #ffffff !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.45) !important;
+  border-left: 1px solid var(--border-glass) !important;
+  border-right: 1px solid var(--border-glass) !important;
 }
 
+/* Barra scorrevole in alto */
+.ticker-wrap {
+  background: rgba(10, 42, 92, 0.72) !important;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border-glass) !important;
+}
 
+/* Header traslucido luminoso */
 header {
-  background: var(--header-grad) !important;
-  border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-glass) !important;
+  border-radius: 0 0 12px 12px;
 }
+
 img.site-logo {
-  background: rgba(255,255,255,0.94) !important;
-  padding: 6px 12px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  padding: 6px 14px !important;
   border-radius: 10px !important;
   mix-blend-mode: normal !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
 }
-.logo-sub, #data-oggi { color: #e0f2fe !important; }
-.mini-ext { background: rgba(20,27,36,0.8) !important; color: #f1f5f9 !important; }
 
-.main-nav { background: #1a232e !important; border-bottom: 1px solid var(--border-subtle) !important; }
-.nav-item { color: var(--text-muted) !important; }
-.nav-item:hover, .nav-item.active { background: var(--card-bg) !important; color: var(--accent-cyan) !important; }
+.logo-sub, #data-oggi {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
 
-.skipass-menu { background: var(--card-bg) !important; border: 1px solid var(--border-subtle) !important; }
-.skipass-menu a { color: #f1f5f9 !important; border-bottom: 1px solid var(--border-subtle) !important; }
-.skipass-menu a:hover { background: var(--card-hover) !important; color: var(--accent-cyan) !important; }
+.mini-ext {
+  background: var(--card-glass-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border-glass) !important;
+}
 
+/* Menu di navigazione */
+.main-nav {
+  background: var(--card-glass-dark) !important;
+  border-radius: 10px;
+  margin: 8px 10px 0 10px;
+  border: 1px solid var(--border-glass) !important;
+  overflow: visible !important;
+}
+.nav-item {
+  color: #e0f2fe !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+.nav-item:hover, .nav-item.active {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -3px 0 #facc15 !important;
+}
+
+/* Tendina Skipass */
+.skipass-menu {
+  background: #144991 !important;
+  border: 1px solid var(--border-glass) !important;
+}
+.skipass-menu a {
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+.skipass-menu a:hover {
+  background: #1e62bd !important;
+  color: #fde047 !important;
+}
+
+/* Pillole località */
 .dropdown-grid a {
-  background: var(--card-bg) !important;
-  color: #e2e8f0 !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-bottom: 2px solid #0284c7 !important;
+  background: var(--card-glass) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border-glass) !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(4px);
 }
-.dropdown-grid a:hover { background: var(--accent-cyan) !important; color: #0f172a !important; }
+.dropdown-grid a:hover {
+  background: #ffffff !important;
+  color: #0d4771 !important;
+}
 
+/* Tutte le schede (Neve al suolo, Allerta, 4 Località, Ricerca, Notizie) effetto vetro */
 div:has(> #griglia-altezza-neve),
 #griglia-altezza-neve > div,
-#contenitore-meteo > div,
-#contenitore-meteo div[style*="background: #fff"],
-#contenitore-meteo div[style*="background:#fff"] {
-  background: var(--card-bg) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border-subtle) !important;
-}
-div:has(> #griglia-altezza-neve) strong,
-#contenitore-meteo span[style*="color: #1e293b"],
-#griglia-altezza-neve div[style*="color:#1e293b"] {
-  color: #f1f5f9 !important;
-}
-#alert-neve-roccaraso {
-  background: linear-gradient(135deg, #0d4771 0%, #1c242e 100%) !important;
+div:has(> div[style*="border: 1px solid"]) > div[style*="background: #fff"],
+div[style*="background: #fff"][style*="border-radius: 8px"],
+.search-panel,
+.news-col,
+.cam-link,
+.meteo-table {
+  background: var(--card-glass) !important;
+  backdrop-filter: blur(8px);
   color: #ffffff !important;
-  border-left: 5px solid #38bdf8 !important;
+  border: 1px solid var(--border-glass) !important;
+  box-shadow: 0 4px 15px rgba(10, 42, 92, 0.2) !important;
 }
-#testo-alert-neve { color: #bae6fd !important; }
 
-.section-head, h1, h2, h3 { color: #ffffff !important; }
-.section-desc, .breadcrumb, .live-bar { color: var(--text-muted) !important; background: #18202b !important; border-color: var(--border-subtle) !important; }
-.search-panel, .news-col, .cam-link, .meteo-table {
-  background: var(--card-bg) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border-subtle) !important;
+/* Riquadri interni più contrastati */
+#griglia-altezza-neve > div,
+.v-news-item,
+#risultato-ricerca {
+  background: var(--card-glass-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
-.search-row input { background: #141b24 !important; color: #fff !important; border: 1px solid #334155 !important; }
-#risultato-ricerca { background: #1c242e !important; color: #f1f5f9 !important; }
-.v-news-item { background: #1c242e !important; border-color: var(--border-subtle) !important; }
-.v-news-body strong { color: var(--accent-cyan) !important; }
-.v-news-body span { color: #cbd5e1 !important; }
-.meteo-table th { background: #1a232e !important; color: var(--accent-cyan) !important; }
-.meteo-table td { border-bottom: 1px solid var(--border-subtle) !important; color: var(--text-main) !important; }
-footer { background: #1a232e !important; color: var(--text-muted) !important; border-top: 1px solid var(--border-subtle) !important; }
 
+/* Testi bianchi ben leggibili su tutti i riquadri */
+div:has(> #griglia-altezza-neve) strong,
+div[style*="background: #fff"] span,
+div[style*="background: #fff"] div,
+#griglia-altezza-neve div,
+.v-news-body strong,
+.section-head, h1, h2, h3 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.v-news-body span { color: #e0f2fe !important; }
+.v-news-body small, .section-desc, .breadcrumb, .live-bar {
+  color: #e0f2fe !important;
+  background: transparent !important;
+  border-color: var(--border-glass) !important;
+}
+
+#alert-neve-roccaraso {
+  background: var(--card-glass-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border-glass) !important;
+  border-left: 5px solid #facc15 !important;
+}
+#testo-alert-neve { color: #ffffff !important; }
+
+/* Barra di ricerca */
+.search-row input {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f172a !important;
+  border: none !important;
+}
+.search-row button {
+  background: #facc15 !important;
+  color: #0f172a !important;
+}
+.search-row button:hover { background: #fde047 !important; }
+
+/* Tabelle, Forum e Footer */
+.meteo-table th { background: var(--card-glass-dark) !important; color: #fde047 !important; }
+.meteo-table td { border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important; }
+
+.forum-top, .forum-cat, .forum-row {
+  background: var(--card-glass-dark) !important;
+  border-color: var(--border-glass) !important;
+}
+
+.footer-siti-esterni, footer {
+  background: var(--card-glass-dark) !important;
+  color: #e0f2fe !important;
+  border-top: 1px solid var(--border-glass) !important;
+}
