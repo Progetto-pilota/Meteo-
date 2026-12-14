@@ -2028,8 +2028,8 @@ div:has(> #griglia-altezza-neve) > div:first-child {
   async function leggiPunti(punti) {
     const lats = punti.map(p => p.lat).join(",");
     const lons = punti.map(p => p.lon).join(",");
-    const url = ["https://open-meteo.com", "/v1/forecast?latitude=", lats].join("") +    const url = ["https://open-meteo.com", "/v1/forecast?latitude=", lats].join("") +
-      "&longitude=" + lons +
+    const url = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast?latitude=" + lats +
+    "&longitude=" + lons +
       "&current=temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m" +
       "&timezone=Europe%2FRome";
     const r = await fetch(url, { cache: "no-store" });
