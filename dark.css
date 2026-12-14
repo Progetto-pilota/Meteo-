@@ -11,7 +11,7 @@
 }
 
 body {
-  background: url('./sfondo5.jpg') no-repeat center center fixed !important;
+  background: url('./sfondo5.png') no-repeat center center fixed !important;
   background-size: cover !important;
   color: #ffffff !important;
 }
