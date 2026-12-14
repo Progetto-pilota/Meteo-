@@ -15,7 +15,7 @@ body {
 
 /* Sfondo interno (la foto del cielo con il sole dentro tutto il sito) */
 .page-wrap {
-  background: url('./sfondo.jpg') no-repeat center top fixed !important;
+  background: url('./sfondo5.png') no-repeat center top fixed !important;
   background-size: cover !important;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.45) !important;
   border-left: 1px solid var(--border-glass) !important;
