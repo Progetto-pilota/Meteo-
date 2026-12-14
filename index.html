@@ -628,7 +628,13 @@ img.site-logo {
     font-weight: 800;
   }
 
-  
+    /* Riquadri delle 4 località in grigio chiaro quando non sta nevicando */
+  div:has(> div[style*="border: 1px solid"]) > div[style*="border-radius: 8px"]:not(:has(.neve-attiva)),
+  #contenitore-meteo > div:not(:has(.neve-attiva)) {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+  }
+
 </style>
 
 
