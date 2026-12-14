@@ -615,12 +615,18 @@ img.site-logo {
 
 
   
-</style>
+  /* Nasconde completamente il titolo e la descrizione sopra il box di ricerca */
+  #titolo-pagina,
+  .section-desc {
+    display: none !important;
+  }
 
-
-
-
-  
+  /* Aggiunge "Meteo Abruzzo" davanti alla data in alto prima di MAX e MIN */
+  #data-oggi::before {
+    content: "Meteo Abruzzo • ";
+    color: #fde047;
+    font-weight: 800;
+  }
 
   
 </style>
