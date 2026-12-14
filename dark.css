@@ -1,10 +1,10 @@
 :root {
-  --card-glass: rgba(13, 55, 115, 0.42);
-  --card-glass-dark: rgba(10, 42, 92, 0.62);
-  --card-hover: rgba(13, 55, 115, 0.68);
+  --glass-light: rgba(10, 40, 85, 0.14);
+  --glass-medium: rgba(8, 32, 70, 0.24);
+  --glass-hover: rgba(10, 45, 95, 0.42);
   --text-main: #ffffff;
-  --text-muted: #e0f2fe;
-  --border-glass: rgba(255, 255, 255, 0.25);
+  --text-muted: #f0f9ff;
+  --border-glass: rgba(255, 255, 255, 0.22);
 }
 
 /* Sfondo esterno (i due lati fuori dal sito su PC) */
@@ -13,7 +13,7 @@ body {
   color: var(--text-main) !important;
 }
 
-/* Sfondo interno (la foto del cielo con il sole dentro il sito) */
+/* Sfondo interno (la foto del cielo con il sole dentro tutto il sito) */
 .page-wrap {
   background: url('./sfondo.jpg') no-repeat center top fixed !important;
   background-size: cover !important;
@@ -22,51 +22,53 @@ body {
   border-right: 1px solid var(--border-glass) !important;
 }
 
-/* Barra scorrevole in alto */
+/* Barra scorrevole in alto trasparente */
 .ticker-wrap {
-  background: rgba(10, 42, 92, 0.72) !important;
-  backdrop-filter: blur(6px);
+  background: var(--glass-medium) !important;
+  backdrop-filter: blur(4px);
   border-bottom: 1px solid var(--border-glass) !important;
 }
 
-/* Header traslucido luminoso */
+/* Header e Logo completamente trasparenti */
 header {
-  background: rgba(255, 255, 255, 0.14) !important;
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-glass) !important;
-  border-radius: 0 0 12px 12px;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-bottom: none !important;
 }
 
 img.site-logo {
-  background: rgba(255, 255, 255, 0.95) !important;
-  padding: 6px 14px !important;
-  border-radius: 10px !important;
-  mix-blend-mode: normal !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply !important;
+  box-shadow: none !important;
 }
 
 .logo-sub, #data-oggi {
   color: #ffffff !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 .mini-ext {
-  background: var(--card-glass-dark) !important;
+  background: var(--glass-medium) !important;
+  backdrop-filter: blur(4px);
   color: #ffffff !important;
   border: 1px solid var(--border-glass) !important;
 }
 
-/* Menu di navigazione */
+/* Menu di navigazione trasparente */
 .main-nav {
-  background: var(--card-glass-dark) !important;
+  background: var(--glass-medium) !important;
+  backdrop-filter: blur(6px);
   border-radius: 10px;
   margin: 8px 10px 0 10px;
   border: 1px solid var(--border-glass) !important;
   overflow: visible !important;
 }
 .nav-item {
-  color: #e0f2fe !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 .nav-item:hover, .nav-item.active {
   background: rgba(255, 255, 255, 0.22) !important;
@@ -76,105 +78,119 @@ img.site-logo {
 
 /* Tendina Skipass */
 .skipass-menu {
-  background: #144991 !important;
+  background: rgba(12, 48, 98, 0.88) !important;
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-glass) !important;
 }
 .skipass-menu a {
   color: #ffffff !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 .skipass-menu a:hover {
-  background: #1e62bd !important;
+  background: rgba(255, 255, 255, 0.2) !important;
   color: #fde047 !important;
 }
 
-/* Pillole località */
+/* Pillole località trasparenti */
 .dropdown-grid a {
-  background: var(--card-glass) !important;
+  background: var(--glass-light) !important;
   color: #ffffff !important;
   border: 1px solid var(--border-glass) !important;
   border-bottom: 2px solid rgba(255, 255, 255, 0.45) !important;
   backdrop-filter: blur(4px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 .dropdown-grid a:hover {
-  background: #ffffff !important;
+  background: rgba(255, 255, 255, 0.85) !important;
   color: #0d4771 !important;
+  text-shadow: none;
 }
 
-/* Tutte le schede (Neve al suolo, Allerta, 4 Località, Ricerca, Notizie) effetto vetro */
+/* Tutti i riquadri interni trasparenti */
 div:has(> #griglia-altezza-neve),
 #griglia-altezza-neve > div,
 div:has(> div[style*="border: 1px solid"]) > div[style*="background: #fff"],
 div[style*="background: #fff"][style*="border-radius: 8px"],
+#contenitore-meteo > div,
 .search-panel,
 .news-col,
+.v-news-item,
+#risultato-ricerca,
 .cam-link,
-.meteo-table {
-  background: var(--card-glass) !important;
-  backdrop-filter: blur(8px);
+.meteo-table,
+.forum-top,
+.forum-cat,
+.forum-row,
+.footer-siti-esterni,
+footer {
+  background: var(--glass-light) !important;
+  backdrop-filter: blur(5px) !important;
   color: #ffffff !important;
   border: 1px solid var(--border-glass) !important;
-  box-shadow: 0 4px 15px rgba(10, 42, 92, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
 }
 
-/* Riquadri interni più contrastati */
-#griglia-altezza-neve > div,
-.v-news-item,
-#risultato-ricerca {
-  background: var(--card-glass-dark) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+/* Intestazioni interne (Mappa Windy, Radar, Forum) trasparenti */
+div[style*="background:#00529b"],
+div[style*="background: #00529b"],
+.meteo-table th,
+.forum-head {
+  background: var(--glass-medium) !important;
+  color: #fde047 !important;
+  border-bottom: 1px solid var(--border-glass) !important;
 }
 
-/* Testi bianchi ben leggibili su tutti i riquadri */
+/* Ombra leggera su tutti i testi per leggerli benissimo sul cielo */
 div:has(> #griglia-altezza-neve) strong,
 div[style*="background: #fff"] span,
 div[style*="background: #fff"] div,
 #griglia-altezza-neve div,
 .v-news-body strong,
-.section-head, h1, h2, h3 {
+.v-news-body span,
+.v-news-body small,
+.section-head,
+.section-desc,
+.breadcrumb,
+.live-bar,
+h1, h2, h3, p, span, td, th {
   color: #ffffff !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
-.v-news-body span { color: #e0f2fe !important; }
-.v-news-body small, .section-desc, .breadcrumb, .live-bar {
-  color: #e0f2fe !important;
+.breadcrumb, .live-bar {
   background: transparent !important;
   border-color: var(--border-glass) !important;
 }
 
 #alert-neve-roccaraso {
-  background: var(--card-glass-dark) !important;
+  background: var(--glass-medium) !important;
+  backdrop-filter: blur(6px);
   color: #ffffff !important;
   border: 1px solid var(--border-glass) !important;
   border-left: 5px solid #facc15 !important;
 }
-#testo-alert-neve { color: #ffffff !important; }
+#testo-alert-neve {
+  color: #ffffff !important;
+}
 
-/* Barra di ricerca */
+/* Barra di ricerca semitrasparente */
 .search-row input {
-  background: rgba(255, 255, 255, 0.94) !important;
-  color: #0f172a !important;
-  border: none !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border-glass) !important;
+}
+.search-row input::placeholder {
+  color: rgba(255, 255, 255, 0.8) !important;
 }
 .search-row button {
   background: #facc15 !important;
   color: #0f172a !important;
+  text-shadow: none !important;
 }
-.search-row button:hover { background: #fde047 !important; }
-
-/* Tabelle, Forum e Footer */
-.meteo-table th { background: var(--card-glass-dark) !important; color: #fde047 !important; }
-.meteo-table td { border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important; }
-
-.forum-top, .forum-cat, .forum-row {
-  background: var(--card-glass-dark) !important;
-  border-color: var(--border-glass) !important;
+.search-row button:hover {
+  background: #fde047 !important;
 }
 
-.footer-siti-esterni, footer {
-  background: var(--card-glass-dark) !important;
-  color: #e0f2fe !important;
-  border-top: 1px solid var(--border-glass) !important;
+.meteo-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
