@@ -598,6 +598,23 @@ img.site-logo {
     background: rgba(255, 255, 255, 0.82) !important;
     backdrop-filter: blur(6px);
   }
+
+  /* Allinea perfettamente tutte le fasce e i riquadri ai bordi sinistro e destro */
+  #webcam-dropdown,
+  #alert-neve-roccaraso,
+  div:has(> #griglia-altezza-neve),
+  div:has(> div[style*="border: 1px solid"]) {
+    max-width: none !important;
+    width: calc(100% - 36px) !important;
+    margin-left: 18px !important;
+    margin-right: 18px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+
+
+  
 </style>
 
 
