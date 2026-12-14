@@ -1,115 +1,56 @@
-:root {
-  --glass-light: rgba(10, 40, 85, 0.14);
-  --glass-medium: rgba(8, 32, 70, 0.24);
-  --glass-hover: rgba(10, 45, 95, 0.42);
-  --text-main: #ffffff;
-  --text-muted: #f0f9ff;
-  --border-glass: rgba(255, 255, 255, 0.22);
-}
-
-/* Sfondo esterno (i due lati fuori dal sito su PC) */
+/* Sfondo esterno neutro (come l'originale, niente blu cobalto) */
 body {
-  background: #0d2b52 !important;
-  color: var(--text-main) !important;
+  background: #e9ecef !important;
 }
 
-/* Sfondo interno (la foto del cielo con il sole dentro tutto il sito) */
+/* Sfondo interno con la foto del cielo e del sole */
 .page-wrap {
-  background: url('./sfondo5.png') no-repeat center top fixed !important;
+  background-image: url('./sfondo5.png') !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
   background-size: cover !important;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.45) !important;
-  border-left: 1px solid var(--border-glass) !important;
-  border-right: 1px solid var(--border-glass) !important;
+  background-attachment: scroll !important;
 }
 
-/* Barra scorrevole in alto trasparente */
-.ticker-wrap {
-  background: var(--glass-medium) !important;
-  backdrop-filter: blur(4px);
-  border-bottom: 1px solid var(--border-glass) !important;
-}
-
-/* Header e Logo completamente trasparenti */
+/* Logo originale ben nitido e non trasparente */
 header {
   background: transparent !important;
-  backdrop-filter: none !important;
   border-bottom: none !important;
 }
 
-img.site-logo, .site-logo {
-  background-color: #ffffff !important;
-  padding: 6px 14px !important;
-  border-radius: 10px !important;
+img.site-logo {
   mix-blend-mode: normal !important;
   opacity: 1 !important;
-  filter: none !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
 }
-
 
 .logo-sub, #data-oggi {
   color: #ffffff !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
-.mini-ext {
-  background: var(--glass-medium) !important;
+/* Barra scorrevole e menu trasparenti */
+.ticker-wrap {
+  background: rgba(15, 23, 42, 0.55) !important;
   backdrop-filter: blur(4px);
-  color: #ffffff !important;
-  border: 1px solid var(--border-glass) !important;
 }
 
-/* Menu di navigazione trasparente */
 .main-nav {
-  background: var(--glass-medium) !important;
+  background: rgba(15, 23, 42, 0.55) !important;
   backdrop-filter: blur(6px);
-  border-radius: 10px;
-  margin: 8px 10px 0 10px;
-  border: 1px solid var(--border-glass) !important;
-  overflow: visible !important;
-}
-.nav-item {
-  color: #ffffff !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-.nav-item:hover, .nav-item.active {
-  background: rgba(255, 255, 255, 0.22) !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 -3px 0 #facc15 !important;
+  border-radius: 8px;
+  margin: 6px 10px;
 }
 
-/* Tendina Skipass */
-.skipass-menu {
-  background: rgba(12, 48, 98, 0.88) !important;
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-glass) !important;
-}
-.skipass-menu a {
-  color: #ffffff !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-}
-.skipass-menu a:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
-  color: #fde047 !important;
-}
-
-/* Pillole località trasparenti */
+/* Pillole località */
 .dropdown-grid a {
-  background: var(--glass-light) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
   color: #ffffff !important;
-  border: 1px solid var(--border-glass) !important;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
   backdrop-filter: blur(4px);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-.dropdown-grid a:hover {
-  background: rgba(255, 255, 255, 0.85) !important;
-  color: #0d4771 !important;
-  text-shadow: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
-/* Tutti i riquadri interni trasparenti */
+/* Riquadri interni trasparenti (senza toccare i colori delle temperature) */
 div:has(> #griglia-altezza-neve),
 #griglia-altezza-neve > div,
 div:has(> div[style*="border: 1px solid"]) > div[style*="background: #fff"],
@@ -126,74 +67,25 @@ div[style*="background: #fff"][style*="border-radius: 8px"],
 .forum-row,
 .footer-siti-esterni,
 footer {
-  background: var(--glass-light) !important;
+  background: rgba(15, 23, 42, 0.35) !important;
   backdrop-filter: blur(5px) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--border-glass) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
 }
 
-/* Intestazioni interne (Mappa Windy, Radar, Forum) trasparenti */
-div[style*="background:#00529b"],
-div[style*="background: #00529b"],
-.meteo-table th,
-.forum-head {
-  background: var(--glass-medium) !important;
-  color: #fde047 !important;
-  border-bottom: 1px solid var(--border-glass) !important;
-}
-
-/* Ombra leggera su tutti i testi per leggerli benissimo sul cielo */
-div:has(> #griglia-altezza-neve) strong,
-div[style*="background: #fff"] span,
-div[style*="background: #fff"] div,
-#griglia-altezza-neve div,
-.v-news-body strong,
-.v-news-body span,
-.v-news-body small,
+/* Testi bianchi solo per titoli e descrizioni (NON tocca gli span delle temperature) */
 .section-head,
 .section-desc,
+.v-news-body strong,
+.v-news-body small,
+.search-panel label,
+.meteo-table td:first-child strong,
 .breadcrumb,
 .live-bar,
-h1, h2, h3, p, span, td, th {
+footer {
   color: #ffffff !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
 .breadcrumb, .live-bar {
   background: transparent !important;
-  border-color: var(--border-glass) !important;
-}
-
-#alert-neve-roccaraso {
-  background: var(--glass-medium) !important;
-  backdrop-filter: blur(6px);
-  color: #ffffff !important;
-  border: 1px solid var(--border-glass) !important;
-  border-left: 5px solid #facc15 !important;
-}
-#testo-alert-neve {
-  color: #ffffff !important;
-}
-
-/* Barra di ricerca semitrasparente */
-.search-row input {
-  background: rgba(255, 255, 255, 0.25) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--border-glass) !important;
-}
-.search-row input::placeholder {
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-.search-row button {
-  background: #facc15 !important;
-  color: #0f172a !important;
-  text-shadow: none !important;
-}
-.search-row button:hover {
-  background: #fde047 !important;
-}
-
-.meteo-table td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
