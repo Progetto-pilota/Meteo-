@@ -1,19 +1,47 @@
-import os
 import json
 from datetime import datetime
-from playwright.sync_api import sync_playwright
-from google import genai
-from google.genai import types
+import numpy as np
 from PIL import Image
+from playwright.sync_api import sync_playwright
 
 LOCALITA = [
-    {"nome": "Pescocostanzo", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
-    {"nome": "Roccaraso", "url": "https://www.turismometeo.it/webcam/roccaraso-largo-luigi-savoia-clinica-dello-sci"},
-    {"nome": "Ovindoli", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/ovindoli.html"},
-    {"nome": "Capracotta", "url": "https://www.turismometeo.it/webcam/capracotta-veduta-skyline-da-hotel-montecampo-is"}
+    {"nome": "Pescocostanzo", "url": "https://skylinewebcams.com"},
+    {"nome": "Roccaraso", "url": "https://turismometeo.it"},
+    {"nome": "Ovindoli", "url": "https://skylinewebcams.com"},
+    {"nome": "Capracotta", "url": "https://turismometeo.it"}
 ]
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+def analizza_pixel_neve(path_frame1, path_frame2):
+    # Converte entrambi gli scatti in scala di grigi (luminosità 0-255)
+    img1 = np.array(Image.open(path_frame1).convert("L"), dtype=np.float32)
+    img2 = np.array(Image.open(path_frame2).convert("L"), dtype=np.float32)
+
+    # Ritaglia solo la zona centrale dove si trova il riquadro del video live
+    # (esclude intestazioni, menu laterali e barre pubblicitarie)
+    h, w = img1.shape
+    crop1 = img1[int(h * 0.22):int(h * 0.78), int(w * 0.15):int(w * 0.85)]
+    crop2 = img2[int(h * 0.22):int(h * 0.78), int(w * 0.15):int(w * 0.85)]
+
+    # Differenza assoluta di luminosità tra i due istanti
+    diff = np.abs(crop2 - crop1)
+
+    # Un fiocco in caduta crea un picco bianco (>175) e una variazione netta (>35) tra i due frame
+    pixel_fiocchi = (diff > 35) & ((crop1 > 175) | (crop2 > 175))
+    perc_movimento = (np.sum(pixel_fiocchi) / crop1.size) * 100
+
+    # Percentuale totale di superficie chiara/innevata nell'inquadratura
+    perc_bianco = (np.sum(crop2 > 190) / crop2.size) * 100
+
+    # Soglia empirica: tra 0.15% e 15% di pixel bianchi in rapido movimento indica fiocchi in caduta
+    sta_nevicando = bool(0.15 < perc_movimento < 15.0)
+
+    if sta_nevicando:
+        dettagli = f"Fiocchi rilevati ({perc_movimento:.2f}% pixel attivi)"
+    else:
+        dettagli = f"Nessuna precipitazione (bianco al suolo: {perc_bianco:.1f}%)"
+
+    return sta_nevicando, dettagli
+
 risultati = []
 
 with sync_playwright() as p:
@@ -23,7 +51,7 @@ with sync_playwright() as p:
     for luogo in LOCALITA:
         nome = luogo["nome"]
         url = luogo["url"]
-        print(f"Controllo {nome}...")
+        print(f"Controllo pixel {nome}...")
 
         try:
             page.goto(url, timeout=30000)
@@ -39,30 +67,27 @@ with sync_playwright() as p:
             except:
                 page.mouse.click(640, 400)
 
-            page.wait_for_timeout(6000)
-            img_path = f"webcam_{nome.lower().replace(' ', '_')}.png"
-            page.screenshot(path=img_path)
+            # Attende il caricamento del flusso live
+            page.wait_for_timeout(5000)
 
-            img = Image.open(img_path)
-            prompt = f"""
-            Guarda il riquadro del video live in questa schermata di una webcam a {nome}.
-            Rispondi con un oggetto JSON con questo formato:
-            {{"snow": true/false, "details": "breve descrizione in italiano di max 10 parole"}}
-            Imposta "snow" su true SOLO se vedi fiocchi che cadono o neve fresca che si sta accumulando ora.
-            """
+            slug = nome.lower().replace(" ", "_")
+            f1_path = f"webcam_{slug}_1.png"
+            f2_path = f"webcam_{slug}_2.png"
 
-            ai_response = client.models.generate_content(
-                model="gemini-3.5-flash-lite",
-                contents=[img, prompt],
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json"
-                )
-            )
+            # Acquisisce due fotogrammi ravvicinati per rilevare i fiocchi in caduta
+            page.screenshot(path=f1_path)
+            page.wait_for_timeout(1500)
+            page.screenshot(path=f2_path)
 
-            status_ai = json.loads(ai_response.text)
-            status_ai["localita"] = nome
-            status_ai["aggiornamento"] = datetime.now().strftime("%H:%M")
-            risultati.append(status_ai)
+            snow, details = analizza_pixel_neve(f1_path, f2_path)
+
+            risultati.append({
+                "localita": nome,
+                "snow": snow,
+                "details": details,
+                "aggiornamento": datetime.now().strftime("%H:%M")
+            })
+            print(f" -> {nome}: snow={snow} | {details}")
 
         except Exception as e:
             print(f"Errore su {nome}: {e}")
@@ -74,95 +99,3 @@ with sync_playwright() as p:
 with open("status.js", "w", encoding="utf-8") as f:
     json_str = json.dumps(risultati, ensure_ascii=False, indent=2)
     f.write(f"window.SNOW_STATUS = {json_str};\n")
-
-
-
-<script>
-(async function aggiornaNotizieReali() {
-  // 1. CRONACA ABRUZZO REALE (via Feed RSS ANSA Abruzzo)
-  try {
-    const rssUrl = encodeURIComponent("https://ansa.it");
-    const resNews = await fetch(`https://rss2json.com{rssUrl}`);
-    const dataNews = await resNews.json();
-
-    if (dataNews.status === "ok" && dataNews.items && dataNews.items.length > 0) {
-      const primaNotizia = dataNews.items[0];
-      const titolo = primaNotizia.title;
-      // Pulisce eventuali tag HTML dalla descrizione
-      const tempDiv = document.createElement("div");
-      tempDiv.innerHTML = primaNotizia.description || "";
-      const testoPulito = (tempDiv.textContent || "").trim().slice(0, 130) + "...";
-
-      const oraPub = new Date(primaNotizia.pubDate).toLocaleTimeString("it-IT", {
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-
-      document.getElementById("vnews-1-titolo").textContent = titolo;
-      document.getElementById("vnews-1-testo").textContent = testoPulito;
-      document.getElementById("vnews-1-ora").textContent = `Fonte: ANSA Abruzzo • Oggi ${oraPub}`;
-    }
-  } catch (e) {
-    console.warn("Errore caricamento cronaca:", e);
-  }
-
-  // 2. INFO METEO GIORNATA REALE (dati live da Open-Meteo per L'Aquila / Appennino)
-  try {
-    const resMeteo = await fetch(
-      "https://open-meteo.com"
-    );
-    const dataMeteo = await resMeteo.json();
-
-    if (dataMeteo.current && dataMeteo.daily) {
-      const tempAttuale = Math.round(dataMeteo.current.temperature_2m);
-      const vento = Math.round(dataMeteo.current.wind_speed_10m);
-      const tMin = Math.round(dataMeteo.daily.temperature_2m_min[0]);
-      const tMax = Math.round(dataMeteo.daily.temperature_2m_max[0]);
-      const pioggiaNeve = dataMeteo.daily.precipitation_sum[0];
-
-      const codiciMeteo = {
-        0: "Cielo sereno", 1: "Prevalentemente sereno", 2: "Parzialmente nuvoloso",
-        3: "Cielo coperto", 45: "Nebbia", 48: "Nebbia con brina",
-        51: "Pioviggine debole", 61: "Pioggia debole", 63: "Pioggia moderata",
-        71: "Neve debole in atto", 73: "Nevicata moderata", 75: "Neve forte",
-        85: "Rovesci di neve"
-      };
-      const descCielo = codiciMeteo[dataMeteo.current.weather_code] || "Variabile";
-
-      document.getElementById("vnews-2-titolo").textContent =
-        `Meteo Abruzzo: ${descCielo} (${tempAttuale}°C)`;
-      document.getElementById("vnews-2-testo").textContent =
-        `Min ${tMin}°C / Max ${tMax}°C, vento a ${vento} km/h. Precipitazioni previste oggi: ${pioggiaNeve} mm.`;
-      document.getElementById("vnews-2-ora").textContent =
-        "Dati Meteo Live • Aggiornato ora";
-    }
-  } catch (e) {
-    console.warn("Errore caricamento meteo giornata:", e);
-  }
-
-  // 3. INFO IMPIANTI SCI ABRUZZO (collega i dati reali dalle webcam + stato comprensori)
-  try {
-    const checkImpianti = () => {
-      const lista = window.SNOW_STATUS || [];
-      const nevicaOra = lista.filter(x => x.snow).map(x => x.localita);
-
-      const titoloImpianti = nevicaOra.length > 0
-        ? `Impianti Sci Abruzzo: neve fresca a ${nevicaOra.join(", ")}`
-        : "Impianti Sci Abruzzo: bollettino Alto Sangro, Ovindoli e Campo Felice";
-
-      const testoImpianti = nevicaOra.length > 0
-        ? `Precipitazioni nevose rilevate dalle webcam. Controlla i bollettini ufficiali prima di salire in quota.`
-        : `Monitoraggio comprensori Roccaraso-Alto Sangro, Ovindoli Monte Magnola, Campo Felice e Campo Imperatore.`;
-
-      document.getElementById("vnews-3-titolo").textContent = titoloImpianti;
-      document.getElementById("vnews-3-testo").textContent = testoImpianti;
-      document.getElementById("vnews-3-ora").textContent = "Bollettino Comprensori • Oggi";
-    };
-
-    // Aspetta un attimo che status.js sia caricato, poi aggiorna la scheda 3
-    setTimeout(checkImpianti, 1500);
-  } catch (e) {
-    console.warn("Errore aggiornamento impianti:", e);
-  }
-})();
-</script>
