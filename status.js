@@ -1,26 +1,18 @@
 window.SNOW_STATUS = [
   {
-    "snow": false,
-    "details": "Strada illuminata di notte a Pescocostanzo senza neve",
     "localita": "Pescocostanzo",
-    "aggiornamento": "23:05"
+    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   },
   {
-    "snow": false,
-    "details": "Piazza notturna illuminata con grande albero di Natale.",
     "localita": "Roccaraso",
-    "aggiornamento": "23:06"
+    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   },
   {
-    "snow": false,
-    "details": "Schermo nero, impossibile vedere la neve",
     "localita": "Ovindoli",
-    "aggiornamento": "23:06"
+    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   },
   {
-    "snow": false,
-    "details": "Notturna senza neve visibile, si vedono solo luci",
     "localita": "Capracotta",
-    "aggiornamento": "23:06"
+    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   }
 ];
