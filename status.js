@@ -1,18 +1,26 @@
 window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": true,
+    "details": "Fiocchi rilevati (2.79% pixel attivi)",
+    "aggiornamento": "22:32"
   },
   {
     "localita": "Roccaraso",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "Nessuna precipitazione (bianco al suolo: 92.3%)",
+    "aggiornamento": "22:33"
   },
   {
     "localita": "Ovindoli",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": true,
+    "details": "Fiocchi rilevati (2.35% pixel attivi)",
+    "aggiornamento": "22:33"
   },
   {
     "localita": "Capracotta",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "Nessuna precipitazione (bianco al suolo: 92.3%)",
+    "aggiornamento": "22:33"
   }
 ];
