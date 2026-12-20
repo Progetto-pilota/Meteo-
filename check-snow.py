@@ -1,7 +1,7 @@
 import json
 from datetime import datetime
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from playwright.sync_api import sync_playwright
 
 LOCALITA = [
@@ -11,34 +11,45 @@ LOCALITA = [
     {"nome": "Capracotta", "url": "https://turismometeo.it"}
 ]
 
-def analizza_pixel_neve(path_frame1, path_frame2):
-    # Converte entrambi gli scatti in scala di grigi (luminosità 0-255)
-    img1 = np.array(Image.open(path_frame1).convert("L"), dtype=np.float32)
-    img2 = np.array(Image.open(path_frame2).convert("L"), dtype=np.float32)
+def analizza_pixel_neve(paths):
+    frames = []
+    for p in paths:
+        img = Image.open(p).convert("L")
+        # Leggera sfocatura per eliminare la granulosità/rumore notturno del sensore
+        img = img.filter(ImageFilter.GaussianBlur(radius=1))
+        arr = np.array(img, dtype=np.float32)
+        h, w = arr.shape
+        # Ritaglio stretto sul cuore del video (esclude banner, orologi e bordi)
+        crop = arr[int(h * 0.28):int(h * 0.70), int(w * 0.20):int(w * 0.75)]
+        frames.append(crop)
 
-    # Ritaglia solo la zona centrale dove si trova il riquadro del video live
-    # (esclude intestazioni, menu laterali e barre pubblicitarie)
-    h, w = img1.shape
-    crop1 = img1[int(h * 0.22):int(h * 0.78), int(w * 0.15):int(w * 0.85)]
-    crop2 = img2[int(h * 0.22):int(h * 0.78), int(w * 0.15):int(w * 0.85)]
+    f1, f2, f3 = frames[0], frames[1], frames[2]
 
-    # Differenza assoluta di luminosità tra i due istanti
-    diff = np.abs(crop2 - crop1)
+    # Calcola le differenze tra frame consecutivi
+    diff12 = f2 - f1
+    diff23 = f3 - f2
 
-    # Un fiocco in caduta crea un picco bianco (>175) e una variazione netta (>35) tra i due frame
-    pixel_fiocchi = (diff > 35) & ((crop1 > 175) | (crop2 > 175))
-    perc_movimento = (np.sum(pixel_fiocchi) / crop1.size) * 100
+    # Un fiocco in caduta appare nel frame 2 (più chiaro di almeno +45 rispetto a f1)
+    # e scompare nel frame 3 (più scuro di almeno -45 rispetto a f2), con luminosità > 185
+    fiocchi_transienti = (diff12 > 45) & (diff23 < -45) & (f2 > 185)
+    perc_fiocchi = (np.sum(fiocchi_transienti) / f2.size) * 100
 
-    # Percentuale totale di superficie chiara/innevata nell'inquadratura
-    perc_bianco = (np.sum(crop2 > 190) / crop2.size) * 100
+    # Controlla se l'intera immagine si è mossa (es. vento forte sulla telecamera o cambio schermata)
+    movimento_globale = np.mean(np.abs(diff12))
 
-    # Soglia empirica: tra 0.15% e 15% di pixel bianchi in rapido movimento indica fiocchi in caduta
-    sta_nevicando = bool(0.15 < perc_movimento < 15.0)
+    # Percentuale di bianco statico (neve già presente al suolo)
+    perc_bianco = (np.sum(f2 > 195) / f2.size) * 100
 
-    if sta_nevicando:
-        dettagli = f"Fiocchi rilevati ({perc_movimento:.2f}% pixel attivi)"
+    # Scarta se la telecamera trema troppo (movimento_globale > 12) o se i fiocchi sono sotto soglia (0.08%)
+    if movimento_globale > 12.0:
+        sta_nevicando = False
+        dettagli = f"Video instabile/vento (bianco al suolo: {perc_bianco:.1f}%)"
+    elif 0.08 <= perc_fiocchi <= 6.0:
+        sta_nevicando = True
+        dettagli = f"Neve in atto ({perc_fiocchi:.2f}% fiocchi rilevati)"
     else:
-        dettagli = f"Nessuna precipitazione (bianco al suolo: {perc_bianco:.1f}%)"
+        sta_nevicando = False
+        dettagli = f"Nessuna nevicata (bianco al suolo: {perc_bianco:.1f}%)"
 
     return sta_nevicando, dettagli
 
@@ -67,19 +78,19 @@ with sync_playwright() as p:
             except:
                 page.mouse.click(640, 400)
 
-            # Attende il caricamento del flusso live
             page.wait_for_timeout(5000)
 
             slug = nome.lower().replace(" ", "_")
-            f1_path = f"webcam_{slug}_1.png"
-            f2_path = f"webcam_{slug}_2.png"
+            paths = []
+            # Acquisisce 3 fotogrammi a 800ms di distanza
+            for i in range(3):
+                fp = f"webcam_{slug}_{i}.png"
+                page.screenshot(path=fp)
+                paths.append(fp)
+                if i < 2:
+                    page.wait_for_timeout(800)
 
-            # Acquisisce due fotogrammi ravvicinati per rilevare i fiocchi in caduta
-            page.screenshot(path=f1_path)
-            page.wait_for_timeout(1500)
-            page.screenshot(path=f2_path)
-
-            snow, details = analizza_pixel_neve(f1_path, f2_path)
+            snow, details = analizza_pixel_neve(paths)
 
             risultati.append({
                 "localita": nome,
@@ -95,7 +106,6 @@ with sync_playwright() as p:
 
     browser.close()
 
-# Salva come variabile JS leggibile direttamente da index.html
 with open("status.js", "w", encoding="utf-8") as f:
     json_str = json.dumps(risultati, ensure_ascii=False, indent=2)
     f.write(f"window.SNOW_STATUS = {json_str};\n")
