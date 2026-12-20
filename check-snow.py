@@ -2,8 +2,9 @@
 (async function aggiornaNotizieReali() {
   // 1. CRONACA ABRUZZO REALE (via Feed RSS ANSA Abruzzo)
   try {
-    const rssUrl = encodeURIComponent("https://ansa.it");
-    const resNews = await fetch(`https://rss2json.com{rssUrl}`);
+    const feedAnSa = "https://ansa.it";
+    const endpointNews = "https://rss2json.com" + encodeURIComponent(feedAnSa);
+    const resNews = await fetch(endpointNews);
     const dataNews = await resNews.json();
 
     if (dataNews.status === "ok" && dataNews.items && dataNews.items.length > 0) {
@@ -28,9 +29,13 @@
 
   // 2. INFO METEO GIORNATA REALE (dati live da Open-Meteo per L'Aquila / Appennino)
   try {
-    const resMeteo = await fetch(
-      "https://open-meteo.com"
-    );
+    const urlMeteo = "https://open-meteo.com"
+      + "?latitude=42.35&longitude=13.40"
+      + "&current=temperature_2m,wind_speed_10m,weather_code"
+      + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum"
+      + "&timezone=Europe%2FRome";
+
+    const resMeteo = await fetch(urlMeteo);
     const dataMeteo = await resMeteo.json();
 
     if (dataMeteo.current && dataMeteo.daily) {
