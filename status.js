@@ -2,8 +2,8 @@ window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
     "snow": true,
-    "details": "Neve in atto (0.99% fiocchi rilevati)",
-    "aggiornamento": "09:41"
+    "details": "Neve in atto (0.86% fiocchi rilevati)",
+    "aggiornamento": "16:57"
   },
   {
     "localita": "Roccaraso",
@@ -12,8 +12,8 @@ window.SNOW_STATUS = [
   {
     "localita": "Ovindoli",
     "snow": false,
-    "details": "Nessuna nevicata (bianco al suolo: 16.7%)",
-    "aggiornamento": "09:42"
+    "details": "Nessuna nevicata (bianco al suolo: 19.5%)",
+    "aggiornamento": "16:58"
   },
   {
     "localita": "Capracotta",
