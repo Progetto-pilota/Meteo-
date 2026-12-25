@@ -2,21 +2,25 @@ window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
     "snow": false,
-    "details": "Video instabile/vento (bianco al suolo: 26.2%)",
-    "aggiornamento": "09:17"
+    "details": "Video instabile/vento (bianco al suolo: 17.3%)",
+    "aggiornamento": "16:44"
   },
   {
     "localita": "Roccaraso",
-    "errore": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://turismometeo.it/\", waiting until \"load\"\n"
+    "snow": false,
+    "details": "Nessuna nevicata (bianco al suolo: 88.6%)",
+    "aggiornamento": "16:44"
   },
   {
     "localita": "Ovindoli",
     "snow": false,
-    "details": "Nessuna nevicata (bianco al suolo: 13.5%)",
-    "aggiornamento": "09:18"
+    "details": "Nessuna nevicata (bianco al suolo: 15.1%)",
+    "aggiornamento": "16:45"
   },
   {
     "localita": "Capracotta",
-    "errore": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://turismometeo.it/\", waiting until \"load\"\n"
+    "snow": false,
+    "details": "Nessuna nevicata (bianco al suolo: 88.6%)",
+    "aggiornamento": "16:45"
   }
 ];
