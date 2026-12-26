@@ -6,6 +6,14 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+class AnalisiMeteo(BaseModel):
+    sta_nevicando: bool
+    intensita_neve: str
+    stato_suolo: str
+    perc_suolo_stimata: int
+
 LOCALITA = [
     {"nome": "Pescocostanzo", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
     {"nome": "Roccaraso", "url": "https://www.turismometeo.it/webcam/roccaraso-largo-luigi-savoia-clinica-dello-sci"},
