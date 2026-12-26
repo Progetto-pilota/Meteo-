@@ -2331,18 +2331,19 @@ div:has(> #griglia-altezza-neve) > div:first-child {
   if (!box || !testo) return;
 
   try {
-    const url = "https://open-meteo.com";
-    const res = await fetch(url, { cache: "no-store" });
+    const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
+    const params = "?latitude=41.8495&longitude=14.0792&daily=snowfall_sum&forecast_days=3&timezone=Europe%2FRome";
+    const res = await fetch(baseUrl + params, { cache: "no-store" });
     if (!res.ok) throw new Error("Errore API Open-Meteo");
     const data = await res.json();
 
-    const nevicate = data.daily?.snowfall_sum ||;
+    const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum :;
     const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
 
-    // Impostato a >= 0 per verificare subito il funzionamento sul sito.
-    // Una volta verificato, cambia 0 con la soglia desiderata (es. 1 o 5).
+    // Impostato a >= 0 per verificare subito che il banner appaia sul sito.
+    // Quando hai verificato, cambia >= 0 con la tua soglia (es. >= 1).
     if (totaleCm >= 0) {
-      testo.textContent = `Previsti ${totaleCm.toFixed(1)} cm di neve nei prossimi 3 giorni (Oggi: ${nevicate[0].toFixed(1)} cm, Domani: ${nevicate[1].toFixed(1)} cm, Dopodomani: ${nevicate[2].toFixed(1)} cm).`;
+      testo.textContent = "Previsti " + totaleCm.toFixed(1) + " cm di neve nei prossimi 3 giorni (Oggi: " + nevicate[0].toFixed(1) + " cm, Domani: " + nevicate[1].toFixed(1) + " cm, Dopodomani: " + nevicate[2].toFixed(1) + " cm).";
       box.style.display = "block";
     } else {
       box.style.display = "none";
