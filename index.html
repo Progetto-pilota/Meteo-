@@ -2433,6 +2433,51 @@ div:has(> #griglia-altezza-neve) > div:first-child {
 })();
 </script>
 
+<script id="allerta-neve-roccaraso-engine">
+(async function () {
+  const box = document.getElementById("alert-neve-roccaraso");
+  const testo = document.getElementById("testo-alert-neve");
+  if (!box || !testo) return;
+
+  async function aggiornaBannerRoccaraso() {
+    try {
+      const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
+      const params = "?latitude=41.8358&longitude=14.0315&elevation=1650" +
+        "&current=temperature_2m,precipitation,snowfall,weather_code" +
+        "&daily=snowfall_sum" +
+        "&forecast_days=3&timezone=Europe%2FRome";
+
+      const res = await fetch(baseUrl + params, { cache: "no-store" });
+      if (!res.ok) throw new Error("Errore API Open-Meteo");
+      const data = await res.json();
+
+      const cur = data.current || {};
+      const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum : new Array();
+      const n0 = (nevicate[0] || 0).toFixed(1);
+      const n1 = (nevicate[1] || 0).toFixed(1);
+      const n2 = (nevicate[2] || 0).toFixed(1);
+      const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
+
+      const codiciNeve = new Array(71, 73, 75, 77, 85, 86);
+      const neveInAtto = (cur.snowfall > 0) || codiciNeve.includes(cur.weather_code);
+      const temp = (typeof cur.temperature_2m === "number") ? cur.temperature_2m.toFixed(1) + "°C" : "--";
+
+      if (neveInAtto) {
+        testo.textContent = "❄️ NEVE IN ATTO A ROCCARASO - AREMOGNA (" + temp + ") — Previsti " + totaleCm.toFixed(1) + " cm nei prossimi 3 giorni (Oggi: " + n0 + " cm, Domani: " + n1 + " cm, Dopodomani: " + n2 + " cm).";
+      } else {
+        testo.textContent = "Aremogna 1.650m (" + temp + ") — Previsti " + totaleCm.toFixed(1) + " cm di neve nei prossimi 3 giorni (Oggi: " + n0 + " cm, Domani: " + n1 + " cm, Dopodomani: " + n2 + " cm).";
+      }
+
+      box.style.display = "block";
+    } catch (err) {
+      console.warn("Errore aggiornamento allerta neve Roccaraso:", err);
+    }
+  }
+
+  aggiornaBannerRoccaraso();
+  setInterval(aggiornaBannerRoccaraso, 3 * 60 * 1000);
+})();
+</script>
 
 
 </body>
