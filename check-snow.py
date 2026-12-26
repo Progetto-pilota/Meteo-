@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright
 
 LOCALITA = [
     {"nome": "Pescocostanzo", "url": "https://skylinewebcams.com"},
-    {"nome": "Roccaraso", "url": "https://turismometeo.it"},
-    {"nome": "Ovindoli", "url": "https://skylinewebcams.com"},
-    {"nome": "Capracotta", "url": "https://turismometeo.it"}
+    {"nome": "Roccaraso", "url": "https://www.scuolasci.com/webcam/"},
+    {"nome": "Ovindoli", "url": "https://prowebcam.it"},
+    {"nome": "Capracotta", "url": "https://capracotta.com"}
 ]
 
 def analizza_pixel_neve(paths):
@@ -57,7 +57,6 @@ risultati = []
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    # Aggiunto user_agent reale per evitare blocchi anti-bot
     context = browser.new_context(
         viewport={"width": 1280, "height": 800},
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -70,10 +69,35 @@ with sync_playwright() as p:
         print(f"Controllo pixel {nome}...")
 
         try:
-            # Usa domcontentloaded e timeout a 60 secondi per evitare blocchi
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(4000)
+            page.wait_for_timeout(3000)
 
+            # Chiude eventuali banner cookie
+            for selettore_cookie in [
+                "button:has-text('Accetta')",
+                "button:has-text('Accept')",
+                "button:has-text('Acconsento')",
+                ".fc-cta-consent",
+                "#onetrust-accept-btn-handler"
+            ]:
+                try:
+                    btn = page.locator(selettore_cookie).first
+                    if btn.is_visible(timeout=1000):
+                        btn.click()
+                        page.wait_for_timeout(1000)
+                        break
+                except Exception:
+                    pass
+
+            # Avvia lo streaming video se in pausa
+            try:
+                player = page.locator("video, .vjs-big-play-button, #webcam, .webcam-container").first
+                if player.is_visible(timeout=2000):
+                    player.click()
+            except Exception:
+                page.mouse.click(640, 400)
+
+            page.wait_for_timeout(5000)
 
             slug = nome.lower().replace(" ", "_")
             paths = []
