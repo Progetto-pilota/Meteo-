@@ -18,9 +18,11 @@ jobs:
           python-version: '3.11'
       - name: Installa librerie e browser
         run: |
-          pip install playwright pillow numpy
+          pip install playwright google-genai pydantic
           playwright install chromium
-      - name: Analizza pixel webcam
+      - name: Analizza webcam con AI
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python check-snow.py
       - name: Aggiorna stato nel sito
         run: |
