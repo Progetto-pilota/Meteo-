@@ -2345,7 +2345,7 @@ div:has(> #griglia-altezza-neve) > div:first-child {
     const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum : [];
     const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
 
-    const codiciNeve =;
+    const codiciNeve = new Array(71, 73, 75, 77, 85, 86);
     const neveInAtto = (cur.snowfall > 0) || codiciNeve.includes(cur.weather_code);
     const temp = (typeof cur.temperature_2m === "number") ? cur.temperature_2m.toFixed(1) + "°C" : "--";
 
