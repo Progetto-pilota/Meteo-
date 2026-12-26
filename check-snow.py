@@ -57,7 +57,12 @@ risultati = []
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    page = browser.new_page(viewport={"width": 1280, "height": 800})
+    # Aggiunto user_agent reale per evitare blocchi anti-bot
+    context = browser.new_context(
+        viewport={"width": 1280, "height": 800},
+        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    )
+    page = context.new_page()
 
     for luogo in LOCALITA:
         nome = luogo["nome"]
@@ -65,20 +70,10 @@ with sync_playwright() as p:
         print(f"Controllo pixel {nome}...")
 
         try:
-            page.goto(url, timeout=30000)
-            page.wait_for_timeout(3000)
+            # Usa domcontentloaded e timeout a 60 secondi per evitare blocchi
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(4000)
 
-            try:
-                page.locator("button:has-text('Accetta'), button:has-text('Accept'), .fc-cta-consent").first.click(timeout=2000)
-            except:
-                pass
-
-            try:
-                page.locator("#webcam, .webcam-container, video").first.click(timeout=3000)
-            except:
-                page.mouse.click(640, 400)
-
-            page.wait_for_timeout(5000)
 
             slug = nome.lower().replace(" ", "_")
             paths = []
