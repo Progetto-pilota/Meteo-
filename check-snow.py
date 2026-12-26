@@ -1,8 +1,10 @@
+import os
 import json
 from datetime import datetime
-import numpy as np
-from PIL import Image, ImageFilter
 from playwright.sync_api import sync_playwright
+from google import genai
+from google.genai import types
+from pydantic import BaseModel
 
 LOCALITA = [
     {"nome": "Pescocostanzo", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
@@ -12,62 +14,35 @@ LOCALITA = [
     {"nome": "Scuola di Sci Roccarasos", "url": "https://www.scuolasci.com/webcam/"},
     {"nome": "Scuola di Sci Roccaraso", "url": "https://youtu.be/Pfdw-ELSNBI"},
 ]
-
-
-def analizza_webcam_completa(paths):
-    frames = []
-    terreno_frames = []
-
+def analizza_webcam_con_ai(paths: list[str]):
+    contenuti = []
     for p in paths:
-        img = Image.open(p).convert("L")
-        img = img.filter(ImageFilter.GaussianBlur(radius=0.6))
-        arr = np.array(img, dtype=np.float32)
-        h, w = arr.shape
+        with open(p, "rb") as f:
+            contenuti.append(types.Part.from_bytes(data=f.read(), mime_type="image/png"))
 
-        # 1. Ritaglio centrale per i fiocchi in caduta
-        crop_fiocchi = arr[int(h * 0.25):int(h * 0.72), int(w * 0.20):int(w * 0.78)]
-        frames.append(crop_fiocchi)
+    prompt = (
+        "Ti mostro due screenshot consecutivi della stessa webcam di montagna presi a 1 secondo di distanza. "
+        "1) Confrontali per capire se sta nevicando in questo momento (cerca fiocchi che si spostano, "
+        "scie davanti a sfondi scuri/lampioni o foschia da precipitazione nevosa). Ignora scritte, loghi o schermate di caricamento. "
+        "2) Stima la percentuale di innevamento al suolo (da 0 a 100) guardando solo il terreno/piste ed escludendo nuvole, cielo o muri bianchi."
+    )
+    contenuti.append(prompt)
 
-        # 2. Ritaglio basso (dal 52% all'82% in verticale) per inquadrare SOLO il terreno/pista ed escludere il cielo
-        crop_suolo = arr[int(h * 0.52):int(h * 0.82), int(w * 0.15):int(w * 0.85)]
-        terreno_frames.append(crop_suolo)
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=contenuti,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=AnalisiMeteo,
+            temperature=0.1,
+        ),
+    )
 
-    f1, f2, f3 = frames[0], frames[1], frames[2]
-    diff12 = f2 - f1
-    diff23 = f3 - f2
-
-    # Calcolo fiocchi in caduta (tarato anche per neve debole)
-    fiocchi_transienti = (diff12 > 22) & (diff23 < -22) & (f2 > 155)
-    perc_fiocchi = (np.sum(fiocchi_transienti) / f2.size) * 100
-    movimento_globale = np.mean(np.abs(diff12))
-
-    # Calcolo manto nevoso a terra (pixel chiari > 175 nella fascia bassa del terreno)
-    suolo = terreno_frames[1]
-    perc_neve_terra = (np.sum(suolo > 175) / suolo.size) * 100
-
-    # Classificazione manto nevoso al suolo
-    if perc_neve_terra >= 55.0:
-        stato_suolo = f"Innevamento continuo ({perc_neve_terra:.0f}%)"
-    elif perc_neve_terra >= 20.0:
-        stato_suolo = f"Innevamento parziale ({perc_neve_terra:.0f}%)"
-    elif perc_neve_terra >= 5.0:
-        stato_suolo = f"Tracce / chiazze ({perc_neve_terra:.0f}%)"
-    else:
-        stato_suolo = f"Suolo scoperto ({perc_neve_terra:.0f}%)"
-
-    # Stato nevicata in atto
-    if movimento_globale > 14.0:
-        sta_nevicando = False
-        dettagli = f"Video instabile/vento • Suolo: {stato_suolo}"
-    elif 0.02 <= perc_fiocchi <= 8.0:
-        sta_nevicando = True
-        intensita = "Neve debole" if perc_fiocchi < 0.12 else "Neve in atto"
-        dettagli = f"{intensita} • Suolo: {stato_suolo}"
-    else:
-        sta_nevicando = False
-        dettagli = f"Nessuna nevicata • Suolo: {stato_suolo}"
-
-    return sta_nevicando, dettagli, round(perc_neve_terra, 1), stato_suolo
+    dati = AnalisiMeteo.model_validate_json(response.text)
+    stato_suolo_completo = f"{dati.stato_suolo} ({dati.perc_suolo_stimata}%)"
+    dettagli = f"{dati.intensita_neve} • Suolo: {stato_suolo_completo}"
+    
+    return dati.sta_nevicando, dettagli, dati.perc_suolo_stimata, stato_suolo_completo
 
 risultati = []
 
@@ -113,16 +88,17 @@ with sync_playwright() as p:
 
             page.wait_for_timeout(5000)
 
+            # Scattiamo 2 foto a distanza di 1 secondo per l'AI
             slug = nome.lower().replace(" ", "_")
             paths = []
-            for i in range(3):
+            for i in range(2):
                 fp = f"webcam_{slug}_{i}.png"
                 page.screenshot(path=fp)
                 paths.append(fp)
-                if i < 2:
-                    page.wait_for_timeout(800)
+                if i == 0:
+                    page.wait_for_timeout(1000)
 
-            snow, details, perc_terra, stato_suolo = analizza_webcam_completa(paths)
+            snow, details, perc_terra, stato_suolo = analizza_webcam_con_ai(paths)
 
             risultati.append({
                 "localita": nome,
