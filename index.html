@@ -2332,9 +2332,9 @@ div:has(> #griglia-altezza-neve) > div:first-child {
 
   try {
     const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
-    const params = "?latitude=41.8495&longitude=14.0792" +
+    const params = "?latitude=41.8358&longitude=14.0315&elevation=1650" +
       "&current=temperature_2m,precipitation,snowfall,weather_code" +
-      "&daily=snowfall_sum,precipitation_sum" +
+      "&daily=snowfall_sum" +
       "&forecast_days=3&timezone=Europe%2FRome";
 
     const res = await fetch(baseUrl + params, { cache: "no-store" });
@@ -2350,14 +2350,13 @@ div:has(> #griglia-altezza-neve) > div:first-child {
     const temp = (typeof cur.temperature_2m === "number") ? cur.temperature_2m.toFixed(1) + "°C" : "--";
 
     if (neveInAtto) {
-      testo.textContent = "❄️ NEVE IN ATTO A ROCCARASO (" + temp + ") — Accumulo stimato 72h: " + totaleCm.toFixed(1) + " cm.";
+      testo.textContent = "❄️ NEVE IN ATTO A ROCCARASO - AREMOGNA (" + temp + ") — Accumulo stimato 72h: " + totaleCm.toFixed(1) + " cm.";
       box.style.display = "block";
     } else if (totaleCm >= 0.5) {
       testo.textContent = "Previsti " + totaleCm.toFixed(1) + " cm di neve nei prossimi 3 giorni (Oggi: " + nevicate[0].toFixed(1) + " cm, Domani: " + nevicate[1].toFixed(1) + " cm, Dopodomani: " + nevicate[2].toFixed(1) + " cm).";
       box.style.display = "block";
     } else {
-      // Se non nevica e il modello vede 0 cm, mostra comunque stato attuale per verifica
-      testo.textContent = "Situazione attuale: " + temp + " • Accumulo modello 72h: " + totaleCm.toFixed(1) + " cm.";
+      testo.textContent = "Aremogna (1.650m): " + temp + " • Accumulo modello 72h: " + totaleCm.toFixed(1) + " cm.";
       box.style.display = "block";
     }
   } catch (err) {
@@ -2365,6 +2364,7 @@ div:has(> #griglia-altezza-neve) > div:first-child {
   }
 })();
 </script>
+
 
 
 </body>
