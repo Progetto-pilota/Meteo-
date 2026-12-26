@@ -2331,47 +2331,61 @@ div:has(> #griglia-altezza-neve) > div:first-child {
 
 </style>
 
-
-<script id="allerta-neve-roccaraso-engine">
+<script id="altezza-neve-suolo-engine">
 (async function () {
-  const box = document.getElementById("alert-neve-roccaraso");
-  const testo = document.getElementById("testo-alert-neve");
-  if (!box || !testo) return;
+  const griglia = document.getElementById("griglia-altezza-neve");
+  if (!griglia) return;
 
-  try {
-    const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
-    const params = "?latitude=41.8358&longitude=14.0315&elevation=1650" +
-      "&current=temperature_2m,precipitation,snowfall,weather_code" +
-      "&daily=snowfall_sum" +
-      "&forecast_days=3&timezone=Europe%2FRome";
+  const stazioni = [
+    { nome: "Roccaraso", quota: "1236 m", lat: 41.8495, lon: 14.0792, elev: 1236 },
+    { nome: "Aremogna", quota: "1650 m", lat: 41.8358, lon: 14.0315, elev: 1650 },
+    { nome: "Pizzalto", quota: "1500 m", lat: 41.8380, lon: 14.0580, elev: 1500 },
+    { nome: "Pallottieri", quota: "1850 m", lat: 41.8295, lon: 14.0210, elev: 1850 },
+    { nome: "Valle Verde", quota: "1450 m", lat: 41.8450, lon: 14.0450, elev: 1450 },
+    { nome: "Campo di Giove", quota: "1150 m", lat: 42.0114, lon: 14.0414, elev: 1150 },
+    { nome: "Pescocostanzo", quota: "1395 m", lat: 41.8892, lon: 14.0658, elev: 1395 },
+    { nome: "Scanno", quota: "1050 m", lat: 41.9036, lon: 13.8808, elev: 1050 },
+    { nome: "Pescasseroli", quota: "1167 m", lat: 41.8075, lon: 13.7889, elev: 1167 }
+  ];
 
-    const res = await fetch(baseUrl + params, { cache: "no-store" });
-    if (!res.ok) throw new Error("Errore API Open-Meteo");
-    const data = await res.json();
+  async function aggiornaAltezzaNeve() {
+    try {
+      const lats = stazioni.map(s => s.lat).join(",");
+      const lons = stazioni.map(s => s.lon).join(",");
+      const elevs = stazioni.map(s => s.elev).join(",");
 
-    const cur = data.current || {};
-    const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum : [];
-    const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
+      const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
+      const params = `?latitude=${lats}&longitude=${lons}&elevation=${elevs}&current=snow_depth&timezone=Europe%2FRome`;
 
-    const codiciNeve = new Array(71, 73, 75, 77, 85, 86);
-    const neveInAtto = (cur.snowfall > 0) || codiciNeve.includes(cur.weather_code);
-    const temp = (typeof cur.temperature_2m === "number") ? cur.temperature_2m.toFixed(1) + "°C" : "--";
+      const res = await fetch(baseUrl + params, { cache: "no-store" });
+      if (!res.ok) throw new Error("Errore API Open-Meteo");
+      const data = await res.json();
+      const risultati = Array.isArray(data) ? data : [data];
 
-    if (neveInAtto) {
-      testo.textContent = "❄️ NEVE IN ATTO A ROCCARASO - AREMOGNA (" + temp + ") — Accumulo stimato 72h: " + totaleCm.toFixed(1) + " cm.";
-      box.style.display = "block";
-    } else if (totaleCm >= 0.5) {
-      testo.textContent = "Previsti " + totaleCm.toFixed(1) + " cm di neve nei prossimi 3 giorni (Oggi: " + nevicate[0].toFixed(1) + " cm, Domani: " + nevicate[1].toFixed(1) + " cm, Dopodomani: " + nevicate[2].toFixed(1) + " cm).";
-      box.style.display = "block";
-    } else {
-      testo.textContent = "Aremogna (1.650m): " + temp + " • Accumulo modello 72h: " + totaleCm.toFixed(1) + " cm.";
-      box.style.display = "block";
+      griglia.innerHTML = stazioni.map((s, idx) => {
+        const cur = (risultati[idx] && risultati[idx].current) ? risultati[idx].current : {};
+        const cm = Math.round((cur.snow_depth || 0) * 100);
+        const coloreNeve = cm > 0 ? "#0284c7" : "#334155";
+        return `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center;">
+            <div style="font-weight:700; font-size:13px; color:#0f172a;">${s.nome}</div>
+            <div style="font-size:11px; color:#64748b; margin-bottom:4px;">${s.quota}</div>
+            <div style="font-weight:800; font-size:16px; color:${coloreNeve};">${cm} cm</div>
+          </div>
+        `;
+      }).join("");
+    } catch (err) {
+      console.warn("Errore aggiornamento altezza neve al suolo:", err);
     }
-  } catch (err) {
-    console.warn("Errore aggiornamento allerta neve Roccaraso:", err);
   }
+
+  // Esegue subito al caricamento e poi ogni 3 minuti
+  aggiornaAltezzaNeve();
+  setInterval(aggiornaAltezzaNeve, 3 * 60 * 1000);
 })();
 </script>
+
+
 <script id="altezza-neve-suolo-engine">
 (async function () {
   const griglia = document.getElementById("griglia-altezza-neve");
