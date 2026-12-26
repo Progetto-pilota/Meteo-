@@ -37,7 +37,8 @@ def analizza_webcam_con_ai(paths: list[str]):
     contenuti.append(prompt)
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
+
         contents=contenuti,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
