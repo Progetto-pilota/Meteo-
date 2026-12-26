@@ -20,7 +20,7 @@ LOCALITA = [
     {"nome": "Ovindoli", "url": "https://www.prowebcam.it/webcam/ovindoli"},
     {"nome": "Capracotta", "url": "https://www.turismometeo.it/webcam/capracotta-prato-gentile-is"},
     {"nome": "Scuola di Sci Roccarasos", "url": "https://www.scuolasci.com/webcam/"},
-    {"nome": "Scuola di Sci Roccaraso", "url": "https://www.youtube.com/watch?v=1Bb4itslKJM"},
+    
 ]
 def analizza_webcam_con_ai(paths: list[str]):
     contenuti = []
