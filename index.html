@@ -2332,21 +2332,33 @@ div:has(> #griglia-altezza-neve) > div:first-child {
 
   try {
     const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
-    const params = "?latitude=41.8495&longitude=14.0792&daily=snowfall_sum&forecast_days=3&timezone=Europe%2FRome";
+    const params = "?latitude=41.8495&longitude=14.0792" +
+      "&current=temperature_2m,precipitation,snowfall,weather_code" +
+      "&daily=snowfall_sum,precipitation_sum" +
+      "&forecast_days=3&timezone=Europe%2FRome";
+
     const res = await fetch(baseUrl + params, { cache: "no-store" });
     if (!res.ok) throw new Error("Errore API Open-Meteo");
     const data = await res.json();
 
-    const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum :;
+    const cur = data.current || {};
+    const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum : [];
     const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
 
-    // Impostato a >= 0 per verificare subito che il banner appaia sul sito.
-    // Quando hai verificato, cambia >= 0 con la tua soglia (es. >= 1).
-    if (totaleCm >= 0) {
+    const codiciNeve =;
+    const neveInAtto = (cur.snowfall > 0) || codiciNeve.includes(cur.weather_code);
+    const temp = (typeof cur.temperature_2m === "number") ? cur.temperature_2m.toFixed(1) + "°C" : "--";
+
+    if (neveInAtto) {
+      testo.textContent = "❄️ NEVE IN ATTO A ROCCARASO (" + temp + ") — Accumulo stimato 72h: " + totaleCm.toFixed(1) + " cm.";
+      box.style.display = "block";
+    } else if (totaleCm >= 0.5) {
       testo.textContent = "Previsti " + totaleCm.toFixed(1) + " cm di neve nei prossimi 3 giorni (Oggi: " + nevicate[0].toFixed(1) + " cm, Domani: " + nevicate[1].toFixed(1) + " cm, Dopodomani: " + nevicate[2].toFixed(1) + " cm).";
       box.style.display = "block";
     } else {
-      box.style.display = "none";
+      // Se non nevica e il modello vede 0 cm, mostra comunque stato attuale per verifica
+      testo.textContent = "Situazione attuale: " + temp + " • Accumulo modello 72h: " + totaleCm.toFixed(1) + " cm.";
+      box.style.display = "block";
     }
   } catch (err) {
     console.warn("Errore aggiornamento allerta neve Roccaraso:", err);
