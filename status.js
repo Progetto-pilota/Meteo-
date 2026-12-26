@@ -1,26 +1,46 @@
 window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "assente • Suolo: parzialmente innevato (20%)",
+    "manto_suolo": "parzialmente innevato (20%)",
+    "perc_suolo": 20,
+    "aggiornamento": "13:07"
   },
   {
     "localita": "Roccaraso",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "assente • Suolo: quasi asciutto con chiazze residue di neve (5%)",
+    "manto_suolo": "quasi asciutto con chiazze residue di neve (5%)",
+    "perc_suolo": 5,
+    "aggiornamento": "13:07"
   },
   {
     "localita": "Ovindoli",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "assente • Suolo: parzialmente innevato (25%)",
+    "manto_suolo": "parzialmente innevato (25%)",
+    "perc_suolo": 25,
+    "aggiornamento": "13:07"
   },
   {
     "localita": "Capracotta",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
     "localita": "Scuola di Sci Roccarasos",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "assente • Suolo: parzialmente innevato (25%)",
+    "manto_suolo": "parzialmente innevato (25%)",
+    "perc_suolo": 25,
+    "aggiornamento": "13:08"
   },
   {
     "localita": "Scuola di Sci Roccaraso",
-    "errore": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "snow": false,
+    "details": "assente • Suolo: assente (0%)",
+    "manto_suolo": "assente (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "13:08"
   }
 ];
