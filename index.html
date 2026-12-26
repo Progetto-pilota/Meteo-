@@ -882,10 +882,10 @@ img.site-logo {
       <span id="testo-alert-neve" style="font-size: 14px; color: #e0f2fe;">Verifica accumuli in corso...</span>
     </div>
   </div>
-  <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
-    Previsione 72h
-  </span>
-</div>
+  <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 11px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-top: 8px; white-space: nowrap;">
+  Previsione 72h
+</span>
+
 
 <!-- PANNELLO ALTEZZA NEVE AL SUOLO (ALTO SANGRO & DINTORNI) -->
 <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 20px; margin: 15px auto; max-width: 1200px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-family: sans-serif;">
@@ -2369,6 +2369,51 @@ div:has(> #griglia-altezza-neve) > div:first-child {
     }
   } catch (err) {
     console.warn("Errore aggiornamento allerta neve Roccaraso:", err);
+  }
+})();
+</script>
+<script id="altezza-neve-suolo-engine">
+(async function () {
+  const griglia = document.getElementById("griglia-altezza-neve");
+  if (!griglia) return;
+
+  const stazioni = [
+    { nome: "Roccaraso", quota: "1236 m", lat: 41.8495, lon: 14.0792, elev: 1236 },
+    { nome: "Pizzalto", quota: "1500 m", lat: 41.8380, lon: 14.0580, elev: 1500 },
+    { nome: "Aremogna", quota: "1650 m", lat: 41.8358, lon: 14.0315, elev: 1650 },
+    { nome: "Pallottieri", quota: "1850 m", lat: 41.8295, lon: 14.0210, elev: 1850 },
+    { nome: "Pescocostanzo", quota: "1395 m", lat: 41.8892, lon: 14.0658, elev: 1395 },
+    { nome: "Scanno", quota: "1050 m", lat: 41.9036, lon: 13.8808, elev: 1050 },
+    { nome: "Pescasseroli", quota: "1167 m", lat: 41.8075, lon: 13.7889, elev: 1167 }
+  ];
+
+  try {
+    const lats = stazioni.map(s => s.lat).join(",");
+    const lons = stazioni.map(s => s.lon).join(",");
+    const elevs = stazioni.map(s => s.elev).join(",");
+
+    const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
+    const params = `?latitude=${lats}&longitude=${lons}&elevation=${elevs}&current=snow_depth,temperature_2m&timezone=Europe%2FRome`;
+
+    const res = await fetch(baseUrl + params, { cache: "no-store" });
+    if (!res.ok) throw new Error("Errore API Open-Meteo");
+    const data = await res.json();
+    const risultati = Array.isArray(data) ? data : [data];
+
+    griglia.innerHTML = stazioni.map((s, idx) => {
+      const cur = (risultati[idx] && risultati[idx].current) ? risultati[idx].current : {};
+      const cm = Math.round((cur.snow_depth || 0) * 100);
+      const coloreNeve = cm > 0 ? "#0284c7" : "#334155";
+      return `
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center;">
+          <div style="font-weight:700; font-size:13px; color:#0f172a;">${s.nome}</div>
+          <div style="font-size:11px; color:#64748b; margin-bottom:4px;">${s.quota}</div>
+          <div style="font-weight:800; font-size:16px; color:${coloreNeve};">${cm} cm</div>
+        </div>
+      `;
+    }).join("");
+  } catch (err) {
+    console.warn("Errore aggiornamento altezza neve al suolo:", err);
   }
 })();
 </script>
