@@ -12,44 +12,61 @@ LOCALITA = [
     {"nome": "Scuola di Sci Roccaraso", "url": "https://www.scuolasci.com/webcam/"},
 ]
 
-def analizza_pixel_neve(paths):
+
+def analizza_webcam_completa(paths):
     frames = []
+    terreno_frames = []
+
     for p in paths:
         img = Image.open(p).convert("L")
-        # Sfocatura molto leggera (0.6 invece di 1) per non cancellare i fiocchi piccoli/deboli
         img = img.filter(ImageFilter.GaussianBlur(radius=0.6))
         arr = np.array(img, dtype=np.float32)
         h, w = arr.shape
-        # Ritaglio centrato sull'area scura del bosco/pista evitando le scritte in alto e i controlli in basso
-        crop = arr[int(h * 0.25):int(h * 0.72), int(w * 0.20):int(w * 0.78)]
-        frames.append(crop)
+
+        # 1. Ritaglio centrale per i fiocchi in caduta
+        crop_fiocchi = arr[int(h * 0.25):int(h * 0.72), int(w * 0.20):int(w * 0.78)]
+        frames.append(crop_fiocchi)
+
+        # 2. Ritaglio basso (dal 52% all'82% in verticale) per inquadrare SOLO il terreno/pista ed escludere il cielo
+        crop_suolo = arr[int(h * 0.52):int(h * 0.82), int(w * 0.15):int(w * 0.85)]
+        terreno_frames.append(crop_suolo)
 
     f1, f2, f3 = frames[0], frames[1], frames[2]
-
     diff12 = f2 - f1
     diff23 = f3 - f2
 
-    # Soglia abbassata da +45/-45 a +22/-22 e luminosità minima da 185 a 155
-    # per intercettare anche fiocchi fini o nevicate deboli su sfondo nuvoloso
+    # Calcolo fiocchi in caduta (tarato anche per neve debole)
     fiocchi_transienti = (diff12 > 22) & (diff23 < -22) & (f2 > 155)
     perc_fiocchi = (np.sum(fiocchi_transienti) / f2.size) * 100
-
     movimento_globale = np.mean(np.abs(diff12))
-    perc_bianco = (np.sum(f2 > 195) / f2.size) * 100
 
+    # Calcolo manto nevoso a terra (pixel chiari > 175 nella fascia bassa del terreno)
+    suolo = terreno_frames[1]
+    perc_neve_terra = (np.sum(suolo > 175) / suolo.size) * 100
+
+    # Classificazione manto nevoso al suolo
+    if perc_neve_terra >= 55.0:
+        stato_suolo = f"Innevamento continuo ({perc_neve_terra:.0f}%)"
+    elif perc_neve_terra >= 20.0:
+        stato_suolo = f"Innevamento parziale ({perc_neve_terra:.0f}%)"
+    elif perc_neve_terra >= 5.0:
+        stato_suolo = f"Tracce / chiazze ({perc_neve_terra:.0f}%)"
+    else:
+        stato_suolo = f"Suolo scoperto ({perc_neve_terra:.0f}%)"
+
+    # Stato nevicata in atto
     if movimento_globale > 14.0:
         sta_nevicando = False
-        dettagli = f"Video instabile/vento (bianco al suolo: {perc_bianco:.1f}%)"
+        dettagli = f"Video instabile/vento • Suolo: {stato_suolo}"
     elif 0.02 <= perc_fiocchi <= 8.0:
         sta_nevicando = True
         intensita = "Neve debole" if perc_fiocchi < 0.12 else "Neve in atto"
-        dettagli = f"{intensita} ({perc_fiocchi:.2f}% fiocchi rilevati)"
+        dettagli = f"{intensita} • Suolo: {stato_suolo}"
     else:
         sta_nevicando = False
-        dettagli = f"Nessuna nevicata (bianco al suolo: {perc_bianco:.1f}%)"
+        dettagli = f"Nessuna nevicata • Suolo: {stato_suolo}"
 
-    return sta_nevicando, dettagli
-
+    return sta_nevicando, dettagli, round(perc_neve_terra, 1), stato_suolo
 
 risultati = []
 
@@ -64,13 +81,12 @@ with sync_playwright() as p:
     for luogo in LOCALITA:
         nome = luogo["nome"]
         url = luogo["url"]
-        print(f"Controllo pixel {nome}...")
+        print(f"Controllo webcam {nome}...")
 
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(3000)
 
-            # Chiude eventuali banner cookie
             for selettore_cookie in [
                 "button:has-text('Accetta')",
                 "button:has-text('Accept')",
@@ -87,7 +103,6 @@ with sync_playwright() as p:
                 except Exception:
                     pass
 
-            # Avvia lo streaming video se in pausa
             try:
                 player = page.locator("video, .vjs-big-play-button, #webcam, .webcam-container").first
                 if player.is_visible(timeout=2000):
@@ -99,7 +114,6 @@ with sync_playwright() as p:
 
             slug = nome.lower().replace(" ", "_")
             paths = []
-            # Acquisisce 3 fotogrammi a 800ms di distanza
             for i in range(3):
                 fp = f"webcam_{slug}_{i}.png"
                 page.screenshot(path=fp)
@@ -107,15 +121,17 @@ with sync_playwright() as p:
                 if i < 2:
                     page.wait_for_timeout(800)
 
-            snow, details = analizza_pixel_neve(paths)
+            snow, details, perc_terra, stato_suolo = analizza_webcam_completa(paths)
 
             risultati.append({
                 "localita": nome,
                 "snow": snow,
                 "details": details,
+                "manto_suolo": stato_suolo,
+                "perc_suolo": perc_terra,
                 "aggiornamento": datetime.now().strftime("%H:%M")
             })
-            print(f" -> {nome}: snow={snow} | {details}")
+            print(f" -> {nome}: {details}")
 
         except Exception as e:
             print(f"Errore su {nome}: {e}")
