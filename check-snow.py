@@ -9,7 +9,8 @@ LOCALITA = [
     {"nome": "Roccaraso", "url": "https://www.turismometeo.it/webcam/roccaraso-largo-luigi-savoia-clinica-dello-sci"},
     {"nome": "Ovindoli", "url": "https://www.prowebcam.it/webcam/ovindoli"},
     {"nome": "Capracotta", "url": "https://www.turismometeo.it/webcam/capracotta-prato-gentile-is"},
-    {"nome": "Scuola di Sci Roccaraso", "url": "https://www.scuolasci.com/webcam/"},
+    {"nome": "Scuola di Sci Roccarasos", "url": "https://www.scuolasci.com/webcam/"},
+    {"nome": "https://youtu.be/Pfdw-ELSNBI"},
 ]
 
 
