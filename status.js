@@ -1,22 +1,24 @@
 window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
-    "snow": false,
-    "details": "Nessuna nevicata (bianco al suolo: 16.7%)",
-    "aggiornamento": "08:05"
+    "errore": "Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n  - navigating to \"skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html\", waiting until \"domcontentloaded\"\n"
   },
   {
     "localita": "Roccaraso",
-    "errore": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://turismometeo.it/\", waiting until \"load\"\n"
+    "snow": false,
+    "details": "Nessuna nevicata (bianco al suolo: 3.5%)",
+    "aggiornamento": "11:16"
   },
   {
     "localita": "Ovindoli",
     "snow": false,
-    "details": "Nessuna nevicata (bianco al suolo: 15.3%)",
-    "aggiornamento": "08:06"
+    "details": "Nessuna nevicata (bianco al suolo: 10.5%)",
+    "aggiornamento": "11:16"
   },
   {
     "localita": "Capracotta",
-    "errore": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://turismometeo.it/\", waiting until \"load\"\n"
+    "snow": false,
+    "details": "Nessuna nevicata (bianco al suolo: 0.0%)",
+    "aggiornamento": "11:17"
   }
 ];
