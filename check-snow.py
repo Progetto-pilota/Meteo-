@@ -8,7 +8,7 @@ LOCALITA = [
     {"nome": "Pescocostanzo", "url": "skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
     {"nome": "Roccaraso", "url": "https://www.turismometeo.it/webcam/roccaraso-largo-luigi-savoia-clinica-dello-sci"},
     {"nome": "Ovindoli", "url": "https://www.prowebcam.it/webcam/ovindoli"},
-    {"nome": "Capracotta", "url": "https://capracotta.com/capracotta/capracotta-webcam"}
+    {"nome": "Capracotta", "url": "https://www.turismometeo.it/webcam/capracotta-prato-gentile-is"}
 ]
 
 def analizza_pixel_neve(paths):
