@@ -5,10 +5,10 @@ from PIL import Image, ImageFilter
 from playwright.sync_api import sync_playwright
 
 LOCALITA = [
-    {"nome": "Pescocostanzo", "url": "https://skylinewebcams.com"},
+    {"nome": "Pescocostanzo", "url": "skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html/"},
     {"nome": "Roccaraso", "url": "https://www.scuolasci.com/webcam/"},
-    {"nome": "Ovindoli", "url": "https://prowebcam.it"},
-    {"nome": "Capracotta", "url": "https://capracotta.com"}
+    {"nome": "Ovindoli", "url": "https://www.prowebcam.it/webcam/ovindoli"},
+    {"nome": "Capracotta", "url": "https://capracotta.com/capracotta/capracotta-webcam/"}
 ]
 
 def analizza_pixel_neve(paths):
