@@ -2324,7 +2324,7 @@ div:has(> #griglia-altezza-neve) > div:first-child {
 </style>
 
 
-  <script id="allerta-neve-roccaraso-engine">
+<script id="allerta-neve-roccaraso-engine">
 (async function () {
   const box = document.getElementById("alert-neve-roccaraso");
   const testo = document.getElementById("testo-alert-neve");
@@ -2336,13 +2336,13 @@ div:has(> #griglia-altezza-neve) > div:first-child {
     if (!res.ok) throw new Error("Errore API Open-Meteo");
     const data = await res.json();
 
-    const nevicate = data.daily?.snowfall_sum || [];
+    const nevicate = data.daily?.snowfall_sum ||;
     const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
 
-    // Mostra il banner solo se è prevista neve (es. >= 1 cm).
-    // Se vuoi che sia SEMPRE visibile anche con 0 cm, rimuovi l'if e lascia solo il blocco interno.
-    if (totaleCm >= 1) {
-      testo.textContent = `Previsti circa ${totaleCm.toFixed(1)} cm di neve fresca nei prossimi 3 giorni (Oggi: ${nevicate[0].toFixed(1)} cm, Domani: ${nevicate[1].toFixed(1)} cm, Dopodomani: ${nevicate[2].toFixed(1)} cm).`;
+    // Impostato a >= 0 per verificare subito il funzionamento sul sito.
+    // Una volta verificato, cambia 0 con la soglia desiderata (es. 1 o 5).
+    if (totaleCm >= 0) {
+      testo.textContent = `Previsti ${totaleCm.toFixed(1)} cm di neve nei prossimi 3 giorni (Oggi: ${nevicate[0].toFixed(1)} cm, Domani: ${nevicate[1].toFixed(1)} cm, Dopodomani: ${nevicate[2].toFixed(1)} cm).`;
       box.style.display = "block";
     } else {
       box.style.display = "none";
@@ -2352,6 +2352,7 @@ div:has(> #griglia-altezza-neve) > div:first-child {
   }
 })();
 </script>
+
 
 </body>
 
