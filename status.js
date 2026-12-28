@@ -2,26 +2,26 @@ window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
     "snow": false,
-    "details": "assente • Suolo: parzialmente innevato (35%)",
-    "manto_suolo": "parzialmente innevato (35%)",
-    "perc_suolo": 35,
-    "aggiornamento": "10:09"
+    "details": "assente • Suolo: asciutto (0%)",
+    "manto_suolo": "asciutto (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "20:52"
   },
   {
     "localita": "Roccaraso",
     "snow": false,
-    "details": "assente • Suolo: asciutto o senza neve (0%)",
-    "manto_suolo": "asciutto o senza neve (0%)",
+    "details": "assente • Suolo: asciutto (0%)",
+    "manto_suolo": "asciutto (0%)",
     "perc_suolo": 0,
-    "aggiornamento": "10:09"
+    "aggiornamento": "20:52"
   },
   {
     "localita": "Ovindoli",
     "snow": false,
-    "details": "assente • Suolo: parzialmente innevato (15%)",
-    "manto_suolo": "parzialmente innevato (15%)",
-    "perc_suolo": 15,
-    "aggiornamento": "10:10"
+    "details": "assente • Suolo: non visibile (0%)",
+    "manto_suolo": "non visibile (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "20:52"
   },
   {
     "localita": "Capracotta",
@@ -29,14 +29,14 @@ window.SNOW_STATUS = [
     "details": "assente • Suolo: innevato parzialmente (50%)",
     "manto_suolo": "innevato parzialmente (50%)",
     "perc_suolo": 50,
-    "aggiornamento": "10:10"
+    "aggiornamento": "20:52"
   },
   {
     "localita": "Scuola di Sci Roccarasos",
     "snow": false,
-    "details": "assente • Suolo: parzialmente innevato (25%)",
-    "manto_suolo": "parzialmente innevato (25%)",
-    "perc_suolo": 25,
-    "aggiornamento": "10:10"
+    "details": "assente • Suolo: assenza di neve (0%)",
+    "manto_suolo": "assenza di neve (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "20:53"
   }
 ];
