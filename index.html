@@ -5,15 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neve in Abruzzo - Meteo e Webcam Live</title>
 <style>
+
+
+
+
+
+
+
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#e9ecef;color:#333;font-size:13px}
+{background:#e9ecef;color:#333;font-size:13px}
 .page-wrap{max-width:1280px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 15px rgba(0,0,0,.08)}
 .ticker-wrap{background:#002b52;color:#fff;padding:7px 12px;font-size:.92rem;overflow:hidden;white-space:nowrap;border-bottom:1px solid #00447c}
 .ticker{display:inline-block;padding-left:100%;animation:scorrimento 40s linear infinite}
 .ticker span{font-weight:800;margin-right:20px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.08)}
 @keyframes scorrimento{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
 
-  
+  /* Stile del pulsante del menu quando è selezionato */
+nav a.active, .menu-btn.active {
+  background-color: #00a8e8 !important; /* Azzurro acceso (puoi cambiarlo es. #ff6b00) */
+  color: #ffffff !important;
+  border-bottom: 3px solid #ffffff;
+}
+
  
 
 
@@ -121,13 +134,13 @@ header{padding:7px 10px;gap:5px}
 
 /* Ingrandisce l'intestazione "Notizie Meteo Abruzzo Oggi" */
 .news-col-head {
-  font-size: 16px !important;
+  font-size: 14px !important;
   padding: 12px 15px !important;
 }
 
 /* Aumenta leggermente lo spazio interno e tra le notizie */
 .v-news {
-  gap: 14px !important;
+  gap: 13px !important;
 }
 
 .v-news-item {
@@ -173,7 +186,7 @@ header{padding:7px 10px;gap:5px}
 /* Contenitore della barra località sotto il menu blu */
 #webcam-dropdown {
   max-width: 1200px;
-  margin: 8px auto 12px auto;
+  margin: 8px auto 11px auto;
   padding: 6px 10px;
 }
 
@@ -385,7 +398,7 @@ iframe[src*="windy"] {
 .logo-sub {
   font-size: 16.5px !important;
   font-weight: 600 !important;
-  color: #1e293b !important;
+  color: #1e493b !important;
 }
 
 
@@ -562,11 +575,228 @@ img.site-logo {
 
 
 
+  /* 2. Rende trasparenti il contenitore centrale e la fascia del logo */
+  .page-wrap,
+  header {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. Rende il logo nitido e non trasparente */
+  img.site-logo {
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
+  }
+
+
+/* =========================================
+   OTTIMIZZAZIONE DEFINITIVA PER SMARTPHONE
+   ========================================= */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+
+  /* 1. Intestazione e Logo */
+  header {
+    min-height: auto !important;
+    height: auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+
+  .logo-box {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  img.site-logo {
+    height: 60px !important;
+    max-width: 85% !important;
+    width: auto !important;
+    margin: 0 auto !important;
+  }
+
+  .logo-sub {
+    display: block !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+
+  .header-right {
+    width: 100% !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* 2. Menu di navigazione e tendina Skipass */
+  .main-nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .nav-item {
+    flex: 1 1 48% !important;
+    padding: 10px 6px !important;
+    font-size: 12px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .skipass-dropdown {
+    width: 100% !important;
+  }
+
+  .skipass-menu {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* 3. Griglie, Notizie e Ricerca */
+  .main-split {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .search-row {
+    flex-direction: column !important;
+  }
+
+  .search-row button {
+    width: 100% !important;
+    padding: 10px !important;
+  }
+
+  .v-news-img {
+    width: 75px !important;
+    height: 60px !important;
+  }
+
+  .v-news-body strong {
+    font-size: 13.5px !important;
+  }
+
+  .v-news-body span {
+    font-size: 12px !important;
+  }
+
+  /* 4. Tabelle Meteo e Iframe (Mappe/Webcam) */
+  .meteo-table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  iframe {
+    max-width: 100% !important;
+  }
+
+  /* 5. Footer Siti Esterni */
+  .footer-siti-container {
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .footer-col {
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+
+
+
+
+  
+  /* 4. Rende leggermente trasparenti i riquadri interni per far intravedere il cielo */
+  .search-panel,
+  .news-col,
+  .cam-link,
+  .meteo-table,
+  div:has(> #griglia-altezza-neve),
+  #contenitore-meteo > div {
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(6px);
+  }
+
+  /* Allinea perfettamente tutte le fasce e i riquadri ai bordi sinistro e destro */
+  #webcam-dropdown,
+  #alert-neve-roccaraso,
+  div:has(> #griglia-altezza-neve),
+  div:has(> div[style*="border: 1px solid"]) {
+    max-width: none !important;
+    width: calc(100% - 36px) !important;
+    margin-left: 18px !important;
+    margin-right: 18px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+
+
+  
+  /* Nasconde completamente il titolo e la descrizione sopra il box di ricerca */
+  #titolo-pagina,
+  .section-desc {
+    display: none !important;
+  }
+
+  /* Aggiunge "Meteo Abruzzo" davanti alla data in alto prima di MAX e MIN */
+  #data-oggi::before {
+    content: "Meteo Abruzzo • ";
+    color: #00008B;
+    font-weight: 1200;
+  }
+
+    /* Riquadri delle 4 località in grigio chiaro quando non sta nevicando */
+  div:has(> div[style*="border: 1px solid"]) > div[style*="border-radius: 8px"]:not(:has(.neve-attiva)),
+  #contenitore-meteo > div:not(:has(.neve-attiva)) {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+
+
+  .page-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .content-area,
+  .news-strip,
+  .breadcrumb,
+  #webcam-dropdown {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .ticker-wrap {
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+
+
+
 
 
   
 
-  
 </style>
 
 
@@ -582,12 +812,13 @@ img.site-logo {
 <div class="logo-sub">Bollettini neve, webcam e temperature live</div>
 </div>
 <div class="header-right">
-<div class="ext-stack">
-<div class="mini-ext hot"><span>MAX</span> <strong id="max-temp">--°C</strong> <span id="max-city">...</span></div>
-<div class="mini-ext cold"><span>MIN</span> <strong id="min-temp">--°C</strong> <span id="min-city">...</span></div>
+  <div id="data-oggi" style="color:#ffffff; font-weight:700; font-size:0.85rem; text-shadow:0 1px 3px rgba(0,0,0,0.65); margin-right:6px;"></div>
+  <div class="ext-stack">
+    <div class="mini-ext hot"><span>MAX</span> <strong id="max-temp">--°C</strong> <span id="max-city">...</span></div>
+    <div class="mini-ext cold"><span>MIN</span> <strong id="min-temp">--°C</strong> <span id="min-city">...</span></div>
+  </div>
 </div>
-<div id="data-oggi"></div>
-</div>
+
 </header>
 
 
@@ -595,7 +826,7 @@ img.site-logo {
   
 <nav class="main-nav">
 <div class="nav-item active" onclick="apriSezione('home')">Home</div>
-<div class="nav-item" onclick="apriSezione('tabella')">Tutte le Località</div>
+<div class="nav-item" onclick="window.location.href='impianti.html'">Impianti Aperti</div>
 <div class="nav-item" onclick="apriSezione('webcam')">Webcam</div>
 <div class="nav-item" onclick="apriSezione('bollettino')">Comprensori</div>
 <div class="nav-item" onclick="apriSezione('radar')">Radar Live</div>
@@ -619,6 +850,9 @@ img.site-logo {
 
 
   
+
+
+  
 </nav>
 
 
@@ -639,55 +873,71 @@ img.site-logo {
 </div>
 
 
+<!-- BOX ALLERTA NEVE ROCCARASO (3 GIORNI) -->
+<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(90deg, #004e92 0%, #000428 100%); color: #ffffff; padding: 14px 20px; margin: 15px auto; max-width: 1200px; border-radius: 6px; border-left: 6px solid #38bdf8; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-family: sans-serif; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <span style="font-size: 24px;">❄️</span>
+    <div>
+      <strong style="font-size: 16px; display: block; letter-spacing: 0.3px;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
+      <span id="testo-alert-neve" style="font-size: 14px; color: #e0f2fe;">Verifica accumuli in corso...</span>
+    </div>
+  </div>
+  <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 11px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-top: 8px; white-space: nowrap;">
+  Previsione 72h
+</span>
+
+
+<!-- PANNELLO ALTEZZA NEVE AL SUOLO (ALTO SANGRO & DINTORNI) -->
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px 20px; margin: 15px auto; max-width: 1200px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-family: sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+    <strong style="color: #004e92; font-size: 15px; display: flex; align-items: center; gap: 6px;">
+      📏 ALTEZZA NEVE AL SUOLO (DATI IN TEMPO REALE)
+    </strong>
+    <span style="font-size: 12px; color: #64748b;">Dati rilevati per quota</span>
+  </div>
+  
+  <div id="griglia-altezza-neve" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px;">
+    <div style="font-size: 13px; color: #64748b;">Caricamento dati neve...</div>
+  </div>
+</div>
+
+
+  
+
+<!-- BOX ALLERTA NEVE ROCCARASO (3 GIORNI) -->
+<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(90deg, #004e92 0%, #000428 100%); color: #ffffff; padding: 14px 20px; margin: 15px auto; max-width: 1200px; border-radius: 6px; border-left: 6px solid #38bdf8; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-family: sans-serif; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <span style="font-size: 24px;">❄️</span>
+    <div>
+      <strong style="font-size: 16px; display: block; letter-spacing: 0.3px;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
+      <span id="testo-alert-neve" style="font-size: 14px; color: #e0f2fe;">Verifica accumuli in corso...</span>
+    </div>
+  </div>
+  <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
+    Previsione 72h
+  </span>
+</div>
+
+
+
+  
+
+<!-- Contenitore per le card da status.js -->
+<div id="contenitore-meteo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; max-width: 1200px; margin: 20px auto; padding: 0 15px;">
+  Caricamento bollettino neve...
+</div>
+
+
+
+  
+
 
 
 
 
 
   
-<div class="breadcrumb">
-<span>Home › Previsioni Meteo › Italia › <strong>Abruzzo</strong></span>
-<span class="live-pill"><span class="live-dot"></span>Dati LIVE  </span>
-</div>
 
-
-
-
-
-  
-<div class="news-strip">
-  <div class="news-card">
-    <div class="news-icon">❄</div>
-    <div class="news-text">
-      <div style="color:#00529b; font-size:11px; text-transform:uppercase;">Pescasseroli</div>
-      <div id="neve-pescasseroli" style="font-size:14px; font-weight:800; color:#0f172a;">Altezza neve: -- cm</div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <div class="news-icon">❄</div>
-    <div class="news-text">
-      <div style="color:#00529b; font-size:11px; text-transform:uppercase;">Roccaraso</div>
-      <div id="neve-roccaraso" style="font-size:14px; font-weight:800; color:#0f172a;">Altezza neve: -- cm</div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <div class="news-icon">❄</div>
-    <div class="news-text">
-      <div style="color:#00529b; font-size:11px; text-transform:uppercase;">Pizzalto</div>
-      <div id="neve-pizzalto" style="font-size:14px; font-weight:800; color:#0f172a;">Altezza neve: -- cm</div>
-    </div>
-  </div>
-
-  <div class="news-card">
-    <div class="news-icon">❄</div>
-    <div class="news-text">
-      <div style="color:#00529b; font-size:11px; text-transform:uppercase;">Pescocostanzo</div>
-      <div id="neve-pescocostanzo" style="font-size:14px; font-weight:800; color:#0f172a;">Altezza neve: -- cm</div>
-    </div>
-  </div>
-</div>
 
 
 
@@ -718,27 +968,27 @@ img.site-logo {
 <div class="v-news-item" onclick="apriNews(1)">
 <img class="v-news-img" src="./foto1.jpg" alt="Neve Appennino Abruzzese">
 <div class="v-news-body">
-<strong id="vnews-1-titolo">Perturbazione e neve sui crinali appenninici</strong>
-<span id="vnews-1-testo">Fronte in transito sull'Abruzzo con venti sostenuti, calo termico e ritorno della neve in quota.</span>
-<small id="vnews-1-ora">Fonte: AbruzzoMeteo • Oggi</small>
+<strong id="vnews-1-titolo">Caricamento situazione meteo…</strong>
+<span id="vnews-1-testo">Attendo i dati aggiornati dalle fonti meteo.</span>
+<small id="vnews-1-ora">Verifica automatica in corso</small>
 </div>
 </div>
 
 <div class="v-news-item" style="border-left-color:#0284c7" onclick="apriNews(2)">
 <img class="v-news-img" src="./foto2.jpg" alt="Vette Gran Sasso">
 <div class="v-news-body">
-<strong id="vnews-2-titolo">Situazione neve in quota e Gran Sasso</strong>
-<span id="vnews-2-testo">Monitoraggio costante su Campo Imperatore, Roccaraso, Ovindoli e Campo Felice.</span>
-<small id="vnews-2-ora">Bollettino Appennino • Oggi</small>
+<strong id="vnews-2-titolo">Caricamento bollettino nazionale…</strong>
+<span id="vnews-2-testo">Attendo il bollettino della Protezione Civile.</span>
+<small id="vnews-2-ora">Verifica automatica in corso</small>
 </div>
 </div>
 
 <div class="v-news-item" style="border-left-color:#e63946" onclick="apriNews(3)">
 <img class="v-news-img" src="./foto3.jpg" alt="Costa Adriatica">
 <div class="v-news-body">
-<strong>Costa Adriatica e tendenza prossime ore</strong>
-<span>Rovesci in spostamento verso i settori orientali e ventilazione settentrionale in rinforzo.</span>
-<small id="vnews-3-ora">Bollettino Regionale • Oggi</small>
+<strong id="vnews-3-titolo">Caricamento allerte Abruzzo…</strong>
+<span id="vnews-3-testo">Attendo l'ultimo bollettino regionale.</span>
+<small id="vnews-3-ora">Verifica automatica in corso</small>
 </div>
 </div>
 </div>
@@ -966,13 +1216,9 @@ aggiornaNeve('neve-pescasseroli', 'pescasseroli');
 aggiornaNeve('neve-roccaraso', 'roccaraso');
 aggiornaNeve('neve-pizzalto', 'pizzalto');
 aggiornaNeve('neve-pescocostanzo', 'pescocostanzo');
+aggiornaNeve('neve-scuola di sci Roccaraso', 'Scuola di sci Roccaraso');
 
 document.getElementById('last-update').innerHTML='Dati reali aggiornati il <strong>'+json.ora+'</strong>';
-document.getElementById('vnews-1-testo').textContent='Escursione termica regionale tra '+min.t.toFixed(1)+'°C ('+min.n+') e '+max.t.toFixed(1)+'°C ('+max.n+').';
-document.getElementById('vnews-1-ora').textContent='Rilevamento del '+json.ora;
-const ci=json.dati.find(x=>x.nome==='Campo Imperatore');
-if(ci)document.getElementById('vnews-2-testo').textContent='A Campo Imperatore (2.130m) si registrano attualmente '+ci.temp.toFixed(1)+'°C ('+descriviMeteo(ci.code).replace(/<[^>]*>/g,'').trim()+').';
-document.getElementById('vnews-3-ora').textContent='Aggiornato al '+oggi;
 }catch(e){
 document.getElementById('last-update').textContent=e.message;
 }
@@ -1248,19 +1494,28 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
 <section id="siti-esterni-footer" class="footer-siti-esterni">
   <div class="footer-siti-container">
     <div class="footer-col">
-      <h4>Siti Esterni</h4>
-      <ul>
-        <li><a href="https://protezionecivile.gov.it" target="_blank" rel="noopener">Protezione Civile</a></li>
-        <li><a href="https://meteoam.it" target="_blank" rel="noopener">Meteo Aeronautica Militare</a></li>
-        <li><a href="https://regione.abruzzo.it" target="_blank" rel="noopener">Regione Abruzzo</a></li>
-        <li><a href="https://meteoalarm.org" target="_blank" rel="noopener">Meteoalarm</a></li>
-        <li><a href="https://ingv.it" target="_blank" rel="noopener">INGV</a></li>
-        <li><a href="https://chietimeteo.it" target="_blank" rel="noopener">Chieti Meteo</a></li>
-        <li><a href="https://caputfrigoris.it" target="_blank" rel="noopener">Caput Frigoris</a></li>
-      </ul>
+      <details class="footer-dropdown">
+        <summary>Siti Esterni <span aria-hidden="true">▾</span></summary>
+        <ul>
+          <li><a href="https://protezionecivile.gov.it" target="_blank" rel="noopener">Protezione Civile</a></li>
+          <li><a href="https://meteoam.it" target="_blank" rel="noopener">Meteo Aeronautica Militare</a></li>
+          <li><a href="https://regione.abruzzo.it" target="_blank" rel="noopener">Regione Abruzzo</a></li>
+          <li><a href="https://meteoalarm.org" target="_blank" rel="noopener">Meteoalarm</a></li>
+          <li><a href="https://ingv.it" target="_blank" rel="noopener">INGV</a></li>
+          <li><a href="https://chietimeteo.it" target="_blank" rel="noopener">Chieti Meteo</a></li>
+          <li><a href="https://caputfrigoris.it" target="_blank" rel="noopener">Caput Frigoris</a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
+<style>
+.footer-dropdown { max-width:320px; }
+.footer-dropdown summary { display:inline-flex; align-items:center; gap:12px; cursor:pointer; list-style:none; background:#0284c7; color:#fff; font-size:14px; font-weight:700; padding:7px 12px; border-radius:2px; user-select:none; }
+.footer-dropdown summary::-webkit-details-marker { display:none; }
+.footer-dropdown[open] summary span { transform:rotate(180deg); }
+.footer-dropdown ul { margin-top:10px; }
+</style>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -1301,54 +1556,836 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
 
 
 <script>
-    async function caricaDatiNeve() {
-      const contenitore = document.getElementById('contenitore-meteo');
+  (function() {
+    const s = document.createElement('script');
+    s.src = 'status.js?t=' + Date.now();
+    s.onload = function() {
+      if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
 
-      try {
-        // Aggiunge ?t=... per evitare che il browser mostri una versione vecchia salvata in cache
-        const risposta = await fetch('status.js?t=' + new Date().getTime());
-        const listaLocalita = await risposta.json();
-
-        contenitore.innerHTML = ''; // Pulisce la scritta "Caricamento..."
-
-        listaLocalita.forEach(item => {
-          // Gestisce eventuali errori di caricamento della singola webcam
-          if (item.errore) {
-            contenitore.innerHTML += `
-              <div class="card neve-no">
-                <h3>${item.localita}</h3>
-                <p>Webcam non raggiungibile al momento.</p>
-              </div>`;
-            return;
-          }
-
-          const staNevicando = item.snow === true;
-          const classeCard = staNevicando ? 'neve-si' : 'neve-no';
-          const badge = staNevicando 
-            ? '<span class="badge badge-si">❄️ STA NEVICANDO</span>' 
-            : '<span class="badge badge-no">☁️ Nessuna nevicata</span>';
-
-          contenitore.innerHTML += `
-            <div class="card ${classeCard}">
-              <h3>${item.localita}</h3>
-              ${badge}
-              <p>${item.details}</p>
-              <div class="ora">Aggiornato alle: ${item.aggiornamento}</div>
+      // Crea l'HTML dei 4 riquadri esattamente nello stile della tua pagina
+      const htmlBox = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 20px 0;">
+          ${window.SNOW_STATUS.map(item => `
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
+                <span>${item.localita}</span>
+                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+              </div>
+              <div style="font-size: 0.85rem; color: ${item.snow ? '#0284c7' : '#475569'};">
+                ${item.errore 
+                  ? '⚠️ Controllo non riuscito' 
+                  : `${item.snow ? '❄️ <strong>Neve in atto:</strong>' : '☁️'} ${item.details}`}
+              </div>
             </div>
-          `;
-        });
+          `).join('')}
+        </div>
+      `;
 
-      } catch (errore) {
-        contenitore.innerHTML = '<p>Errore nel caricamento del file dati.json.</p>';
+      // Sostituisce il messaggio "Errore nel caricamento del file dati.json." (o il suo contenitore)
+      document.querySelectorAll('div, p, span').forEach(el => {
+        if (el.children.length === 0 && el.textContent.includes('dati.json')) {
+          el.outerHTML = htmlBox;
+        }
+      });
+    };
+    document.body.appendChild(s);
+  })();
+</script>
+
+
+<script>
+  async function controllaNeveRoccaraso() {
+    const url = ["https://open-meteo.com", "?latitude=" + loc.lat, "&longitude=" + loc.lon, "&elevation=" + loc.quota, "&hourly=snow_depth&forecast_days=1&timezone=Europe%2FRome"].join("");
+
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+      
+      const giorni = data.daily.time;
+      const accumuliNeve = data.daily.snowfall_sum;
+      
+      let totaleNeve = 0;
+      let dettagliGiorni = [];
+
+      for (let i = 0; i < giorni.length; i++) {
+        if (accumuliNeve[i] > 0) {
+          totaleNeve += accumuliNeve[i];
+          const partiData = giorni[i].split("-");
+          const dataFormattata = `${partiData[2]}/${partiData[1]}`;
+          dettagliGiorni.push(`${dataFormattata}: <b>${accumuliNeve[i]} cm</b>`);
+        }
       }
+
+      const alertBox = document.getElementById("alert-neve-roccaraso");
+      const testoAlert = document.getElementById("testo-alert-neve");
+
+      if (totaleNeve > 0) {
+        testoAlert.innerHTML = `Previsti complessivamente <b>${totaleNeve.toFixed(1)} cm</b> di neve fresca (${dettagliGiorni.join(" • ")}).`;
+        alertBox.style.display = "flex";
+      } else {
+        // Mantiene nascosto il box se non è prevista neve
+        alertBox.style.display = "none";
+      }
+    } catch (error) {
+      console.error("Errore nel recupero dati neve:", error);
+    }
+  }
+
+  controllaNeveRoccaraso();
+</script>
+<script>
+  (async function() {
+    const griglia = document.getElementById("griglia-altezza-neve");
+
+    // 1. Controllo previsione neve 3 giorni Roccaraso tramite wttr.in (JSON pubblico)
+    try {
+      const resPrev = await fetch("https://wttr.in" + "/Roccaraso?format=j1");
+
+      if (resPrev.ok) {
+        const dataPrev = await resPrev.json();
+        let totaleNeve = 0;
+        let dettagli = [];
+        // wttr.in restituisce 3 giorni in dataPrev.weather (index 0, 1, 2)
+        for (let i = 0; i < dataPrev.weather.length; i++) {
+          const giorno = dataPrev.weather[i];
+          const cm = parseFloat(giorno.totalSnow_cm || 0);
+          if (cm > 0) {
+            totaleNeve += cm;
+            const p = giorno.date.split("-");
+            dettagli.push(p[2] + "/" + p[1] + ": <b>" + cm + " cm</b>");
+          }
+        }
+                if (totaleNeve > 0) {
+          document.getElementById("testo-alert-neve").innerHTML = "Previsti complessivamente <b>" + totaleNeve.toFixed(1) + " cm</b> di neve fresca (" + dettagli.join(" • ") + ").";
+          document.getElementById("alert-neve-roccaraso").style.display = "flex";
+        } else {
+          const box = document.getElementById("alert-neve-roccaraso");
+          box.style.background = "#f0f9ff";
+          box.style.borderLeft = "6px solid #0284c7";
+          box.style.color = "#0f172a";
+          const testo = document.getElementById("testo-alert-neve");
+          testo.style.color = "#334155";
+          testo.innerHTML = "Nessuna nevicata prevista a Roccaraso nei prossimi 3 giorni.";
+          box.style.display = "flex";
+        }
+
+      }
+    } catch (e) { console.error(e); }
+
+    // 2. Altezza neve al suolo (legge prima dati.json del tuo sito, poi integra con stima meteo)
+    const localita = [
+      { nome: "Roccaraso", quota: "1236 m", query: "Roccaraso" },
+      { nome: "Pizzalto", quota: "1500 m", query: "Roccaraso" },
+      { nome: "Aremogna", quota: "1600 m", query: "Roccaraso" },
+      { nome: "Pallottieri", quota: "1850 m", query: "Roccaraso" },
+      { nome: "Pescocostanzo", quota: "1395 m", query: "Pescocostanzo" },
+      { nome: "Scanno", quota: "1050 m", query: "Scanno" },
+      { nome: "Pescasseroli", quota: "1167 m", query: "Pescasseroli" }
+    ];
+
+    try {
+      // Controlla se i dati sono già presenti nel tuo dati.json locale
+      let datiLocali = {};
+      try {
+        const resLocal = await fetch("dati.json?t=" + Date.now());
+        if (resLocal.ok) {
+          datiLocali = await resLocal.json();
+        }
+      } catch (e) {}
+
+      let htmlCard = "";
+      for (let i = 0; i < localita.length; i++) {
+        const loc = localita[i];
+        // Cerca se nel tuo dati.json esiste già un valore per questa località
+        const chiave = loc.nome.toLowerCase();
+        let cm = 0;
+        if (datiLocali[chiave] && datiLocali[chiave].neve !== undefined) {
+          cm = parseInt(datiLocali[chiave].neve) || 0;
+        }
+
+        const sfondo = cm > 0 ? "#f0f9ff" : "#f8fafc";
+        const colore = cm > 0 ? "#0284c7" : "#64748b";
+
+        htmlCard += '<div style="background:' + sfondo + '; border:1px solid #e2e8f0; border-radius:5px; padding:8px; text-align:center;">' +
+                      '<div style="font-weight:bold; font-size:12px; color:#1e293b;">' + loc.nome + '</div>' +
+                      '<div style="font-size:10px; color:#64748b; margin-bottom:4px;">' + loc.quota + '</div>' +
+                      '<div style="font-size:16px; font-weight:bold; color:' + colore + ';">' + cm + ' cm</div>' +
+                    '</div>';
+      }
+      griglia.innerHTML = htmlCard;
+    } catch (err) {
+      griglia.innerHTML = '<div style="color:red; font-size:12px;">Errore: ' + err.message + '</div>';
+    }
+  })();
+</script>
+
+<!-- STILE COMPATTO PER LE 5 LOCALITÀ (Pescocostanzo, Roccaraso, Ovindoli, Capracotta,Scuola di sci Roccaraso) -->
+<style>
+  #contenitore-meteo h2, 
+  #contenitore-meteo h3, 
+  #contenitore-meteo strong,
+  .card-meteo h3,
+  .meteo-title {
+    font-size: 13px !important;
+    margin-bottom: 2px !important;
+  }
+  #contenitore-meteo p, 
+  #contenitore-meteo div, 
+  #contenitore-meteo span {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+  }
+</style>
+
+<!-- BOX ALLERTA NEVE ROCCARASO (3 GIORNI) -->
+<div id="alert-neve-roccaraso" style="display: none; background: linear-gradient(90deg, #004e92 0%, #000428 100%); color: #ffffff; padding: 12px 18px; margin: 12px auto; max-width: 1200px; border-radius: 6px; border-left: 6px solid #38bdf8; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-family: sans-serif; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <span style="font-size: 22px;">❄️</span>
+    <div>
+      <strong style="font-size: 14px; display: block;">ALLERTA PREVISIONE NEVE – ROCCARASO (PROSSIMI 3 GIORNI)</strong>
+      <span id="testo-alert-neve" style="font-size: 13px; color: #e0f2fe;">Verifica accumuli...</span>
+    </div>
+  </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+    <span class="live-pill"><span class="live-dot"></span>Dati LIVE </span>
+    <span style="background-color: #38bdf8; color: #0f172a; font-weight: bold; font-size: 11px; padding: 3px 9px; border-radius: 20px; text-transform: uppercase;">
+      Previsione 72h
+    </span>
+  </div>
+</div>
+<div class="breadcrumb">
+  <span>Home › Previsioni Meteo › Italia › <strong>Abruzzo</strong></span>
+</div>
+
+
+
+  
+
+
+<style>
+  nav a.voce-attiva,
+  header a.voce-attiva,
+  .navbar a.voce-attiva,
+  a.voce-attiva {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 -3px 0 #38bdf8 !important;
+  }
+</style>
+
+<script>
+  (function() {
+    const linkMenu = document.querySelectorAll("nav a, header a");
+
+    function aggiornaEvidenziazione() {
+      const urlCompleta = window.location.href.toLowerCase();
+      const hashCorrente = window.location.hash.toLowerCase();
+      const percorso = window.location.pathname.toLowerCase();
+
+      linkMenu.forEach(function(link) {
+        const href = link.getAttribute("href");
+        if (!href || href === "#" || link.closest(".dropdown-menu")) return;
+
+        link.classList.remove("voce-attiva");
+        const hrefPulito = href.toLowerCase().replace("./", "");
+
+        // Se c'è un'ancora nell'URL (es. #tabella) evidenzia quel link
+        if (hashCorrente && hrefPulito.endsWith(hashCorrente)) {
+          link.classList.add("voce-attiva");
+        } 
+        // Altrimenti, se siamo nella Home senza ancora specifica, illumina HOME
+        else if (!hashCorrente && (percorso.endsWith("/") || percorso.endsWith("index.html")) && 
+                (hrefPulito === "index.html" || hrefPulito === "./" || hrefPulito === "/" || hrefPulito === "#top")) {
+          link.classList.add("voce-attiva");
+        }
+        // Altrimenti controlla se l'URL della pagina corrisponde al link (es. webcam.html)
+        else if (!hrefPulito.startsWith("#") && hrefPulito.length > 1 && urlCompleta.includes(hrefPulito)) {
+          link.classList.add("voce-attiva");
+        }
+      });
     }
 
-    // Avvia la funzione appena la pagina è pronta
-    caricaDatiNeve();
-  </script>
+    // Illumina subito al click sul tasto
+    linkMenu.forEach(function(link) {
+      link.addEventListener("click", function() {
+        if (this.closest(".dropdown-menu")) return;
+        linkMenu.forEach(l => l.classList.remove("voce-attiva"));
+        this.classList.add("voce-attiva");
+      });
+    });
+
+    aggiornaEvidenziazione();
+    window.addEventListener("hashchange", aggiornaEvidenziazione);
+  })();
+</script>
+
 
 
   
+
+
+
+<!-- STILE E LOGICA VOCE DI MENU ATTIVA -->
+<style>
+  /* Stile del tasto attivo nella barra blu */
+  nav a.voce-attiva,
+  header nav a.voce-attiva,
+  .navbar a.voce-attiva {
+    background-color: #0284c7 !important; /* Azzurro acceso che stacca dal blu scuro */
+    color: #ffffff !important;
+    border-bottom: 3px solid #38bdf8 !important;
+    border-radius: 4px 4px 0 0;
+  }
+</style>
+
+<script>
+  function evidenziaMenuAttivo() {
+    // Legge l'URL corrente (es. index.html, webcam.html oppure #bollettino)
+    const urlCorrente = window.location.href.toLowerCase();
+    const percorsoCorrente = window.location.pathname.toLowerCase();
+    
+    // Seleziona tutti i link della barra di navigazione blu
+    const linkMenu = document.querySelectorAll("nav a, header a");
+
+    linkMenu.forEach(function(link) {
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || link.closest(".dropdown-menu")) return;
+
+      // Rimuove eventuali evidenziazioni precedenti
+      link.classList.remove("voce-attiva");
+
+      const hrefPulito = href.toLowerCase().replace("./", "");
+
+      // Caso 1: Siamo nella Home Page
+      if ((percorsoCorrente.endsWith("/") || percorsoCorrente.endsWith("index.html")) && 
+          (hrefPulito === "index.html" || hrefPulito === "./" || hrefPulito === "/" || hrefPulito === "#top")) {
+        link.classList.add("voce-attiva");
+      } 
+      // Caso 2: Siamo in un'altra pagina o sezione (es. webcam.html, #webcam, radar.html...)
+      else if (hrefPulito.length > 1 && urlCorrente.includes(hrefPulito)) {
+        link.classList.add("voce-attiva");
+      }
+    });
+  }
+
+  // Esegue all'apertura della pagina e ogni volta che si clicca su un link interno (#...)
+  evidenziaMenuAttivo();
+  window.addEventListener("hashchange", evidenziaMenuAttivo);
+</script>
+</script><style>
+  @keyframes lampeggioNeve {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .neve-attiva {
+    color: #0066cc !important;
+    font-weight: 700;
+    animation: lampeggioNeve 1.2s infinite ease-in-out;
+  }
+</style>
+
+<script>
+  (function() {
+    const s = document.createElement('script');
+    s.src = 'status.js?t=' + Date.now();
+    s.onload = function() {
+      if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
+
+      const htmlBox = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 15px 0;">
+          ${window.SNOW_STATUS.map(item => `
+            <div style="background: #fff; border: 1px solid ${item.snow ? '#93c5fd' : '#e2e8f0'}; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
+                <span>${item.localita}</span>
+                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+              </div>
+              <div class="${item.snow ? 'neve-attiva' : ''}" style="font-size: 0.9rem; font-weight: 600; color: #475569;">
+                ${item.errore 
+                  ? 'Dati non disponibili' 
+                  : (item.snow ? '❄️ Sta nevicando' : 'Non sta nevicando')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('div, p, span').forEach(el => {
+        const testo = el.textContent || "";
+        if (
+          el.children.length === 0 &&
+          (testo.includes('Caricamento bollettino neve') || testo.includes('dati.json'))
+        ) {
+          el.outerHTML = htmlBox;
+        }
+      });
+    };
+    document.body.appendChild(s);
+  })();
+</script>
+
+
+</script>
+
+
   
+
+<!-- CORREZIONE RESPONSIVE HEADER E MENU MOBILE -->
+<style id="responsive-header-menu-fix">
+@media (max-width: 768px) {
+  header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+  }
+
+  header .logo-box {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    text-align: left !important;
+  }
+
+  header img.site-logo {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: min(38vw, 145px) !important;
+    max-height: 68px !important;
+    margin: 0 !important;
+    clip-path: none !important;
+    object-fit: contain !important;
+  }
+
+  header .logo-sub {
+    display: none !important;
+  }
+
+  header .header-right {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    gap: 3px !important;
+  }
+
+  header .ext-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    max-width: 100% !important;
+  }
+
+  header .mini-ext {
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  header #data-oggi {
+    display: none !important;
+  }
+
+  nav.main-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  nav.main-nav .nav-item {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    padding: 9px 12px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  nav.main-nav .skipass-dropdown {
+    position: relative !important;
+  }
+
+  nav.main-nav .skipass-menu {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    min-width: 210px !important;
+  }
+}
+</style>
+
+
+<!-- MENU MOBILE: TUTTE LE VOCI VISIBILI SENZA SCORRIMENTO -->
+<style id="mobile-menu-fit-all">
+@media (max-width: 768px) {
+  nav.main-nav {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  nav.main-nav .nav-item {
+    display: flex !important;
+    flex: initial !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 5px 1px !important;
+    font-size: 0 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+
+  nav.main-nav .nav-item::after {
+    display: block;
+    width: 100%;
+    font-size: clamp(7px, 2vw, 9px);
+    line-height: 1.1;
+    font-weight: 700;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  nav.main-nav .nav-item:nth-child(1)::after { content: "HOME"; }
+  nav.main-nav .nav-item:nth-child(2)::after { content: "IMPIANTI APERTI"; }
+  nav.main-nav .nav-item:nth-child(3)::after { content: "WEBCAM"; }
+  nav.main-nav .nav-item:nth-child(4)::after { content: "IMPIANTI"; }
+  nav.main-nav .nav-item:nth-child(5)::after { content: "RADAR"; }
+  nav.main-nav .nav-item:nth-child(6)::after { content: "COMMUNITY"; }
+  nav.main-nav .nav-item:nth-child(7)::after { content: "SITI"; }
+  nav.main-nav .nav-item:nth-child(8)::after { content: "SKIPASS"; }
+
+  nav.main-nav .skipass-dropdown > span {
+    display: none !important;
+  }
+
+  nav.main-nav .skipass-dropdown .skipass-menu {
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+</style>
+
+
+<!-- PANNELLO ALTEZZA NEVE: VERSIONE PIU' COMPATTA -->
+<style id="compact-snow-height-panel">
+div:has(> #griglia-altezza-neve) {
+  padding: 8px 10px !important;
+  margin: 8px auto !important;
+}
+div:has(> #griglia-altezza-neve) > div:first-child {
+  margin-bottom: 6px !important;
+  padding-bottom: 4px !important;
+}
+#griglia-altezza-neve {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)) !important;
+  gap: 6px !important;
+}
+#griglia-altezza-neve > div {
+  padding: 5px 4px !important;
+  border-radius: 4px !important;
+  min-height: 0 !important;
+}
+#griglia-altezza-neve > div > div:first-child {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+}
+#griglia-altezza-neve > div > div:nth-child(2) {
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  margin-bottom: 2px !important;
+}
+#griglia-altezza-neve > div > div:nth-child(3) {
+  font-size: 14px !important;
+  line-height: 1.15 !important;
+}
+@media (max-width: 768px) {
+  div:has(> #griglia-altezza-neve) {
+    padding: 7px 8px !important;
+    margin: 7px 8px !important;
+  }
+  #griglia-altezza-neve {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+}
+</style>
+
+
+<!-- NOTIZIE METEO E ALLERTE: DATI LIVE DA FONTI METEO E ISTITUZIONALI -->
+<style id="live-meteo-news-style">
+.v-news-item { cursor:pointer; }
+.v-news-item .vnews-source { color:#64748b; font-size:11px; display:block; margin-top:4px; }
+.vnews-live-status { font-size:10px; color:#64748b; margin:5px 0 0; text-align:right; }
+</style>
+
+<script id="live-meteo-news-engine">
+(function () {
+  const links = {
+    abruzzo: "https://regione.abruzzo.it",
+    nazionale: "https://protezionecivile.gov.it",
+    allerte: "https://regione.abruzzo.it"
+  };
+
+  function setCard(n, title, body, source, url) {
+    const card = document.querySelectorAll(".v-news-item")[n - 1];
+    if (!card) return;
+    const strong = card.querySelector("strong");
+    const spans = card.querySelectorAll(".v-news-body span");
+    const small = card.querySelector("small");
+    if (strong) strong.textContent = title;
+    if (spans[0]) spans[0].textContent = body;
+    if (small) small.textContent = source;
+    card.onclick = function () { window.open(url, "_blank", "noopener"); };
+    card.style.cursor = "pointer";
+  }
+
+  function meteoDescrizione(code) {
+    if (code === 0) return "cielo sereno";
+    if ([1, 2].includes(code)) return "poco nuvoloso";
+    if (code === 3) return "coperto";
+    if ([45, 48].includes(code)) return "nebbia";
+    if ([51, 53, 55, 56, 57].includes(code)) return "pioviggine";
+    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "pioggia";
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "neve";
+    if ([95, 96, 99].includes(code)) return "temporale";
+    return "variabile";
+  }
+
+  async function leggiPunti(punti) {
+    const lats = punti.map(p => p.lat).join(",");
+    const lons = punti.map(p => p.lon).join(",");
+    const url = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast?latitude=" + lats +
+    "&longitude=" + lons +
+      "&current=temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m" +
+      "&timezone=Europe%2FRome";
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error("Errore rete");
+    const data = await r.json();
+    const list = Array.isArray(data) ? data : [data];
+    return list.map((item, idx) => ({
+      nome: punti[idx].nome,
+      c: item.current
+    }));
+  }
+
+  async function aggiornaTutto() {
+    const ora = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+
+    try {
+      // 1. Scheda Montagna e Comprensori
+      const monti = await leggiPunti([
+        { nome: "Roccaraso", lat: 41.8495, lon: 14.0792 },
+        { nome: "Campo Imperatore", lat: 42.4431, lon: 13.5586 },
+        { nome: "Ovindoli", lat: 42.1389, lon: 13.5175 }
+      ]);
+      const testoMonti = monti.map(m =>
+        m.nome + " " + m.c.temperature_2m.toFixed(1) + "°C (" + meteoDescrizione(m.c.weather_code) + ", vento " + Math.round(m.c.wind_speed_10m) + " km/h)"
+      ).join(" • ");
+      const nevicaMonti = monti.some(m => m.c.snowfall > 0);
+      setCard(
+        1,
+        nevicaMonti ? "❄️ Neve in atto sui comprensori abruzzesi" : "Situazione Live Montagna & Comprensori",
+        testoMonti,
+        "Dati stazioni in quota • Aggiornato alle " + ora,
+        links.abruzzo
+      );
+
+      // 2. Scheda Capoluoghi e Aree Interne
+      const interni = await leggiPunti([
+        { nome: "L'Aquila", lat: 42.3498, lon: 13.3995 },
+        { nome: "Avezzano", lat: 42.0312, lon: 13.4262 },
+        { nome: "Sulmona", lat: 42.0481, lon: 13.9261 }
+      ]);
+      const testoInterni = interni.map(m =>
+        m.nome + " " + m.c.temperature_2m.toFixed(1) + "°C (" + meteoDescrizione(m.c.weather_code) + ")"
+      ).join(" • ");
+      setCard(
+        2,
+        "Meteo Interno & Bollettino Vigilanza",
+        testoInterni + " — Clicca per aprire il bollettino nazionale Protezione Civile.",
+        "Protezione Civile / Rete Meteo • " + ora,
+        links.nazionale
+      );
+
+      // 3. Scheda Costa Adriatica e Monitoraggio Criticità
+      const costa = await leggiPunti([
+        { nome: "Pescara", lat: 42.4618, lon: 14.2161 },
+        { nome: "Chieti", lat: 42.3510, lon: 14.1675 },
+        { nome: "Teramo", lat: 42.6589, lon: 13.7044 }
+      ]);
+      const testoCosta = costa.map(m =>
+        m.nome + " " + m.c.temperature_2m.toFixed(1) + "°C (" + meteoDescrizione(m.c.weather_code) + ", raffiche " + Math.round(m.c.wind_gusts_10m) + " km/h)"
+      ).join(" • ");
+      const ventoForte = [...monti, ...costa].some(m => m.c.wind_gusts_10m >= 55);
+      const pioggiaIntensa = [...interni, ...costa].some(m => m.c.precipitation >= 3);
+      const titoloAllerta = (nevicaMonti || ventoForte || pioggiaIntensa)
+        ? "⚠️ Monitoraggio Fenomeni Attivi in Abruzzo"
+        : "Costa Adriatica & Centro Funzionale Abruzzo";
+      setCard(
+        3,
+        titoloAllerta,
+        testoCosta + " — Clicca per il bollettino ufficiale di criticità regionale.",
+        "Centro Funzionale Abruzzo • " + ora,
+        links.allerte
+      );
+
+      let status = document.getElementById("vnews-live-status");
+      if (!status) {
+        status = document.createElement("div");
+        status.id = "vnews-live-status";
+        status.className = "vnews-live-status";
+        const box = document.querySelector(".news-col");
+        if (box) box.appendChild(status);
+      }
+      if (status) status.textContent = "Ultimo aggiornamento live: " + ora;
+    } catch (err) {
+      console.warn("Errore aggiornamento schede:", err);
+    }
+  }
+
+  aggiornaTutto();
+  setInterval(aggiornaTutto, 10 * 60 * 1000);
+})();
+</script>
+
+</style>
+
+
+
+
+
+
+<script id="allerta-neve-roccaraso-engine">
+(async function () {
+  const box = document.getElementById("alert-neve-roccaraso");
+  const testo = document.getElementById("testo-alert-neve");
+  if (!box || !testo) return;
+
+  async function aggiornaBannerRoccaraso() {
+    try {
+      const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
+      const params = "?latitude=41.8358&longitude=14.0315&elevation=1650" +
+        "&current=temperature_2m,precipitation,snowfall,weather_code" +
+        "&daily=snowfall_sum" +
+        "&forecast_days=3&timezone=Europe%2FRome";
+
+      const res = await fetch(baseUrl + params, { cache: "no-store" });
+      if (!res.ok) throw new Error("Errore API Open-Meteo");
+      const data = await res.json();
+
+      const cur = data.current || {};
+      const nevicate = (data.daily && data.daily.snowfall_sum) ? data.daily.snowfall_sum : new Array();
+      const n0 = (nevicate[0] || 0).toFixed(1);
+      const n1 = (nevicate[1] || 0).toFixed(1);
+      const n2 = (nevicate[2] || 0).toFixed(1);
+      const totaleCm = nevicate.reduce((acc, val) => acc + (val || 0), 0);
+
+      const codiciNeve = new Array(71, 73, 75, 77, 85, 86);
+      const neveInAtto = (cur.snowfall > 0) || codiciNeve.includes(cur.weather_code);
+      const temp = (typeof cur.temperature_2m === "number") ? cur.temperature_2m.toFixed(1) + "°C" : "--";
+
+      if (neveInAtto) {
+        testo.textContent = "❄️ NEVE IN ATTO A ROCCARASO - AREMOGNA (" + temp + ") — Previsti " + totaleCm.toFixed(1) + " cm nei prossimi 3 giorni (Oggi: " + n0 + " cm, Domani: " + n1 + " cm, Dopodomani: " + n2 + " cm).";
+      } else {
+        testo.textContent = "Aremogna 1.650m (" + temp + ") — Previsti " + totaleCm.toFixed(1) + " cm di neve nei prossimi 3 giorni (Oggi: " + n0 + " cm, Domani: " + n1 + " cm, Dopodomani: " + n2 + " cm).";
+      }
+
+      box.style.display = "block";
+    } catch (err) {
+      console.warn("Errore aggiornamento allerta neve Roccaraso:", err);
+    }
+  }
+
+  aggiornaBannerRoccaraso();
+  setInterval(aggiornaBannerRoccaraso, 3 * 60 * 1000);
+})();
+</script>
+
+<script id="altezza-neve-suolo-engine">
+(async function () {
+  const griglia = document.getElementById("griglia-altezza-neve");
+  if (!griglia) return;
+
+  const stazioni = [
+    { nome: "Roccaraso", quota: "1236 m", lat: 41.8495, lon: 14.0792, elev: 1236 },
+    { nome: "Pizzalto", quota: "1500 m", lat: 41.8380, lon: 14.0580, elev: 1500 },
+    { nome: "Aremogna", quota: "1650 m", lat: 41.8358, lon: 14.0315, elev: 1650 },
+    { nome: "Pallottieri", quota: "1850 m", lat: 41.8295, lon: 14.0210, elev: 1850 },
+    { nome: "Pescocostanzo", quota: "1395 m", lat: 41.8892, lon: 14.0658, elev: 1395 },
+    { nome: "Scanno", quota: "1050 m", lat: 41.9036, lon: 13.8808, elev: 1050 },
+    { nome: "Pescasseroli", quota: "1167 m", lat: 41.8075, lon: 13.7889, elev: 1167 }
+  ];
+
+  try {
+    const lats = stazioni.map(s => s.lat).join(",");
+    const lons = stazioni.map(s => s.lon).join(",");
+    const elevs = stazioni.map(s => s.elev).join(",");
+
+    const baseUrl = "https://" + ["api", "open-meteo", "com"].join(".") + "/v1/forecast";
+    const params = `?latitude=${lats}&longitude=${lons}&elevation=${elevs}&current=snow_depth,temperature_2m&timezone=Europe%2FRome`;
+
+    const res = await fetch(baseUrl + params, { cache: "no-store" });
+    if (!res.ok) throw new Error("Errore API Open-Meteo");
+    const data = await res.json();
+    const risultati = Array.isArray(data) ? data : [data];
+
+    griglia.innerHTML = stazioni.map((s, idx) => {
+      const cur = (risultati[idx] && risultati[idx].current) ? risultati[idx].current : {};
+      const cm = Math.round((cur.snow_depth || 0) * 100);
+      const coloreNeve = cm > 0 ? "#0284c7" : "#334155";
+      return `
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center;">
+          <div style="font-weight:700; font-size:13px; color:#0f172a;">${s.nome}</div>
+          <div style="font-size:11px; color:#64748b; margin-bottom:4px;">${s.quota}</div>
+          <div style="font-weight:800; font-size:16px; color:${coloreNeve};">${cm} cm</div>
+        </div>
+      `;
+    }).join("");
+  } catch (err) {
+    console.warn("Errore aggiornamento altezza neve al suolo:", err);
+  }
+})();
+
+  
+</script>
 </body>
+
+
 </html>

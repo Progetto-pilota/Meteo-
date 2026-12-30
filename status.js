@@ -1,30 +1,38 @@
-[
+window.SNOW_STATUS = [
   {
-    "snow": false,
-    "details": "Cielo sereno con residui di neve a terra.",
-    "localita": "Aremogna Pallottieri",
-    "aggiornamento": "06:27"
-  },
-  {
-    "snow": false,
-    "details": "Leggera spolverata sui tetti, nessuna precipitazione in corso",
     "localita": "Pescocostanzo",
-    "aggiornamento": "06:28"
+    "snow": false,
+    "details": "assente • Suolo: parzialmente innevato (25%)",
+    "manto_suolo": "parzialmente innevato (25%)",
+    "perc_suolo": 25,
+    "aggiornamento": "15:21"
   },
   {
-    "snow": false,
-    "details": "Tempo sereno e soleggiato, nessuna traccia di neve",
     "localita": "Roccaraso",
-    "aggiornamento": "06:29"
+    "snow": false,
+    "details": "assente • Suolo: asciutto (0%)",
+    "manto_suolo": "asciutto (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "15:21"
   },
   {
     "localita": "Ovindoli",
+    "snow": false,
+    "details": "assente • Suolo: parzialmente innevato (5%)",
+    "manto_suolo": "parzialmente innevato (5%)",
+    "perc_suolo": 5,
+    "aggiornamento": "15:21"
+  },
+  {
+    "localita": "Capracotta",
     "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
+    "localita": "Scuola di Sci Roccarasos",
     "snow": false,
-    "details": "Cielo limpido e nessuna precipitazione nevosa in corso",
-    "localita": "Capracotta",
-    "aggiornamento": "06:30"
+    "details": "assente • Suolo: parzialmente innevato (25%)",
+    "manto_suolo": "parzialmente innevato (25%)",
+    "perc_suolo": 25,
+    "aggiornamento": "15:22"
   }
-]
+];

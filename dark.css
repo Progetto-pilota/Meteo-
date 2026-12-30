@@ -1,0 +1,91 @@
+/* Sfondo esterno neutro (come l'originale, niente blu cobalto) */
+body {
+  background: #e9ecef !important;
+}
+
+/* Sfondo interno con la foto del cielo e del sole */
+.page-wrap {
+  background-image: url('./sfondo5.png') !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-attachment: scroll !important;
+}
+
+/* Logo originale ben nitido e non trasparente */
+header {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+img.site-logo {
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+.logo-sub, #data-oggi {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Barra scorrevole e menu trasparenti */
+.ticker-wrap {
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(4px);
+}
+
+.main-nav {
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  margin: 6px 10px;
+}
+
+/* Pillole località */
+.dropdown-grid a {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(4px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Riquadri interni trasparenti (senza toccare i colori delle temperature) */
+div:has(> #griglia-altezza-neve),
+#griglia-altezza-neve > div,
+div:has(> div[style*="border: 1px solid"]) > div[style*="background: #fff"],
+div[style*="background: #fff"][style*="border-radius: 8px"],
+#contenitore-meteo > div,
+.search-panel,
+.news-col,
+.v-news-item,
+#risultato-ricerca,
+.cam-link,
+.meteo-table,
+.forum-top,
+.forum-cat,
+.forum-row,
+.footer-siti-esterni,
+footer {
+  background: rgba(15, 23, 42, 0.35) !important;
+  backdrop-filter: blur(5px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Testi bianchi solo per titoli e descrizioni (NON tocca gli span delle temperature) */
+.section-head,
+.section-desc,
+.v-news-body strong,
+.v-news-body small,
+.search-panel label,
+.meteo-table td:first-child strong,
+.breadcrumb,
+.live-bar,
+footer {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.breadcrumb, .live-bar {
+  background: transparent !important;
+}
