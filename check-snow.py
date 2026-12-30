@@ -34,15 +34,20 @@ def analizza_webcam_con_ai(paths: list[str]):
 
     prompt = (
         "Ti mostro due screenshot consecutivi della stessa webcam di montagna presi a 1 secondo di distanza. "
-        "1) Confrontali per capire se sta nevicando in questo momento (cerca fiocchi che si spostano, "
-        "scie davanti a sfondi scuri/lampioni o foschia da precipitazione nevosa). Ignora scritte, loghi o schermate di caricamento. "
+        "1) Confrontali per capire il tipo di precipitazione in corso:\n"
+        "- 'neve': fiocchi bianchi lenti o irregolari in movimento, accumulo fresco.\n"
+        "- 'pioggia': scie sottili e veloci davanti ai lampioni, gocce d'acqua sull'obiettivo della telecamera, "
+        "asfalto/strade lucide e bagnate con riflessi luminosi.\n"
+        "- 'mista': presenza simultanea di gocce/asfalto bagnato e fiocchi pesanti o bagnati.\n"
+        "- 'nessuna': nessuna precipitazione visibile in corso.\n"
+        "Ignora scritte, loghi o schermate di caricamento. Imposta 'etichetta_stato' scegliendo esattamente tra: "
+        "'Sta nevicando', 'Pioggia mista a neve', 'Sta piovendo', 'Nessuna precipitazione'.\n"
         "2) Stima la percentuale di innevamento al suolo (da 0 a 100) guardando solo il terreno/piste ed escludendo nuvole, cielo o muri bianchi."
     )
     contenuti.append(prompt)
 
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
-
         contents=contenuti,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -53,9 +58,9 @@ def analizza_webcam_con_ai(paths: list[str]):
 
     dati = AnalisiMeteo.model_validate_json(response.text)
     stato_suolo_completo = f"{dati.stato_suolo} ({dati.perc_suolo_stimata}%)"
-    dettagli = f"{dati.intensita_neve} • Suolo: {stato_suolo_completo}"
+    dettagli = f"{dati.intensita} • Suolo: {stato_suolo_completo}"
     
-    return dati.sta_nevicando, dettagli, dati.perc_suolo_stimata, stato_suolo_completo
+    return dati, dettagli, stato_suolo_completo
 
 risultati = []
 
