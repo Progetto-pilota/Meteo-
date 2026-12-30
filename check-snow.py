@@ -8,11 +8,15 @@ from pydantic import BaseModel
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
+from typing import Literal
+
 class AnalisiMeteo(BaseModel):
-    sta_nevicando: bool
-    intensita_neve: str
+    tipo_precipitazione: Literal["neve", "mista", "pioggia", "nessuna"]
+    etichetta_stato: str  # Es: "Sta nevicando", "Pioggia mista a neve", "Sta piovendo", "Nessuna precipitazione"
+    intensita: str
     stato_suolo: str
     perc_suolo_stimata: int
+
 
 LOCALITA = [
     {"nome": "Pescocostanzo", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
