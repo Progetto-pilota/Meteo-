@@ -1563,21 +1563,32 @@ document.getElementById("radar-box").innerHTML='<iframe src="https://'+rSub+rPat
       if (!window.SNOW_STATUS || !Array.isArray(window.SNOW_STATUS)) return;
 
       // Crea l'HTML dei 4 riquadri esattamente nello stile della tua pagina
-      const htmlBox = `
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 20px 0;">
-          ${window.SNOW_STATUS.map(item => `
-            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-              <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
-                <span>${item.localita}</span>
-                <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
-              </div>
-              <div style="font-size: 0.85rem; color: ${item.snow ? '#0284c7' : '#475569'};">
-                ${item.errore 
-                  ? '⚠️ Controllo non riuscito' 
-                  : `${item.snow ? '❄️ <strong>Neve in atto:</strong>' : '☁️'} ${item.details}`}
-              </div>
-            </div>
-          `).join('')}
+             const htmlBox = `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 20px 0;">
+            ${window.SNOW_STATUS.map(item => {
+              const tipo = item.tipo_precipitazione || (item.snow ? 'neve' : 'nessuna');
+              const stili = {
+                neve:    { colore: '#0284c7', prefisso: '❄️ <strong>Neve in atto:</strong> ' },
+                mista:   { colore: '#4f46e5', prefisso: '🌨️ <strong>Pioggia mista a neve:</strong> ' },
+                pioggia: { colore: '#2563eb', prefisso: '🌧️ <strong>Pioggia in atto:</strong> ' },
+                nessuna: { colore: '#475569', prefisso: '' }
+              };
+              const statoUI = stili[tipo] || stili.nessuna;
+
+              return `
+                <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                  <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px; display: flex; justify-content: space-between;">
+                    <span>${item.localita}</span>
+                    <span style="font-size: 0.75rem; color: #64748b; font-weight: normal;">ore ${item.aggiornamento || '--:--'}</span>
+                  </div>
+                  <div style="font-size: 0.85rem; color: ${statoUI.colore};">
+                    ${item.errore
+                      ? '⚠️ Controllo non riuscito'
+                      : `${statoUI.prefisso}${item.details}`}
+                  </div>
+                </div>
+              `;
+            }).join('')}
         </div>
       `;
 
