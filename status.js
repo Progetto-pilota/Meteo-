@@ -2,18 +2,18 @@ window.SNOW_STATUS = [
   {
     "localita": "Pescocostanzo",
     "snow": false,
-    "details": "assente • Suolo: parzialmente innevato (20%)",
-    "manto_suolo": "parzialmente innevato (20%)",
-    "perc_suolo": 20,
-    "aggiornamento": "07:16"
+    "details": "assente • Suolo: parzialmente innevato (25%)",
+    "manto_suolo": "parzialmente innevato (25%)",
+    "perc_suolo": 25,
+    "aggiornamento": "15:21"
   },
   {
     "localita": "Roccaraso",
     "snow": false,
-    "details": "assente • Suolo: assenza di neve (0%)",
-    "manto_suolo": "assenza di neve (0%)",
+    "details": "assente • Suolo: asciutto (0%)",
+    "manto_suolo": "asciutto (0%)",
     "perc_suolo": 0,
-    "aggiornamento": "07:16"
+    "aggiornamento": "15:21"
   },
   {
     "localita": "Ovindoli",
@@ -21,15 +21,11 @@ window.SNOW_STATUS = [
     "details": "assente • Suolo: parzialmente innevato (5%)",
     "manto_suolo": "parzialmente innevato (5%)",
     "perc_suolo": 5,
-    "aggiornamento": "07:16"
+    "aggiornamento": "15:21"
   },
   {
     "localita": "Capracotta",
-    "snow": false,
-    "details": "assente • Suolo: parzialmente innevato (50%)",
-    "manto_suolo": "parzialmente innevato (50%)",
-    "perc_suolo": 50,
-    "aggiornamento": "07:16"
+    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
   },
   {
     "localita": "Scuola di Sci Roccarasos",
@@ -37,6 +33,6 @@ window.SNOW_STATUS = [
     "details": "assente • Suolo: parzialmente innevato (25%)",
     "manto_suolo": "parzialmente innevato (25%)",
     "perc_suolo": 25,
-    "aggiornamento": "07:17"
+    "aggiornamento": "15:22"
   }
 ];
