@@ -17,11 +17,11 @@ class AnalisiMeteo(BaseModel):
     perc_suolo_stimata: int
 
 LOCALITA = [
-    {"nome": "Pescocostanzo", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
+    {"nome": "Aremogna Pallottieri", "url": "https://www.turismometeo.it/webcam/roccaraso-aremogna-hotel-principessa-giovanna-pallottieri-macchione"},
     {"nome": "Roccaraso", "url": "https://www.turismometeo.it/webcam/roccaraso-largo-luigi-savoia-clinica-dello-sci"},
     {"nome": "Ovindoli", "url": "https://www.prowebcam.it/webcam/ovindoli"},
     {"nome": "Capracotta", "url": "https://www.turismometeo.it/webcam/capracotta-prato-gentile-is"},
-    {"nome": "Scuola di Sci Roccarasos", "url": "https://www.scuolasci.com/webcam/"},
+    {"nome": "Scuola di Sci Roccaraso", "url": "https://www.scuolasci.com/webcam/"},
 ]
 
 def analizza_webcam_con_ai(paths: list[str]):
