@@ -1,6 +1,7 @@
 import os
 import json
 from datetime import datetime
+from typing import Literal
 from playwright.sync_api import sync_playwright
 from google import genai
 from google.genai import types
@@ -8,15 +9,12 @@ from pydantic import BaseModel
 
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
-from typing import Literal
-
 class AnalisiMeteo(BaseModel):
     tipo_precipitazione: Literal["neve", "mista", "pioggia", "nessuna"]
-    etichetta_stato: str  # Es: "Sta nevicando", "Pioggia mista a neve", "Sta piovendo", "Nessuna precipitazione"
+    etichetta_stato: str
     intensita: str
     stato_suolo: str
     perc_suolo_stimata: int
-
 
 LOCALITA = [
     {"nome": "Pescocostanzo", "url": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescocostanzo.html"},
@@ -24,8 +22,8 @@ LOCALITA = [
     {"nome": "Ovindoli", "url": "https://www.prowebcam.it/webcam/ovindoli"},
     {"nome": "Capracotta", "url": "https://www.turismometeo.it/webcam/capracotta-prato-gentile-is"},
     {"nome": "Scuola di Sci Roccarasos", "url": "https://www.scuolasci.com/webcam/"},
-    
 ]
+
 def analizza_webcam_con_ai(paths: list[str]):
     contenuti = []
     for p in paths:
@@ -116,17 +114,19 @@ with sync_playwright() as p:
                 if i == 0:
                     page.wait_for_timeout(1000)
 
-            snow, details, perc_terra, stato_suolo = analizza_webcam_con_ai(paths)
+            dati, details, stato_suolo = analizza_webcam_con_ai(paths)
 
             risultati.append({
                 "localita": nome,
-                "snow": snow,
+                "snow": dati.tipo_precipitazione in ("neve", "mista"),
+                "tipo_precipitazione": dati.tipo_precipitazione,
+                "stato": dati.etichetta_stato,
                 "details": details,
                 "manto_suolo": stato_suolo,
-                "perc_suolo": perc_terra,
+                "perc_suolo": dati.perc_suolo_stimata,
                 "aggiornamento": datetime.now().strftime("%H:%M")
             })
-            print(f" -> {nome}: {details}")
+            print(f" -> {nome}: {dati.etichetta_stato} ({details})")
 
         except Exception as e:
             print(f"Errore su {nome}: {e}")
