@@ -7,17 +7,17 @@ window.SNOW_STATUS = [
     "details": "assente • Suolo: asciutto (0%)",
     "manto_suolo": "asciutto (0%)",
     "perc_suolo": 0,
-    "aggiornamento": "17:11"
+    "aggiornamento": "22:42"
   },
   {
     "localita": "Roccaraso",
     "snow": false,
-    "tipo_precipitazione": "nessuna",
-    "stato": "Nessuna precipitazione",
-    "details": "assente • Suolo: asciutto (0%)",
-    "manto_suolo": "asciutto (0%)",
+    "tipo_precipitazione": "pioggia",
+    "stato": "Sta piovendo",
+    "details": "debole • Suolo: bagnato (0%)",
+    "manto_suolo": "bagnato (0%)",
     "perc_suolo": 0,
-    "aggiornamento": "17:12"
+    "aggiornamento": "22:42"
   },
   {
     "localita": "Ovindoli",
@@ -27,20 +27,26 @@ window.SNOW_STATUS = [
     "details": "assente • Suolo: non visibile (0%)",
     "manto_suolo": "non visibile (0%)",
     "perc_suolo": 0,
-    "aggiornamento": "17:12"
+    "aggiornamento": "22:43"
   },
   {
     "localita": "Capracotta",
-    "errore": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "snow": false,
+    "tipo_precipitazione": "nessuna",
+    "stato": "Nessuna precipitazione",
+    "details": "assente • Suolo: asciutto (0%)",
+    "manto_suolo": "asciutto (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "22:43"
   },
   {
     "localita": "Scuola di Sci Roccarasos",
     "snow": false,
     "tipo_precipitazione": "nessuna",
     "stato": "Nessuna precipitazione",
-    "details": "assente • Suolo: parzialmente innevato (15%)",
-    "manto_suolo": "parzialmente innevato (15%)",
-    "perc_suolo": 15,
-    "aggiornamento": "17:12"
+    "details": "assente • Suolo: asciutto (0%)",
+    "manto_suolo": "asciutto (0%)",
+    "perc_suolo": 0,
+    "aggiornamento": "22:43"
   }
 ];
